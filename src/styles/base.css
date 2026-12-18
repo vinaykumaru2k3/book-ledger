@@ -1,9 +1,23 @@
-/* Element resets, focus ring, scrollbars */
-/* Base Form Resets */
-button,
-input,
-select,
-textarea {
+/* Element resets, the page body, a default focus cue for form fields, scrollbars.
+ * Selectors are wrapped in :where() so they carry no specificity: any component
+ * rule overrides them without !important. */
+
+:where(*, *::before, *::after) {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--pk-bg);
+  color: var(--pk-ink);
+  font-family: var(--pk-font-ui);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:where(button, input, select, textarea) {
   font-family: inherit;
   color: inherit;
   background: none;
@@ -11,15 +25,13 @@ textarea {
   outline: none;
 }
 
-button {
+:where(button) {
   cursor: pointer;
 }
 
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible {
-  border-color: var(--accent-emerald) !important;
-  box-shadow: 0 0 0 1px var(--border-focus);
+:where(input, select, textarea):focus-visible {
+  border-color: var(--pk-accent);
+  box-shadow: 0 0 0 1px var(--pk-focus);
 }
 
 /* Scrollbars */
@@ -27,16 +39,13 @@ textarea:focus-visible {
   width: 6px;
   height: 6px;
 }
-
 ::-webkit-scrollbar-track {
-  background: var(--bg-app);
+  background: var(--pk-bg);
 }
-
 ::-webkit-scrollbar-thumb {
-  background: var(--bg-surface-elevated);
+  background: var(--pk-surface-sunken);
   border-radius: 99px;
 }
-
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--text-muted);
+  background: var(--pk-ink-3);
 }

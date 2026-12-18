@@ -1,5 +1,6 @@
 import React, { Suspense, lazy, useState } from "react";
-import LoadingScreen from "../shared/ui/LoadingScreen";
+import LoadingScreen from "../shared/pk/LoadingScreen";
+import { translate } from "../shared/i18n/translate";
 import LandingPage from "../features/landing/LandingPage";
 import AuthScreen from "../features/auth/AuthScreen";
 import { ThemeProvider } from "../features/theme/ThemeContext";
@@ -21,12 +22,12 @@ function AppGate() {
 
   if (isDevUi) {
     return (
-      <Suspense fallback={<LoadingScreen label="Loading design system" />}>
+      <Suspense fallback={<LoadingScreen label={translate("loading.design")} />}>
         <DevUiPage />
       </Suspense>
     );
   }
-  if (!auth.authReady) return <LoadingScreen label="Connecting with Database Ledger" />;
+  if (!auth.authReady) return <LoadingScreen label={translate("loading.connecting")} />;
   if (auth.user) return <Workspace view={view} navigate={navigate} location={location} />;
 
   if (isPublicView(view)) {

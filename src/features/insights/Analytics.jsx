@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from "react";
 import { BarChart3 } from "lucide-react";
 import { useBooks } from "../../app/AppContext";
+import { useLanguage } from "../../shared/i18n/LanguageContext";
 import { useReadingGoal } from "../../shared/lib/useReadingGoal";
 import { ALL_TIME, computeInsights, reportYears } from "./analyticsModel";
 import InsightsHero from "./InsightsHero";
@@ -8,6 +9,7 @@ import { Rhythm, Records, StatStrip, Taste, Verdicts, YearShelf } from "./Insigh
 
 /** Reading insights: a year (or all time) in numbers, taste, rhythm and records. */
 function Analytics() {
+  const { t } = useLanguage();
   const { books } = useBooks();
   const currentYear = new Date().getFullYear();
   const [scope, setScope] = useState(currentYear);
@@ -34,9 +36,9 @@ function Analytics() {
       ) : (
         <div className="pk-ins-empty">
           <BarChart3 size={28} aria-hidden="true" />
-          <h3>{scope === ALL_TIME ? "No finished books yet" : `Nothing finished in ${scope} yet`}</h3>
-          <p>Mark a book as finished and its pages, genres and ratings will fill this page.</p>
-          {scope !== ALL_TIME && years.length > 1 && <p>Try another year above.</p>}
+          <h3>{scope === ALL_TIME ? t("insights.empty.allTime") : t("insights.empty.year", { year: scope })}</h3>
+          <p>{t("insights.empty.body")}</p>
+          {scope !== ALL_TIME && years.length > 1 && <p>{t("insights.empty.otherYear")}</p>}
         </div>
       )}
     </div>

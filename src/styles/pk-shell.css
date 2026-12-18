@@ -589,7 +589,10 @@
   min-width: 0;
 }
 .pk-header__actions {
+  display: flex;
   flex: none;
+  align-items: center;
+  gap: var(--pk-space-3);
 }
 .pk-kicker {
   font: 700 var(--pk-text-xs) / 1 var(--pk-font-ui);
@@ -605,11 +608,6 @@
   margin-top: var(--pk-space-2);
   font: 600 var(--pk-text-3xl) / var(--pk-leading-tight) var(--pk-font-display);
   color: var(--pk-ink);
-}
-.pk-header__actions {
-  display: flex;
-  align-items: center;
-  gap: var(--pk-space-3);
 }
 .pk-search-trigger {
   display: inline-flex;
@@ -800,7 +798,7 @@
 /* The palette has its own focus cue (the highlighted row); no boxed ring on the field. */
 .pk-palette__search input:focus,
 .pk-palette__search input:focus-visible {
-  border: 0 !important;
+  border: 0;
   box-shadow: none;
   outline: none;
 }

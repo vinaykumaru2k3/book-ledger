@@ -106,16 +106,14 @@
   background: var(--shelf-accent);
 }
 .pk-case__plate::after {
-  /* Two brass screws. */
+  /* Two brass screws, top and bottom of the plate's right edge. */
   content: "";
   position: absolute;
-  top: 7px;
-  right: 7px;
+  inset: 7px 7px 7px auto;
   width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #fff6d6, #8a6a2a);
-  box-shadow: 0 calc(100% + 0px) 0 transparent;
+  background:
+    radial-gradient(circle at 35% 35%, #fff6d6, #8a6a2a 70%, transparent 72%) top / 5px 5px no-repeat,
+    radial-gradient(circle at 35% 35%, #fff6d6, #8a6a2a 70%, transparent 72%) bottom / 5px 5px no-repeat;
 }
 .pk-case__name {
   overflow: hidden;

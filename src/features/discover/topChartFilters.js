@@ -247,11 +247,8 @@ export function lovedScore(item) {
   return (average * count + PRIOR_MEAN * PRIOR_WEIGHT) / (count + PRIOR_WEIGHT);
 }
 
-export const CHART_MODES = [
-  { id: "read", label: "Most read" },
-  { id: "loved", label: "Best loved" },
-  { id: "recent", label: "Recent" },
-];
+/** Ranking modes; their names are `chart.mode.<id>` in the dictionary. */
+export const CHART_MODES = [{ id: "read" }, { id: "loved" }, { id: "recent" }];
 
 /** The chart reordered for a mode, re-ranked from 1. */
 export function chartFor(chart, mode, now = new Date()) {

@@ -5,6 +5,7 @@
  * in a single batched write so a failure can't leave a half-renamed shelf.
  */
 import { useMemo } from "react";
+import { translate as t } from "../../shared/i18n/translate";
 
 // The palette's jewel tones (design-tokens.css), one per shelf.
 const SHELF_COLORS = [
@@ -46,7 +47,7 @@ export function useShelvesController(books, updateManyBooks, notify) {
     const trimmed = newName.trim();
     if (!trimmed || trimmed === oldName) return false;
     if (uniqueShelves.includes(trimmed)) {
-      notify("A shelf with this name already exists.", "error");
+      notify(t("toast.shelfExists"), "error");
       return false;
     }
 
@@ -54,7 +55,7 @@ export function useShelvesController(books, updateManyBooks, notify) {
       id: book.id,
       updates: { shelves: book.shelves.map((s) => (s === oldName ? trimmed : s)) },
     }));
-    return updateManyBooks(changes, `Shelf renamed to "${trimmed}".`);
+    return updateManyBooks(changes, t("toast.shelfRenamed", { name: trimmed }));
   }
 
   async function deleteShelf(shelfName) {
@@ -62,7 +63,7 @@ export function useShelvesController(books, updateManyBooks, notify) {
       id: book.id,
       updates: { shelves: book.shelves.filter((s) => s !== shelfName) },
     }));
-    await updateManyBooks(changes, `Shelf "${shelfName}" removed. Its books are still in your library.`);
+    await updateManyBooks(changes, t("toast.shelfRemoved", { name: shelfName }));
   }
 
   /**
@@ -77,8 +78,8 @@ export function useShelvesController(books, updateManyBooks, notify) {
       .map((book) => ({ id: book.id, updates: { shelves: [...(book.shelves || []), name] } }));
     if (!changes.length) return true;
     const isNew = !uniqueShelves.includes(name);
-    const count = changes.length === 1 ? "1 book" : `${changes.length} books`;
-    return updateManyBooks(changes, isNew ? `Shelf "${name}" created with ${count}.` : `Added ${count} to "${name}".`);
+    const count = changes.length === 1 ? t("toast.bookCount.one") : t("toast.bookCount.many", { count: changes.length });
+    return updateManyBooks(changes, isNew ? t("toast.shelfCreated", { name, count }) : t("toast.shelfAdded", { name, count }));
   }
 
   return { uniqueShelves, shelfBooks, getPreset, renameShelf, deleteShelf, addToShelf };

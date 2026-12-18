@@ -114,7 +114,7 @@ Size: S ≈ a few hours, M ≈ a day, L ≈ several days.
 - Fonts (Latin + Kannada subsets, `display=swap`).
 - **i18n foundation:** a tiny `t()` + `useLanguage()` (no heavy library), `en` and `kn` dictionaries, language
   stored per user, `<html lang>` kept in sync. Existing UI strings move into the dictionary as pages are migrated.
-- Primitives in `shared/ui/`: `Button`, `Card`, `Dialog` (focus trap), `Tabs`, inputs, `Badge`, `Skeleton`, `Toast`, `EmptyState`, `Cover`, `ProgressRibbon`, `LanguageToggle`.
+- Primitives in `shared/ui/` (since moved to `shared/pk/`): `Button`, `Card`, `Dialog` (focus trap), `Tabs`, inputs, `Badge`, `Skeleton`, `Toast`, `EmptyState`, `Cover`, `ProgressRibbon`, `LanguageToggle`.
 - Hidden `/dev/ui` page showing every primitive and state, in both languages.
 - CI: Firebase preview channels per PR; wire `npm run validate:data` into CI (used from K0).
 - **Done when:** primitives pass contrast at 3 widths, Kannada and Latin both render with the right fonts, old app unchanged.

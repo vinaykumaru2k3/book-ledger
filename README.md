@@ -78,7 +78,7 @@ src/
 ├── main.jsx          Entry point
 ├── app/              Shell: providers, sidebar, routing, page registry (views.js)
 ├── features/         One folder per product area: library, shelves, discover, insights, galaxy, auth, landing
-├── shared/ui/        Reusable components: Button, Modal, Pagination, SearchField, Cover, ...
+├── shared/           pk/ components (Button, Dialog, BookCover, Toast, ...), i18n/ text, lib/ helpers
 ├── services/         Firebase and book-catalogue (Google Books / Open Library) clients
 ├── domain/           Pure rules about books and libraries (no React, no I/O)
 └── styles/           CSS split by area; index.css sets the order
@@ -94,7 +94,7 @@ step-by-step example of adding a new page.
 
 1. Put rules in `domain/` (or a feature's `*Model.js`) with no React or Firebase, and cover them with a test next to the file.
 2. Keep Firestore access inside a feature's `use*Controller` hook; components use the context hooks.
-3. Build dialogs on `shared/ui/Modal` and buttons on `shared/ui/Button`; register new pages in `app/views.js`.
+3. Build screens from `shared/pk/` (`Dialog`, `Button`, `Field`, …; browse them at `/dev/ui`), put user-facing text in `shared/i18n/en.js`, and register new pages in `app/views.js`.
 4. Run `npm test && npm run build` before opening a PR.
 
 ## Tech

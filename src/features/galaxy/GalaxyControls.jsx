@@ -1,9 +1,11 @@
 import React from "react";
 import { ChevronDown, RotateCcw, Search } from "lucide-react";
 import { STATUSES } from "../../domain/status";
+import { useLanguage } from "../../shared/i18n/LanguageContext";
 
 /** Search box, clustering mode and status filter chips above the graph. */
 function GalaxyControls({ books, query, onQuery, clusterBy, onClusterBy, statusFilter, onStatusFilter, onResetCamera }) {
+  const { t } = useLanguage();
   const chip = (key, label, count) => (
     <button
       key={key}
@@ -21,8 +23,8 @@ function GalaxyControls({ books, query, onQuery, clusterBy, onClusterBy, statusF
           <Search size={16} aria-hidden="true" />
           <input
             type="text"
-            placeholder="Search books..."
-            aria-label="Search the galaxy"
+            placeholder={t("galaxy.searchPlaceholder")}
+            aria-label={t("galaxy.searchLabel")}
             value={query}
             onChange={(event) => onQuery(event.target.value)}
           />
@@ -34,26 +36,26 @@ function GalaxyControls({ books, query, onQuery, clusterBy, onClusterBy, statusF
               value={clusterBy}
               onChange={(event) => onClusterBy(event.target.value)}
               className="galaxy-select"
-              aria-label="Cluster by"
+              aria-label={t("galaxy.clusterLabel")}
             >
-              <option value="none">No Cluster</option>
-              <option value="status">By Status</option>
-              <option value="author">By Author</option>
+              <option value="none">{t("galaxy.cluster.none")}</option>
+              <option value="status">{t("galaxy.cluster.status")}</option>
+              <option value="author">{t("galaxy.cluster.author")}</option>
             </select>
             <ChevronDown size={16} aria-hidden="true" />
           </div>
 
           <button type="button" onClick={onResetCamera} className="galaxy-btn">
             <RotateCcw size={15} aria-hidden="true" />
-            Reset
+            {t("galaxy.reset")}
           </button>
         </div>
       </div>
 
       <div className="galaxy-filters">
-        {chip("all", "All", books.length)}
-        {Object.entries(STATUSES).map(([key, status]) =>
-          chip(key, status.label, books.filter((book) => book.status === key).length)
+        {chip("all", t("galaxy.filterAll"), books.length)}
+        {Object.keys(STATUSES).map((key) =>
+          chip(key, t(`status.${key}`), books.filter((book) => book.status === key).length)
         )}
       </div>
     </>

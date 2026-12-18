@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { getCoverStyle, getInitials } from "../lib/cover";
+import { translate } from "../i18n/translate";
 
 /**
  * A book cover with physical depth: spine highlight, page edge and shadow.
@@ -19,7 +20,7 @@ function BookCover({ book, size = "md", className = "" }) {
       data-cover-id={book?.id}
     >
       {showImage ? (
-        <img src={book.coverUrl} alt={title ? `Cover of ${title}` : "Book cover"} loading="lazy" onError={() => setFailedUrl(book.coverUrl)} />
+        <img src={book.coverUrl} alt={title ? translate("cover.alt", { title }) : translate("cover.altGeneric")} loading="lazy" onError={() => setFailedUrl(book.coverUrl)} />
       ) : (
         <div className="pk-cover__jacket" aria-hidden="true">
           <span className="pk-cover__initials">{getInitials(title)}</span>

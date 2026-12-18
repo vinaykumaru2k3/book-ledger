@@ -131,7 +131,7 @@ describe("ConstellationGraph", () => {
 
   it("filters stars by status and search", () => {
     const { container } = renderGraph();
-    fireEvent.change(screen.getByPlaceholderText("Search books..."), { target: { value: "emma" } });
+    fireEvent.change(screen.getByPlaceholderText("Search books…"), { target: { value: "emma" } });
     expect(stars(container)).toHaveLength(1);
   });
 });

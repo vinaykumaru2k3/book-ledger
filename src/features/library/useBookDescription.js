@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { DESCRIPTION_PLACEHOLDER, fetchOpenLibraryDescription } from "../../services/bookApi";
-
-const NOT_AVAILABLE = "No description available for this book.";
+import { translate } from "../../shared/i18n/translate";
 
 /**
  * The synopsis to show for a book. Uses the stored description when there is
@@ -16,7 +15,7 @@ export function useBookDescription(book) {
     setFetched(null);
     if (stored || !workKey) return undefined;
     let active = true;
-    fetchOpenLibraryDescription(workKey).then((text) => active && setFetched(text || NOT_AVAILABLE));
+    fetchOpenLibraryDescription(workKey).then((text) => active && setFetched(text || translate("details.noDescription")));
     return () => {
       active = false;
     };

@@ -1,6 +1,6 @@
 import React, { Suspense, useCallback, useMemo, useState } from "react";
-import LoadingPanel from "../shared/ui/LoadingPanel";
-import Toast from "../shared/ui/Toast";
+import LoadingPanel from "../shared/pk/LoadingPanel";
+import Toast from "../shared/pk/Toast";
 import { useLanguage } from "../shared/i18n/LanguageContext";
 import BookFormModal from "../features/library/book-form/BookFormModal";
 import BookDetailsModal from "../features/library/BookDetailsModal";
@@ -78,15 +78,12 @@ function Workspace({ view, navigate, location }) {
 
         {/* Keyed by view so the entrance animation replays on every navigation. */}
         <main id="main" className="pk-page" key={view} tabIndex={-1}>
-          <Suspense fallback={<LoadingPanel label="Loading view..." />}>
+          <Suspense fallback={<LoadingPanel label={t("loading.view")} />}>
             {page ? (
               page.bare ? (
                 <page.Component params={location.params} path={buildPath(view, location.params)} navigate={navigate} />
               ) : (
-                <div
-                  className="library-panel recommendations-panel-wrapper"
-                  style={page.fullBleed ? { padding: 0, overflow: "hidden" } : undefined}
-                >
+                <div className={page.fullBleed ? "pk-panel pk-panel--bleed" : "pk-panel"}>
                   <page.Component navigate={navigate} />
                 </div>
               )

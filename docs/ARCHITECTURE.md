@@ -13,7 +13,7 @@ src/
 ├── app/                     The shell: wiring, navigation, routing        (may use everything)
 ├── features/                One folder per product area                   (see below)
 │   ├── auth/  landing/  library/  shelves/  discover/  insights/  galaxy/
-├── shared/ui/               Reusable, feature-agnostic components         (domain, shared)
+├── shared/                  pk/ components, i18n/ dictionary, lib/ helpers (domain, shared)
 ├── services/                Firebase + book-catalogue clients             (domain, services)
 ├── domain/                  Pure rules about books and libraries          (domain)
 └── styles/                  CSS, split by area (see "Styling")
@@ -23,7 +23,7 @@ src/
 |---|---|---|
 | `domain/` | itself (and `lucide-react` icons for statuses) | React, Firebase, the network |
 | `services/` | `domain/`, itself | React |
-| `shared/ui/` | `domain/`, itself | features, app, services |
+| `shared/` | `domain/`, itself | features, app, services |
 | `features/<x>/` | itself, `shared/`, `domain/`, `services/`, `app/AppContext` | other features (one allowed link: `shelves → library`) · Firebase outside a `use*Controller` hook |
 | `app/` | everything | – |
 
@@ -52,8 +52,8 @@ those hooks and never create their own Firestore subscriptions.
 - `shared/i18n/` – all user-facing text (English only) in one dictionary, `en.js`; `translate()` (pure) and
   `useLanguage()` → `{ t }`. Keeping wording in one place makes it easy to find and change.
 - `shared/lib/` – small helpers: `viewTransition.js` (the cover-to-dialog shared-element animation, with a plain fallback) and `cover.js` (generated cover colours and initials).
-- `shared/ui/` – the few older components still used by pages that have not been redesigned yet (`Button`, `Cover`,
-  `LoadingPanel`, `LoadingScreen`, `Toast`, `ErrorBoundary`). They are removed page by page as the redesign proceeds (plan.md, phase R10).
+- Feedback components live in `shared/pk/` too: `BookLoader`, `LoadingScreen`, `LoadingPanel`, `Toast` and the app-wide
+  `ErrorBoundary` (styled in `styles/pk-feedback.css`). The older `shared/ui/` folder is gone.
 
 ### `features/` – one folder per product area
 | Feature | Contents |
@@ -115,8 +115,9 @@ One Firestore document per book at `users/{uid}/books/{bookId}`:
 - **Knowledge Galaxy.** `buildGraphData` links books by shared author (+3), shelf (+2 each) and tag (+1 each); `stepSimulation` runs inside `requestAnimationFrame` and sleeps once the layout settles.
 
 ## Styling
-- Light theme only. Colours, type and shadows are CSS variables in `styles/tokens.css`.
-- `styles/index.css` imports every stylesheet. **Order matters** (later files override earlier ones), so keep the order and add new files deliberately. Files are named for the area they style (`book-card.css`, `auth.css`, `discover.css`, …).
+- Colours, type, spacing, radii, shadows and z-index layers are `--pk-*` CSS variables in `styles/design-tokens.css`; each theme's colours are generated into `styles/themes.css` from `features/theme/palettes.js` (a test keeps the two in sync). Stylesheets read only `--pk-*` tokens, and stacking uses `--pk-z-nav`, `--pk-z-menu`, `--pk-z-dialog` and `--pk-z-toast` rather than raw numbers.
+- `styles/base.css` holds the element resets, written with `:where()` so any component class overrides them.
+- `styles/index.css` imports every stylesheet. **Order matters** (later files override earlier ones), so keep the order and add new files deliberately. Files are named `pk-<area>.css` for the area they style (`pk-shell.css`, `pk-library.css`, `pk-discover.css`, …).
 - The Knowledge Galaxy canvas is intentionally dark ("night sky") and styled in `styles/galaxy.css`.
 
 ## Security model

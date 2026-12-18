@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useBooks } from "../../app/AppContext";
+import { useLanguage } from "../../shared/i18n/LanguageContext";
 import { buildGraphData, graphSignature } from "./graph";
 import { screenToWorld } from "./graphSimulation";
 import { useForceSimulation } from "./useForceSimulation";
@@ -16,6 +17,7 @@ const IDLE = { mode: "idle", node: null, startX: 0, startY: 0, lastX: 0, lastY: 
  * pan, scroll to zoom, double-click to focus, click to inspect.
  */
 export default function ConstellationGraph() {
+  const { t } = useLanguage();
   const { books } = useBooks();
   const svgRef = useRef(null);
 
@@ -251,7 +253,7 @@ export default function ConstellationGraph() {
       </svg>
 
       {!selectedNode && graphData.nodes.length > 0 && (
-        <div className="galaxy-hint">Click a node to view details - Double-click to focus - Drag to pan</div>
+        <div className="galaxy-hint">{t("galaxy.hint")}</div>
       )}
 
       {selectedNode && (

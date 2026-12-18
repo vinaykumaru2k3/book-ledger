@@ -61,12 +61,12 @@
   font: 400 var(--pk-text-sm) var(--pk-font-ui);
   color: var(--pk-ink-2);
 }
-.pk-result__snippet {
+.pk-result__text > .pk-result__snippet {
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  color: var(--pk-ink-3) !important;
+  color: var(--pk-ink-3);
 }
 .pk-result__chips {
   display: flex;

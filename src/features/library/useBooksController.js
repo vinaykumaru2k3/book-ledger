@@ -20,6 +20,7 @@ import {
 import { db } from "../../services/firebase";
 import { changedFields, contentKey, createBookFromForm, findNewBooks, normalizeBook, parseLedger } from "../../domain/book";
 import { findDuplicate } from "../../domain/library";
+import { translate as t } from "../../shared/i18n/translate";
 import { awaitAck } from "../../shared/lib/awaitAck";
 import { COVER_SEARCH_VERSION, CoverSearchIncomplete, findBestCover, needsCover } from "../../services/coverSearch";
 import { buildUpdates, lookupDetails, needsEnrichment } from "../../services/enrichment";
@@ -27,7 +28,6 @@ import { buildUpdates, lookupDetails, needsEnrichment } from "../../services/enr
 const BATCH_LIMIT = 400; // Firestore allows 500 operations per batch
 const MAX_IMPORT_BOOKS = 5000;
 const ENRICH_DELAY_MS = 1200; // gentle on the public APIs (Wikipedia rate-limits bursts)
-const OFFLINE_NOTE = "Saved on this device. It will sync when you are back online.";
 
 export function useBooksController(user, notify) {
   const [books, setBooks] = useState([]);
@@ -57,7 +57,7 @@ export function useBooksController(user, notify) {
    * write is confirmed *or* safely queued while offline (it never hangs), and
    * false when it was rejected, in which case the error is shown.
    */
-  async function commit(write, { message, failure, failureToast = "Sync failed." }) {
+  async function commit(write, { message, failure, failureToast = t("toast.syncFailed") }) {
     const reportFailure = () => {
       setSaveError(failure);
       notify(failureToast, "error");
@@ -68,7 +68,7 @@ export function useBooksController(user, notify) {
         reportFailure();
       });
       setSaveError("");
-      if (result === "queued") notify(OFFLINE_NOTE);
+      if (result === "queued") notify(t("toast.offline"));
       else if (message) notify(message);
       return true;
     } catch (err) {
@@ -81,7 +81,7 @@ export function useBooksController(user, notify) {
   /** Saves a whole book (a new one, or a full edit). Resolves true on success. */
   async function saveBook(book, message) {
     if (!user) {
-      notify("Sign in to save books.", "error");
+      notify(t("toast.signInToSave"), "error");
       return false;
     }
     const nextBook = normalizeBook(book);
@@ -111,16 +111,16 @@ export function useBooksController(user, notify) {
     } catch (err) {
       console.error(err);
       setSaveError("Batch update failed to sync to database.");
-      notify("Sync failed.", "error");
+      notify(t("toast.syncFailed"), "error");
       return false;
     }
   }
 
   async function deleteBook(book) {
     return commit(deleteDoc(bookDoc(book.id)), {
-      message: "Book removed from shelf.",
+      message: t("toast.removed"),
       failure: "Failed to delete the book from cloud storage.",
-      failureToast: "Failed to delete book.",
+      failureToast: t("toast.deleteFailed"),
     });
   }
 
@@ -159,12 +159,12 @@ export function useBooksController(user, notify) {
     const incoming = createBookFromForm(volumeForm);
     const key = contentKey(incoming);
     if (addingRef.current.has(key) || findDuplicate(booksRef.current, incoming)) {
-      notify("That book is already in your library.");
+      notify(t("toast.duplicate"));
       return false;
     }
     addingRef.current.add(key);
     try {
-      return await saveBook(incoming, "Added to library.");
+      return await saveBook(incoming, t("toast.added"));
     } finally {
       addingRef.current.delete(key);
     }
@@ -174,7 +174,7 @@ export function useBooksController(user, notify) {
   async function submitBook(editingId, form) {
     if (!form.title.trim()) return false;
     const existing = editingId ? booksRef.current.find((book) => book.id === editingId) : null;
-    return saveBook(createBookFromForm(form, existing), editingId ? "Book details updated." : "Book added to shelf.");
+    return saveBook(createBookFromForm(form, existing), editingId ? t("toast.updated") : t("toast.addedToShelf"));
   }
 
   /* ----------------------- Firestore listener ----------------------- */
@@ -268,7 +268,7 @@ export function useBooksController(user, notify) {
     anchor.click();
     // Revoking at once can cancel the download in some browsers; give it a moment.
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    notify("Ledger backup exported.");
+    notify(t("toast.exported"));
   }
 
   async function importLedger(event) {
@@ -280,20 +280,20 @@ export function useBooksController(user, notify) {
     try {
       incoming = parseLedger(await file.text());
     } catch {
-      notify("That file is not a valid ledger backup.", "error");
+      notify(t("toast.invalidBackup"), "error");
       return;
     }
     if (incoming.length > MAX_IMPORT_BOOKS) {
-      notify(`Backup has too many books (max ${MAX_IMPORT_BOOKS}).`, "error");
+      notify(t("toast.tooMany", { max: MAX_IMPORT_BOOKS }), "error");
       return;
     }
 
     const additions = findNewBooks(books, incoming);
     if (!additions.length) {
-      notify("No new books to import.");
+      notify(t("toast.nothingToImport"));
       return;
     }
-    await saveManyBooks(additions, `Imported ${additions.length} book${additions.length === 1 ? "" : "s"}.`);
+    await saveManyBooks(additions, additions.length === 1 ? t("toast.imported.one") : t("toast.imported.many", { count: additions.length }));
   }
 
   return {

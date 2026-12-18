@@ -1,3 +1,4 @@
+import { translate as t } from "../../shared/i18n/translate";
 
 export const GALAXY_COLORS = {
   done: "var(--pk-star-done)",
@@ -25,8 +26,8 @@ export function buildGraphData(books = []) {
 
     return {
       id: book.id,
-      title: book.title || "Untitled",
-      author: book.author || "Unknown Author",
+      title: book.title || t("book.untitled"),
+      author: book.author || t("book.unknownAuthor"),
       status: book.status || "want",
       rating: book.rating || 0,
       coverUrl: book.coverUrl || "",
@@ -67,14 +68,14 @@ export function buildGraphData(books = []) {
         a.author.toLowerCase() !== "unknown author"
       ) {
         weight += 3;
-        reasons.push(`Author: ${a.author}`);
+        reasons.push(t("galaxy.reason.author", { name: a.author }));
       }
 
       // Shared Shelves (+2 each)
       const sharedShelves = a.shelves.filter((s) => b.shelves.includes(s));
       if (sharedShelves.length > 0) {
         weight += sharedShelves.length * 2;
-        reasons.push(`Shelves: ${sharedShelves.join(", ")}`);
+        reasons.push(t("galaxy.reason.shelves", { names: sharedShelves.join(", ") }));
       }
 
       // Shared Tags / Genres (+1 each)
@@ -84,7 +85,7 @@ export function buildGraphData(books = []) {
 
       if (sharedTags.length > 0) {
         weight += sharedTags.length;
-        reasons.push(`Tags: ${sharedTags.slice(0, 2).join(", ")}`);
+        reasons.push(t("galaxy.reason.tags", { names: sharedTags.slice(0, 2).join(", ") }));
       }
 
       if (weight > 0) {

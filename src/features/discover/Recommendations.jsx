@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, Info, Plus, Shuffle, Sparkles, Star, X } fro
 import BookCover from "../../shared/pk/BookCover";
 import { langOf } from "../../shared/lib/script";
 import { useBooks } from "../../app/AppContext";
+import { useLanguage } from "../../shared/i18n/LanguageContext";
 import { useDiscoverActions } from "./useDiscoverActions";
 import { useRecommendations } from "./useRecommendations";
 
@@ -10,28 +11,30 @@ const compact = new Intl.NumberFormat(undefined, { notation: "compact", maximumF
 
 /** Rating and how many readers logged the book, when the catalogue knows them. */
 function Signals({ item }) {
+  const { t } = useLanguage();
   if (!item.rating && !item.readers) return null;
   return (
     <span className="pk-rec__signals">
       {item.rating > 0 && (
-        <span className="pk-rec__rating" aria-label={`Rated ${item.rating} out of 5`}>
+        <span className="pk-rec__rating" aria-label={t("discover.rated", { rating: item.rating })}>
           <Star size={12} fill="currentColor" aria-hidden="true" />
           {item.rating.toFixed(1)}
         </span>
       )}
-      {item.readers > 0 && <span>{compact.format(item.readers)} readers</span>}
+      {item.readers > 0 && <span>{t("discover.readers", { count: compact.format(item.readers) })}</span>}
     </span>
   );
 }
 
 /** A recommendation on a themed shelf. */
 function RecCard({ item, onAdd, onDetails, onDismiss }) {
+  const { t } = useLanguage();
   return (
     <article className="pk-rec__card">
-      <button type="button" className="pk-rec__cover" onClick={() => onDetails(item)} aria-label={`Details for ${item.title}`}>
+      <button type="button" className="pk-rec__cover" onClick={() => onDetails(item)} aria-label={t("discover.details", { title: item.title })}>
         <BookCover book={item} size="fluid" />
       </button>
-      <button type="button" className="pk-rec__dismiss" onClick={() => onDismiss(item.id)} aria-label={`Not for me: ${item.title}`} title="Not for me">
+      <button type="button" className="pk-rec__dismiss" onClick={() => onDismiss(item.id)} aria-label={t("discover.dismissFor", { title: item.title })} title={t("discover.dismiss")}>
         <X size={14} aria-hidden="true" />
       </button>
       <h4 className="pk-rec__title" lang={langOf(item.title)}>
@@ -44,7 +47,7 @@ function RecCard({ item, onAdd, onDetails, onDismiss }) {
       <Signals item={item} />
       <button type="button" className="pk-rec__add" onClick={() => onAdd(item)}>
         <Plus size={14} aria-hidden="true" />
-        Want to read
+        {t("discover.wantToRead")}
       </button>
     </article>
   );
@@ -52,10 +55,16 @@ function RecCard({ item, onAdd, onDetails, onDismiss }) {
 
 /** One themed, horizontally scrolling shelf of recommendations. */
 function RecRow({ row, actions }) {
+  const { t } = useLanguage();
   const track = useRef(null);
   const scroll = (direction) => track.current?.scrollBy({ left: direction * track.current.clientWidth * 0.85, behavior: "smooth" });
-  const title = row.kind === "author" ? `More by ${row.label}` : row.kind === "language" || row.kind === "catalogue" ? `In ${row.label}` : row.label;
-  const subtitle = row.kind === "catalogue" ? "Recently catalogued books" : row.reason;
+  const title =
+    row.kind === "author"
+      ? t("discover.row.author", { name: row.label })
+      : row.kind === "language" || row.kind === "catalogue"
+        ? t("discover.row.language", { name: row.label })
+        : row.label;
+  const subtitle = row.kind === "catalogue" ? t("discover.row.catalogue") : row.reason;
 
   return (
     <section className="pk-rec__row" aria-label={title}>
@@ -75,10 +84,10 @@ function RecRow({ row, actions }) {
         </div>
         {row.items.length > 3 && (
           <div className="pk-rec__arrows">
-            <button type="button" onClick={() => scroll(-1)} aria-label={`Scroll ${title} back`}>
+            <button type="button" onClick={() => scroll(-1)} aria-label={t("discover.row.scrollBack", { title })}>
               <ChevronLeft size={18} aria-hidden="true" />
             </button>
-            <button type="button" onClick={() => scroll(1)} aria-label={`Scroll ${title} forward`}>
+            <button type="button" onClick={() => scroll(1)} aria-label={t("discover.row.scrollForward", { title })}>
               <ChevronRight size={18} aria-hidden="true" />
             </button>
           </div>
@@ -95,15 +104,16 @@ function RecRow({ row, actions }) {
 
 /** The single best match, large. */
 function TopPick({ item, actions }) {
+  const { t } = useLanguage();
   return (
     <section className="pk-toppick" aria-labelledby="toppick-title">
-      <button type="button" className="pk-toppick__cover" onClick={() => actions.onDetails(item)} aria-label={`Details for ${item.title}`}>
+      <button type="button" className="pk-toppick__cover" onClick={() => actions.onDetails(item)} aria-label={t("discover.details", { title: item.title })}>
         <BookCover book={item} size="fluid" />
       </button>
       <div className="pk-toppick__body">
         <p className="pk-toppick__label">
           <Sparkles size={14} aria-hidden="true" />
-          Top pick for you
+          {t("discover.topPick")}
         </p>
         <h3 id="toppick-title" className="pk-toppick__title" lang={langOf(item.title)}>
           {item.title}
@@ -111,7 +121,7 @@ function TopPick({ item, actions }) {
         <p className="pk-toppick__author" lang={langOf(item.author)}>
           {item.author}
           {item.publishedYear ? ` · ${item.publishedYear}` : ""}
-          {item.pages ? ` · ${item.pages} pages` : ""}
+          {item.pages ? t("discover.pagesSuffix", { count: item.pages }) : ""}
         </p>
         <Signals item={item} />
         <p className="pk-toppick__why">
@@ -125,15 +135,15 @@ function TopPick({ item, actions }) {
         <div className="pk-toppick__actions">
           <button type="button" className="pk-toppick__primary" onClick={() => actions.onAdd(item)}>
             <Plus size={16} aria-hidden="true" />
-            Add to Want to read
+            {t("discover.addToWant")}
           </button>
           <button type="button" className="pk-toppick__ghost" onClick={() => actions.onDetails(item)}>
             <Info size={16} aria-hidden="true" />
-            Details
+            {t("discover.detailsShort")}
           </button>
           <button type="button" className="pk-toppick__ghost" onClick={() => actions.onDismiss(item.id)}>
             <X size={16} aria-hidden="true" />
-            Not for me
+            {t("discover.dismiss")}
           </button>
         </div>
       </div>
@@ -161,6 +171,7 @@ function Skeleton() {
 
 /** "For you": picks from your taste, explained, as a top pick and themed shelves. */
 function Recommendations() {
+  const { t } = useLanguage();
   const { books } = useBooks();
   const { groups, loading, error, refresh, dismiss, profile } = useRecommendations(books);
   const { quickAdd, viewDetails } = useDiscoverActions();
@@ -168,21 +179,21 @@ function Recommendations() {
   const personal = profile.bookCount > 0;
   const tasteAuthors = profile.authors.slice(0, 3).map((a) => a.name);
   const tasteGenres = profile.genres.slice(0, 3).map((g) => g.name);
-  const languages = ["English", ...profile.scripts.map((s) => s.name)];
+  const languages = [t("discover.taste.english"), ...profile.scripts.map((s) => s.name)];
 
   return (
     <div className="pk-recs">
       <section className="pk-rechero" aria-labelledby="rechero-title">
         <div className="pk-rechero__text">
-          <p className="pk-rechero__kicker">{personal ? `Based on ${profile.bookCount} books on your shelves` : "Start with what readers love"}</p>
+          <p className="pk-rechero__kicker">{personal ? t("discover.hero.personal", { count: profile.bookCount }) : t("discover.hero.starter")}</p>
           <h2 id="rechero-title" className="pk-rechero__title">
-            Picked <em>for you</em>
+            {t("discover.hero.titleLead")} <em>{t("discover.hero.titleEm")}</em>
           </h2>
           {personal ? (
-            <div className="pk-taste" aria-label="Your reading taste">
+            <div className="pk-taste" aria-label={t("discover.taste")}>
               {tasteAuthors.length > 0 && (
                 <p>
-                  <span className="pk-taste__label">You love</span>
+                  <span className="pk-taste__label">{t("discover.taste.authors")}</span>
                   {tasteAuthors.map((name) => (
                     <span key={name} className="pk-taste__chip" lang={langOf(name)}>
                       {name}
@@ -192,7 +203,7 @@ function Recommendations() {
               )}
               {tasteGenres.length > 0 && (
                 <p>
-                  <span className="pk-taste__label">Into</span>
+                  <span className="pk-taste__label">{t("discover.taste.genres")}</span>
                   {tasteGenres.map((name) => (
                     <span key={name} className="pk-taste__chip pk-taste__chip--genre">
                       {name}
@@ -201,7 +212,7 @@ function Recommendations() {
                 </p>
               )}
               <p>
-                <span className="pk-taste__label">Reading in</span>
+                <span className="pk-taste__label">{t("discover.taste.languages")}</span>
                 {languages.map((name) => (
                   <span key={name} className="pk-taste__chip pk-taste__chip--lang">
                     {name}
@@ -210,12 +221,12 @@ function Recommendations() {
               </p>
             </div>
           ) : (
-            <p className="pk-rechero__sub">Add and rate a few books, and these picks will follow your taste.</p>
+            <p className="pk-rechero__sub">{t("discover.hero.sub")}</p>
           )}
         </div>
         <button type="button" className="pk-rechero__shuffle" onClick={refresh} disabled={loading}>
           <Shuffle size={16} aria-hidden="true" className={loading ? "pk-spin" : ""} />
-          {loading ? "Finding books…" : "Shuffle picks"}
+          {loading ? t("discover.finding") : t("discover.shuffle")}
         </button>
       </section>
 
@@ -225,13 +236,13 @@ function Recommendations() {
         <div className="pk-rec__message" role="alert">
           <p>{error}</p>
           <button type="button" className="pk-toppick__primary" onClick={refresh}>
-            Try again
+            {t("discover.tryAgain")}
           </button>
         </div>
       ) : !groups.top ? (
         <div className="pk-rec__message">
           <Sparkles size={22} aria-hidden="true" />
-          <p>No new picks right now. Shuffle for a fresh set.</p>
+          <p>{t("discover.empty")}</p>
         </div>
       ) : (
         <>

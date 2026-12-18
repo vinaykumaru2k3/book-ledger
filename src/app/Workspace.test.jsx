@@ -157,7 +157,7 @@ describe("navigation", () => {
 
   it("renders the knowledge galaxy", async () => {
     renderAt("/galaxy");
-    expect(await screen.findByPlaceholderText("Search books...", {}, LAZY)).toBeTruthy();
+    expect(await screen.findByPlaceholderText("Search books…", {}, LAZY)).toBeTruthy();
     expect(document.querySelectorAll(".galaxy-canvas circle").length).toBeGreaterThanOrEqual(3);
   });
 

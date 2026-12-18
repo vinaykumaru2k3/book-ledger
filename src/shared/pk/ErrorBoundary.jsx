@@ -1,8 +1,11 @@
 import React from "react";
+import { translate as t } from "../i18n/translate";
+import Button from "./Button";
 
 /**
  * Last line of defence: a render error anywhere below shows a recovery screen
  * instead of a blank page (which is how earlier crashes looked to users).
+ * It sits outside the language provider, so it reads the dictionary directly.
  */
 export default class ErrorBoundary extends React.Component {
   state = { error: null };
@@ -18,12 +21,12 @@ export default class ErrorBoundary extends React.Component {
   render() {
     if (!this.state.error) return this.props.children;
     return (
-      <div role="alert" style={{ padding: "3rem 1.5rem", maxWidth: 520, margin: "0 auto", textAlign: "center" }}>
-        <h1 style={{ fontFamily: "'Playfair Display', serif" }}>Something went wrong</h1>
-        <p>Your books are safe. Reloading the page usually fixes this.</p>
-        <button className="button primary" type="button" onClick={() => window.location.assign("/")}>
-          Reload Pustaka
-        </button>
+      <div className="pk-crash" role="alert">
+        <h1 className="pk-crash__title">{t("error.title")}</h1>
+        <p className="pk-crash__body">{t("error.body")}</p>
+        <Button variant="primary" onClick={() => window.location.assign("/")}>
+          {t("error.reload")}
+        </Button>
       </div>
     );
   }

@@ -92,7 +92,7 @@
   position: fixed;
   top: 12px;
   left: 50%;
-  z-index: 40;
+  z-index: var(--pk-z-nav);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -167,7 +167,7 @@
   font: 600 var(--pk-text-xs) var(--pk-font-ui);
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  animation: pk-rise 800ms 100ms var(--pk-ease) both;
+  animation: pk-land-rise 800ms 100ms var(--pk-ease) both;
 }
 .pk-hero__dot {
   width: 24px;
@@ -187,7 +187,7 @@
 }
 .pk-hero__line {
   display: block;
-  animation: pk-rise 900ms 200ms var(--pk-ease) both;
+  animation: pk-land-rise 900ms 200ms var(--pk-ease) both;
 }
 .pk-hero__line--gold {
   padding-bottom: 0.08em;
@@ -200,14 +200,14 @@
   max-width: 33rem;
   color: var(--cream-2);
   font: 400 clamp(1rem, 1.4vw, 1.12rem) / 1.7 var(--pk-font-ui);
-  animation: pk-rise 900ms 440ms var(--pk-ease) both;
+  animation: pk-land-rise 900ms 440ms var(--pk-ease) both;
 }
 .pk-hero__actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--pk-space-4);
-  animation: pk-rise 900ms 560ms var(--pk-ease) both;
+  animation: pk-land-rise 900ms 560ms var(--pk-ease) both;
 }
 .pk-hero__explore {
   display: inline-flex;
@@ -230,7 +230,7 @@
   background: linear-gradient(to bottom, transparent, var(--night));
   pointer-events: none;
 }
-@keyframes pk-rise {
+@keyframes pk-land-rise {
   from {
     opacity: 0;
     transform: translateY(16px);
@@ -252,7 +252,7 @@
   padding: 1.5rem 0 3.5rem;
   container-type: inline-size;
   perspective: 1800px;
-  animation: pk-rise 1000ms 200ms var(--pk-ease) both;
+  animation: pk-land-rise 1000ms 200ms var(--pk-ease) both;
 }
 .pk-openbook {
   position: relative;
@@ -1352,7 +1352,7 @@
   font: 500 clamp(2.4rem, 5vw, 4.4rem) / 1.04 var(--pk-font-display);
   font-variation-settings: "opsz" 144;
   letter-spacing: -0.025em;
-  animation: pk-rise 800ms 100ms var(--pk-ease) both;
+  animation: pk-land-rise 800ms 100ms var(--pk-ease) both;
 }
 .pk-auth__panelTitle:lang(kn) {
   line-height: 1.3;
@@ -1419,7 +1419,7 @@
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   color: var(--cream);
-  animation: pk-rise 800ms 200ms var(--pk-ease) both;
+  animation: pk-land-rise 800ms 200ms var(--pk-ease) both;
 }
 .pk-authcard__title {
   font: 500 2.1rem / 1.1 var(--pk-font-display);
@@ -1668,11 +1668,6 @@
  * travels across the screen (sliding in, parallax, scrolling covers, the flying star,
  * floating, spinning) is switched off or turned into a plain fade.
  */
-@keyframes pk-fade {
-  from {
-    opacity: 0;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .pk-hero__kicker,
   .pk-hero__line,

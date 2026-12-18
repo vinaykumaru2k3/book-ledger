@@ -1,26 +1,15 @@
 /*
  * Stylesheet entry. ORDER MATTERS: later files override earlier ones, so keep
- * this list in the same order. Each file is named for the area it styles.
+ * this list in the same order. Each file is named for the area it styles, and
+ * every file reads only the `--pk-*` tokens (design-tokens.css + themes.css).
  */
 @import "./design-tokens.css";
 @import "./themes.css";
-@import "./tokens.css";
 @import "./base.css";
-@import "./buttons.css";
-@import "./workspace.css";
-@import "./loaders.css";
-@import "./cover.css";
-@import "./book-card.css";
-@import "./modals.css";
-@import "./toast.css";
-@import "./responsive.css";
-@import "./details-modal.css";
-@import "./discover.css";
-@import "./shelves.css";
 @import "./pk-insights.css";
-@import "./polish.css";
 @import "./galaxy.css";
 @import "./pk-primitives.css";
+@import "./pk-feedback.css";
 @import "./pk-shell.css";
 @import "./pk-library.css";
 @import "./pk-dashboard.css";

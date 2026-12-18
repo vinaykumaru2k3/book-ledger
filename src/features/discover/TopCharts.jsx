@@ -4,6 +4,8 @@ import BookCover from "../../shared/pk/BookCover";
 import { langOf } from "../../shared/lib/script";
 import { searchOpenLibrary } from "../../services/bookApi";
 import { useBooks } from "../../app/AppContext";
+import { useLanguage } from "../../shared/i18n/LanguageContext";
+import { translate } from "../../shared/i18n/translate";
 import { useDiscoverActions } from "./useDiscoverActions";
 import { alreadyOwned } from "./recommendationsModel";
 import { CANDIDATES, CHART_FIELDS, CHART_MODES, GENRES, chartFor, curateChart, recentSince } from "./topChartFilters";
@@ -35,9 +37,9 @@ function useChart(genre) {
         const docs = await searchOpenLibrary({ ...genre.query, sort: "readinglog", lang: "en", fields: CHART_FIELDS }, CANDIDATES);
         const chart = curateChart(docs, genre.id);
         if (chart.length) cache.set(genre.id, chart);
-        if (!isCancelled()) setState({ chart, loading: false, error: chart.length ? "" : "Open Library sent back no books for this chart." });
+        if (!isCancelled()) setState({ chart, loading: false, error: chart.length ? "" : translate("chart.error.empty") });
       } catch {
-        if (!isCancelled()) setState({ chart: [], loading: false, error: "Couldn't reach Open Library. Check your connection and try again." });
+        if (!isCancelled()) setState({ chart: [], loading: false, error: translate("chart.error.offline") });
       }
     },
     [genre],
@@ -55,19 +57,20 @@ function useChart(genre) {
 }
 
 function Signals({ item }) {
+  const { t } = useLanguage();
   return (
     <span className="pk-chart__signals">
       {item.rating > 0 && (
-        <span className="pk-chart__rating" aria-label={`Rated ${item.rating} out of 5 by ${item.ratingCount} readers`}>
+        <span className="pk-chart__rating" aria-label={t("discover.ratedBy", { rating: item.rating, count: item.ratingCount })}>
           <Star size={12} fill="currentColor" aria-hidden="true" />
           {item.rating.toFixed(1)}
         </span>
       )}
-      {item.readers > 0 && <span>{compact.format(item.readers)} readers</span>}
+      {item.readers > 0 && <span>{t("discover.readers", { count: compact.format(item.readers) })}</span>}
       {item.readingNow > 0 && (
         <span className="pk-chart__now">
           <span className="pk-chart__pulse" aria-hidden="true" />
-          {compact.format(item.readingNow)} reading now
+          {t("discover.readingNow", { count: compact.format(item.readingNow) })}
         </span>
       )}
     </span>
@@ -76,30 +79,32 @@ function Signals({ item }) {
 
 /** "Want to read", or a quiet mark when the book is already on your shelves. */
 function ChartAction({ item, owned, onAdd, large = false }) {
+  const { t } = useLanguage();
   if (owned) {
     return (
-      <span className={`pk-chart__owned${large ? " pk-chart__owned--lg" : ""}`} title="On your shelf">
+      <span className={`pk-chart__owned${large ? " pk-chart__owned--lg" : ""}`} title={t("chart.owned")}>
         <Check size={14} aria-hidden="true" />
-        <span className="pk-chart__actionLabel">On your shelf</span>
+        <span className="pk-chart__actionLabel">{t("chart.owned")}</span>
       </span>
     );
   }
   return (
-    <button type="button" className={`pk-chart__add${large ? " pk-chart__add--lg" : ""}`} onClick={() => onAdd(item)} aria-label={`Add ${item.title} to Want to read`}>
+    <button type="button" className={`pk-chart__add${large ? " pk-chart__add--lg" : ""}`} onClick={() => onAdd(item)} aria-label={t("discover.addTitleToWant", { title: item.title })}>
       <Plus size={14} aria-hidden="true" />
-      <span className="pk-chart__actionLabel">Want to read</span>
+      <span className="pk-chart__actionLabel">{t("discover.wantToRead")}</span>
     </button>
   );
 }
 
 function PodiumPlace({ item, owned, actions }) {
+  const { t } = useLanguage();
   return (
     <li className={`pk-podium__place pk-podium__place--${item.rank}`}>
-      <span className="pk-podium__rank" aria-label={`Number ${item.rank}`}>
+      <span className="pk-podium__rank" aria-label={t("chart.rank", { rank: item.rank })}>
         {item.rank === 1 ? <Crown size={18} aria-hidden="true" /> : null}
         {String(item.rank).padStart(2, "0")}
       </span>
-      <button type="button" className="pk-podium__cover" onClick={() => actions.onDetails(item)} aria-label={`Details for ${item.title}`}>
+      <button type="button" className="pk-podium__cover" onClick={() => actions.onDetails(item)} aria-label={t("discover.details", { title: item.title })}>
         <BookCover book={item} size="fluid" />
       </button>
       <h3 className="pk-podium__title" lang={langOf(item.title)}>
@@ -116,10 +121,11 @@ function PodiumPlace({ item, owned, actions }) {
 }
 
 function ChartRow({ item, owned, actions }) {
+  const { t } = useLanguage();
   return (
     <li className={`pk-chart__row${owned ? " pk-chart__row--owned" : ""}`}>
       <span className="pk-chart__rank">{item.rank}</span>
-      <button type="button" className="pk-chart__thumb" onClick={() => actions.onDetails(item)} aria-label={`Details for ${item.title}`}>
+      <button type="button" className="pk-chart__thumb" onClick={() => actions.onDetails(item)} aria-label={t("discover.details", { title: item.title })}>
         <BookCover book={item} size="fluid" />
       </button>
       <div className="pk-chart__body">
@@ -154,11 +160,12 @@ function Skeleton() {
 
 /** How much of this chart you have read, as a small ring. */
 function ChartScore({ read, shelved, total }) {
+  const { t } = useLanguage();
   const share = total ? read / total : 0;
   const r = 30;
   const length = 2 * Math.PI * r;
   return (
-    <div className="pk-chartscore" aria-label={`You have read ${read} of these ${total} books; ${shelved} are on your shelves`}>
+    <div className="pk-chartscore" aria-label={t("chart.score", { read, total, shelved })}>
       <svg viewBox="0 0 72 72" aria-hidden="true">
         <circle cx="36" cy="36" r={r} className="pk-chartscore__track" />
         <circle cx="36" cy="36" r={r} className="pk-chartscore__fill" strokeDasharray={`${length * share} ${length}`} />
@@ -168,10 +175,10 @@ function ChartScore({ read, shelved, total }) {
           {read}
           <span>/{total}</span>
         </p>
-        <p className="pk-chartscore__label">read from this chart</p>
-        {shelved > read && <p className="pk-chartscore__label">
-            {shelved - read} {read ? "more " : ""}on your shelves
-</p>}
+        <p className="pk-chartscore__label">{t("chart.score.read")}</p>
+        {shelved > read && (
+          <p className="pk-chartscore__label">{t(read ? "chart.score.shelvedMore" : "chart.score.shelved", { count: shelved - read })}</p>
+        )}
       </div>
     </div>
   );
@@ -179,6 +186,7 @@ function ChartScore({ read, shelved, total }) {
 
 /** Top Books: the most-read books in a genre, from Open Library's reading logs. */
 function TopCharts() {
+  const { t } = useLanguage();
   const { books } = useBooks();
   const { quickAdd, viewDetails } = useDiscoverActions();
   const [genre, setGenre] = useState(savedGenre);
@@ -207,11 +215,7 @@ function TopCharts() {
   // The podium is for the real top three; hiding owned books only trims the list.
   const podium = hideOwned ? [] : visible.slice(0, 3);
   const list = hideOwned ? visible : visible.slice(3);
-  const modeNote = {
-    read: "Ranked by readers who logged it on Open Library",
-    loved: "Ranked by rating, weighted so a few five-star votes can't jump the queue",
-    recent: `Only books first published since ${recentSince()}`,
-  }[mode];
+  const modeNote = t(`chart.note.${mode}`, { year: recentSince() });
 
   return (
     <div className="pk-charts">
@@ -219,17 +223,17 @@ function TopCharts() {
         <div className="pk-charthero__text">
           <p className="pk-charthero__kicker">
             <Trophy size={14} aria-hidden="true" />
-            Top books · live from reading logs
+            {t("chart.kicker")}
           </p>
           <h2 id="charthero-title" className="pk-charthero__title">
-            The <em>{genre.label.toLowerCase()}</em> chart
+            {t("chart.titleLead")} <em>{genre.label.toLowerCase()}</em> {t("chart.titleTail")}
           </h2>
           <p className="pk-charthero__sub">{genre.blurb}.</p>
         </div>
         {!loading && chart.length > 0 && <ChartScore read={read} shelved={owned.size} total={chart.length} />}
       </section>
 
-      <nav className="pk-chartgenres" aria-label="Charts">
+      <nav className="pk-chartgenres" aria-label={t("chart.genres")}>
         {GENRES.map((g) => (
           <button key={g.id} type="button" className="pk-chartgenres__pill" aria-pressed={g.id === genre.id} onClick={() => chooseGenre(g)}>
             {g.label}
@@ -238,17 +242,17 @@ function TopCharts() {
       </nav>
 
       <div className="pk-chartbar">
-        <div className="pk-chartmodes" role="radiogroup" aria-label="Rank by">
+        <div className="pk-chartmodes" role="radiogroup" aria-label={t("chart.rankBy")}>
           {CHART_MODES.map((m) => (
             <button key={m.id} type="button" role="radio" aria-checked={mode === m.id} className="pk-chartmodes__btn" onClick={() => setMode(m.id)}>
-              {m.label}
+              {t(`chart.mode.${m.id}`)}
             </button>
           ))}
         </div>
         <p className="pk-chartbar__note">{modeNote}</p>
         <label className="pk-chartbar__toggle">
           <input type="checkbox" checked={hideOwned} onChange={(e) => setHideOwned(e.target.checked)} />
-          Hide books I have
+          {t("chart.hideOwned")}
         </label>
       </div>
 
@@ -259,25 +263,25 @@ function TopCharts() {
           <p>{error}</p>
           <button type="button" className="pk-chart__add pk-chart__add--lg" onClick={retry}>
             <RefreshCw size={14} aria-hidden="true" />
-            Try again
+            {t("discover.tryAgain")}
           </button>
         </div>
       ) : visible.length === 0 ? (
         <div className="pk-chart__message">
           <BookOpen size={22} aria-hidden="true" />
-          <p>{hideOwned ? "You have every book on this chart. Impressive." : `No ${genre.label.toLowerCase()} books from the last ten years made this chart yet.`}</p>
+          <p>{hideOwned ? t("chart.allOwned") : t("chart.noneRecent", { genre: genre.label.toLowerCase() })}</p>
         </div>
       ) : (
         <>
           {podium.length > 0 && (
-            <ol className="pk-podium" aria-label="Top three">
+            <ol className="pk-podium" aria-label={t("chart.top3")}>
               {podium.map((item) => (
                 <PodiumPlace key={item.id} item={item} owned={owned.has(item.id)} actions={actions} />
               ))}
             </ol>
           )}
           {list.length > 0 && (
-            <ol className="pk-chart__list" aria-label={podium.length ? "The rest of the chart" : "The chart"}>
+            <ol className="pk-chart__list" aria-label={podium.length ? t("chart.rest") : t("chart.all")}>
               {list.map((item) => (
                 <ChartRow key={item.id} item={item} owned={owned.has(item.id)} actions={actions} />
               ))}

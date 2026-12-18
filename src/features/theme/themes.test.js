@@ -17,7 +17,8 @@ describe("palettes", () => {
   });
 
   it("keeps src/styles/themes.css in sync (run `npm run themes`)", () => {
-    const written = readFileSync(new URL("../../styles/themes.css", import.meta.url), "utf8");
+    // Line endings ignored: a Windows checkout (core.autocrlf) turns them into CRLF.
+    const written = readFileSync(new URL("../../styles/themes.css", import.meta.url), "utf8").replace(/\r\n/g, "\n");
     expect(written).toBe(buildThemesCss());
   });
 });

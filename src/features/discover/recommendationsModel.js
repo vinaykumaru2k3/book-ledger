@@ -15,6 +15,7 @@
  * 4. `groupRecommendations` arranges them as a top pick plus themed rows.
  */
 import { genreLabels } from "../../domain/library";
+import { translate as t } from "../../shared/i18n/translate";
 import { langOf } from "../../shared/lib/script";
 import { itemFromOpenLibraryDoc, looksLikeReferenceBook, normalizeTitle } from "../../services/bookApi";
 
@@ -170,10 +171,11 @@ export function buildTasteProfile(books) {
 /** Why an author or genre was chosen, worded by what you did with the book behind it. */
 export function reasonFor(book, fallback) {
   if (!book) return fallback;
-  if (book.favorite || book.rating >= 4 || (book.status === "done" && !(book.rating > 0 && book.rating < 3))) return `Because you loved ${book.title}`;
-  if (book.status === "reading") return `While you're reading ${book.title}`;
-  if (book.status === "want") return `Since ${book.title} is on your list`;
-  return `Because you read ${book.title}`;
+  const title = book.title;
+  if (book.favorite || book.rating >= 4 || (book.status === "done" && !(book.rating > 0 && book.rating < 3))) return t("discover.reason.loved", { title });
+  if (book.status === "reading") return t("discover.reason.reading", { title });
+  if (book.status === "want") return t("discover.reason.listed", { title });
+  return t("discover.reason.read", { title });
 }
 
 /** Weighted sampling without replacement: stronger entries are likelier, never certain. */
@@ -212,7 +214,7 @@ export function planQueries(profile, random = Math.random) {
       kind: "author",
       value: name,
       label: name,
-      reason: reasonFor(inspiringBook, `More by ${name}`),
+      reason: reasonFor(inspiringBook, t("discover.row.author", { name })),
       inspiringBook,
       weight: Math.min(score / topAuthor, 1),
       params: { author: name },
@@ -229,7 +231,7 @@ export function planQueries(profile, random = Math.random) {
         value: pick.name,
         label: language,
         group: `language:${script}`,
-        reason: `In ${language}, like ${pick.name}`,
+        reason: t("discover.reason.language", { language, author: pick.name }),
         inspiringBook: profile.inspiredBy("author", pick.name),
         weight: 0.75,
         params: { author: pick.name },
@@ -242,7 +244,7 @@ export function planQueries(profile, random = Math.random) {
         label: language,
         group: `language:${script}`,
         script,
-        reason: `Recently catalogued in ${language}`,
+        reason: t("discover.reason.catalogue", { language }),
         inspiringBook: null,
         weight: 0.45,
         params: { q: `language:${SCRIPT_CODES[script]}`, sort: "new" },
@@ -255,7 +257,7 @@ export function planQueries(profile, random = Math.random) {
       kind: "genre",
       value: name,
       label: titleCase(name),
-      reason: `Loved in ${titleCase(name)}`,
+      reason: t("discover.reason.genre", { genre: titleCase(name) }),
       inspiringBook: profile.inspiredBy("genre", name),
       weight: Math.min(score / topGenre, 1) * 0.85,
       params: { subject: name },
@@ -269,7 +271,7 @@ export function planQueries(profile, random = Math.random) {
       kind: "popular",
       value: subject,
       label: subject,
-      reason: `Widely read in ${subject}`,
+      reason: t("discover.reason.popular", { subject }),
       inspiringBook: null,
       weight: 0.5,
       params: { subject, sort: "readinglog" },

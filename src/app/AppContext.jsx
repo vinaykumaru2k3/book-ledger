@@ -4,6 +4,7 @@ import { useBooksController } from "../features/library/useBooksController";
 import { useShelvesController } from "../features/shelves/useShelvesController";
 import { formFromBook } from "../domain/book";
 import { withCoverTransition } from "../shared/lib/viewTransition";
+import { translate } from "../shared/i18n/translate";
 
 const AppContext = createContext(null);
 
@@ -65,9 +66,9 @@ export function AppProvider({ children }) {
   const signOut = async () => {
     try {
       await authController.signOut();
-      notify("Signed out successfully.");
+      notify(translate("toast.signedOut"));
     } catch {
-      notify("Could not complete sign out.", "error");
+      notify(translate("toast.signOutFailed"), "error");
     }
   };
   const auth = { ...authController, signOut };

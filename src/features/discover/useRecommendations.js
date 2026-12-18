@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { translate } from "../../shared/i18n/translate";
 import { searchOpenLibrary } from "../../services/bookApi";
 import { PER_QUERY, alreadyOwned, buildTasteProfile, groupRecommendations, pickRecommendations, planQueries } from "./recommendationsModel";
 
@@ -72,7 +73,7 @@ export function useRecommendations(books) {
         );
         if (cancelled) return;
         if (results.every((r) => !r.docs.length)) {
-          setError("We couldn't reach the book catalogue. Check your connection and try again.");
+          setError(translate("discover.error.offline"));
           setFetched([]);
           return;
         }
@@ -85,7 +86,7 @@ export function useRecommendations(books) {
         );
       } catch (e) {
         console.error("Recommendations engine error:", e);
-        if (!cancelled) setError("Failed to generate recommendations. Please try again.");
+        if (!cancelled) setError(translate("discover.error.failed"));
       } finally {
         if (!cancelled) setLoading(false);
       }
