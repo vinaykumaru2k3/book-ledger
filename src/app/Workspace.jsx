@@ -7,7 +7,6 @@ import BookDetailsModal from "../features/library/BookDetailsModal";
 import DeleteConfirmModal from "../features/library/DeleteConfirmModal";
 import LibraryPage from "../features/library/LibraryPage";
 import LibraryTabs from "../features/library/LibraryTabs";
-import LibraryDashboard from "../features/library/dashboard/LibraryDashboard";
 import ShelfHero from "../features/shelves/ShelfHero";
 import { computeLibraryStats, shelfFromRoute, shelfRoute } from "../domain/library";
 import { useApp, useBooks, useModal, useToast, useUi } from "./AppContext";
@@ -34,7 +33,7 @@ function Workspace({ view, navigate }) {
   const [paletteOpen, setPaletteOpen] = useState(false);
 
   const stats = useMemo(() => computeLibraryStats(books), [books]);
-  const { page, kickerKey, titleKey, titleVars, isLibrary, isHome } = describeRoute(view);
+  const { page, kickerKey, titleKey, titleVars, isLibrary } = describeRoute(view);
   const shelfName = shelfFromRoute(view);
   const anyDialogOpen = modal.open || Boolean(detailsBook) || Boolean(deleteConfirmBook);
 
@@ -60,8 +59,6 @@ function Workspace({ view, navigate }) {
         <PageHeader
           kicker={t(kickerKey)}
           title={t(titleKey, titleVars)}
-          stats={stats}
-          showStats={isLibrary && shelfName === null}
           onOpenCommand={openPalette}
           onAdd={openNewBook}
           onNavigate={navigate}
@@ -77,9 +74,7 @@ function Workspace({ view, navigate }) {
         {/* Keyed by view so the entrance animation replays on every navigation. */}
         <main id="main" className="pk-page" key={view} tabIndex={-1}>
           <Suspense fallback={<LoadingPanel label={t("loading.view")} />}>
-            {isHome ? (
-              <LibraryDashboard books={books} stats={stats} />
-            ) : page ? (
+            {page ? (
               page.bare ? (
                 <page.Component path={buildPath(view)} navigate={navigate} />
               ) : (

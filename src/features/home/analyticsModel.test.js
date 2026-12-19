@@ -30,33 +30,26 @@ describe("computeInsights", () => {
   it("only counts books finished in the chosen year", () => {
     expect(year.finishedCount).toBe(2);
     expect(year.pages).toBe(500);
-    expect(year.averagePages).toBe(250);
   });
 
-  it("places finishes by month, as books and pages", () => {
+  it("places finishes by month", () => {
     expect(year.monthlyBooks[2]).toBe(1);
     expect(year.monthlyBooks[5]).toBe(1);
-    expect(year.monthlyPages[2]).toBe(300);
     expect(year.busiestMonth).toBe(2);
   });
 
-  it("averages ratings and fills the histogram", () => {
+  it("averages ratings", () => {
     expect(year.averageRating).toBe("4.5");
-    expect(year.ratingHistogram.find((row) => row.stars === 5).count).toBe(1);
-    expect(year.ratingHistogram.find((row) => row.stars === 4).count).toBe(1);
   });
 
-  it("finds records", () => {
-    expect(year.records.longest.id).toBe("a");
-    expect(year.records.shortest.id).toBe("d");
-    expect(year.records.topRated.id).toBe("a");
-    expect(year.records.fastest.book.id).toBe("d");
-    expect(year.records.slowest.days).toBe(9);
+  it("takes the median days to finish, rounded", () => {
+    expect(year.medianDays).toBe(6);
+    const three = [...books, normalizeBook({ id: "f", title: "F", status: "done", startedAt: day(2025, 7, 1), finishedAt: day(2025, 7, 5) })];
+    expect(computeInsights(three, 2025).medianDays).toBe(4);
   });
 
-  it("ranks authors and mixes scripts", () => {
+  it("ranks authors", () => {
     expect(year.authors[0][1]).toBe(1);
-    expect(year.scripts.map((s) => s.key).sort()).toEqual(["kn", "latin"]);
   });
 
   it("covers everything ever finished for ALL_TIME", () => {
@@ -65,22 +58,9 @@ describe("computeInsights", () => {
     expect(all.genres[0]).toEqual(["Fantasy Epic", 2]);
   });
 
-  it("reports library-wide counts regardless of the year", () => {
-    expect(year.library).toEqual({ total: 5, reading: 1, want: 1, favorites: 1 });
-  });
-
   it("handles an empty library", () => {
     const empty = computeInsights([], 2025);
-    expect(empty).toMatchObject({ finishedCount: 0, pages: 0, averageRating: "0.0", genres: [], busiestMonth: -1 });
-    expect(empty.records.longest).toBeNull();
-    expect(empty.profile.id).toBe("newcomer");
-  });
-
-  it("names a reader profile", () => {
-    expect(computeInsights(books, 2025).profile.id).toBe("explorer");
-    expect(computeInsights(books, ALL_TIME).profile).toEqual({ id: "devotee", detail: "Fantasy Epic" });
-    const big = [1, 2, 3].map((n) => normalizeBook({ id: `x${n}`, title: `X${n}`, status: "done", pages: 600, finishedAt: day(2025, n, 1) }));
-    expect(computeInsights(big, 2025).profile.id).toBe("marathoner");
+    expect(empty).toMatchObject({ finishedCount: 0, pages: 0, averageRating: "0.0", genres: [], authors: [], busiestMonth: -1, medianDays: null });
   });
 });
 

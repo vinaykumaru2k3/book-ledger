@@ -1,0 +1,198 @@
+/* Home: reading now, this year, finished by month, top authors and genres. */
+.pk-home {
+  display: grid;
+  gap: var(--pk-space-4);
+  max-width: 960px;
+}
+.pk-home__card {
+  padding: var(--pk-space-5);
+  background: var(--pk-surface);
+  border: 1px solid var(--pk-line);
+  border-radius: var(--pk-radius-md);
+}
+.pk-home__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pk-space-3);
+}
+.pk-home__title {
+  margin: 0 0 var(--pk-space-3);
+  font: 600 var(--pk-text-lg) / 1.3 var(--pk-font-ui);
+  color: var(--pk-ink);
+}
+.pk-home__head .pk-home__title {
+  margin: 0;
+}
+.pk-home__subtitle {
+  margin: 0 0 var(--pk-space-2);
+  font: 600 var(--pk-text-sm) / 1.3 var(--pk-font-ui);
+  color: var(--pk-ink-3);
+}
+.pk-home__empty {
+  margin: 0;
+  color: var(--pk-ink-3);
+}
+.pk-home__year,
+.pk-goal__input,
+.pk-now__page {
+  padding: 4px 8px;
+  font: inherit;
+  color: var(--pk-ink);
+  background: var(--pk-bg);
+  border: 1px solid var(--pk-line);
+  border-radius: var(--pk-radius-sm);
+}
+.pk-home__pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--pk-space-4);
+}
+
+/* ---- Reading now ------------------------------------------------------- */
+.pk-now {
+  display: grid;
+  gap: var(--pk-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pk-now__row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--pk-space-3);
+}
+.pk-now__cover {
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.pk-now__body {
+  min-width: 0;
+}
+.pk-now__title {
+  display: block;
+  margin: 0;
+  padding: 0;
+  font: 600 var(--pk-text-md) / 1.3 var(--pk-font-ui);
+  color: var(--pk-ink);
+  text-align: left;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.pk-now__author {
+  margin: 2px 0 var(--pk-space-2);
+  font-size: var(--pk-text-sm);
+  color: var(--pk-ink-3);
+}
+.pk-now__progress {
+  display: flex;
+  align-items: center;
+  gap: var(--pk-space-2);
+  font-size: var(--pk-text-sm);
+  color: var(--pk-ink-3);
+}
+.pk-now__page {
+  width: 5em;
+}
+.pk-now__bar,
+.pk-goal__bar {
+  flex: 1;
+  max-width: 240px;
+  height: 4px;
+  overflow: hidden;
+  background: var(--pk-line);
+  border-radius: 2px;
+}
+.pk-now__bar > span,
+.pk-goal__bar > span {
+  display: block;
+  height: 100%;
+  background: var(--pk-accent);
+}
+
+/* ---- This year --------------------------------------------------------- */
+.pk-goal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pk-space-3);
+  margin-top: var(--pk-space-3);
+  font-size: var(--pk-text-sm);
+  color: var(--pk-ink-3);
+}
+.pk-goal__label {
+  display: flex;
+  align-items: center;
+  gap: var(--pk-space-2);
+}
+.pk-goal__input {
+  width: 4.5em;
+}
+.pk-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--pk-space-3);
+  margin: var(--pk-space-4) 0 0;
+}
+.pk-stat dt {
+  font-size: var(--pk-text-xs);
+  color: var(--pk-ink-3);
+}
+.pk-stat dd {
+  margin: 2px 0 0;
+  font: 600 var(--pk-text-xl) / 1.2 var(--pk-font-ui);
+  color: var(--pk-ink);
+}
+
+/* ---- Finished by month ------------------------------------------------- */
+.pk-bars {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--pk-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pk-bars__bar {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  font-size: var(--pk-text-xs);
+  color: var(--pk-ink-3);
+}
+.pk-bars__track {
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  height: 96px;
+}
+.pk-bars__fill {
+  width: 100%;
+  background: var(--pk-accent);
+  border-radius: 2px 2px 0 0;
+}
+.pk-bars__value {
+  min-height: 1em;
+}
+
+/* ---- Top authors and genres ---------------------------------------------- */
+.pk-toplist {
+  display: grid;
+  gap: var(--pk-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pk-toplist li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--pk-space-3);
+}
+.pk-toplist__count {
+  color: var(--pk-ink-3);
+  font-variant-numeric: tabular-nums;
+}

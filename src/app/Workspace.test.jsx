@@ -57,11 +57,11 @@ afterEach(() => {
 });
 
 describe("library", () => {
-  it("shows the library with every book, the stats strip and the status tabs", () => {
+  it("shows the library with every book and the status tabs with counts", () => {
     renderAt("/library");
     expect(screen.getByRole("heading", { level: 1, name: "My Library" })).toBeTruthy();
     ["Dune", "Emma", "ಕರ್ವಾಲೋ"].forEach((title) => expect(screen.getAllByText(title).length).toBeGreaterThan(0));
-    expect(screen.getByLabelText("Shelf stats summary")).toBeTruthy();
+    expect(screen.queryByLabelText("Shelf stats summary")).toBeNull();
     expect(screen.getAllByRole("tab").map((t) => t.textContent)).toEqual(["All Books 3", "Want to read 1", "Reading 1", "Finished 1", "Favorites 1"]);
   });
 
@@ -138,6 +138,13 @@ describe("navigation", () => {
     const link = within(document.querySelector(".pk-rail")).getByRole("link", { name: /Discover/ });
     fireEvent.click(link, { ctrlKey: true });
     expect(window.location.pathname).toBe("/");
+  });
+
+  it("home shows the book being read and this year", async () => {
+    renderAt("/");
+    expect(await screen.findByRole("heading", { name: "Reading now" })).toBeTruthy();
+    expect(screen.getByRole("spinbutton", { name: /Emma/ })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "This year" })).toBeTruthy();
   });
 
   it("falls back to home for an unknown URL and fixes the address bar", () => {

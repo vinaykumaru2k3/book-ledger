@@ -17,43 +17,6 @@
   }
 }
 
-/* ---- Stats ------------------------------------------------------------- */
-.pk-stats {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(150px, 1fr);
-  gap: var(--pk-space-3);
-  margin-top: var(--pk-space-4);
-  padding-bottom: 2px;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-.pk-stats::-webkit-scrollbar {
-  display: none;
-}
-.pk-stat {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  column-gap: var(--pk-space-3);
-  align-items: center;
-  padding: var(--pk-space-3) var(--pk-space-4);
-  background: var(--pk-surface);
-  border: 1px solid var(--pk-line);
-  border-radius: var(--pk-radius-md);
-}
-.pk-stat svg {
-  grid-row: 1 / span 2;
-  color: var(--pk-accent);
-}
-.pk-stat strong {
-  font: 600 var(--pk-text-xl) / 1.1 var(--pk-font-display);
-  color: var(--pk-ink);
-}
-.pk-stat span {
-  font: 500 var(--pk-text-xs) / var(--pk-leading-tight) var(--pk-font-ui);
-  color: var(--pk-ink-3);
-}
-
 /* ---- Toolbar controls --------------------------------------------------- */
 .pk-toolbar {
   display: flex;
