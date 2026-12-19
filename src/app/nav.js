@@ -5,7 +5,7 @@
  * label for the narrow rail and tab bar; the palette uses the full `labelKey`.
  */
 import { shelfFromRoute } from "../domain/library";
-import { ForYouIcon, InsightsIcon, LibraryIcon, ScriptIcon, ShelvesIcon, TopBooksIcon } from "../shared/pk/NavIcons";
+import { ForYouIcon, InsightsIcon, LibraryIcon, ShelvesIcon, TopBooksIcon } from "../shared/pk/NavIcons";
 import { isValidView } from "./routes";
 
 const ALL_DESTINATIONS = [
@@ -14,10 +14,9 @@ const ALL_DESTINATIONS = [
   { id: "recommendations", labelKey: "nav.recommendations", shortKey: "nav.recommendationsShort", icon: ForYouIcon },
   { id: "topbooks", labelKey: "nav.topBooks", icon: TopBooksIcon },
   { id: "analytics", labelKey: "nav.insights", icon: InsightsIcon },
-  { id: "kannada", labelKey: "nav.kannada", shortKey: "nav.kannadaShort", icon: ScriptIcon },
 ];
 
-/** Destinations that exist in this build (the Kannada Explorer is flag-gated). */
+/** Destinations that exist in this build. */
 export const DESTINATIONS = ALL_DESTINATIONS.filter((d) => isValidView(d.id));
 
 /** Shown directly on the phone tab bar; everything else goes under "More". */

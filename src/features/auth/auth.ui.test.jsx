@@ -4,7 +4,6 @@ import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/re
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { LanguageProvider } from "../../shared/i18n/LanguageContext";
 import AuthScreen from "./AuthScreen";
-import LandingPage from "../landing/LandingPage";
 
 afterEach(() => {
   cleanup();
@@ -20,7 +19,6 @@ describe("AuthScreen", () => {
       onEmailSubmit: vi.fn().mockResolvedValue(undefined),
       onGoogleSignIn: vi.fn().mockResolvedValue(undefined),
       onResetPassword: vi.fn().mockResolvedValue(true),
-      onBackToLanding: vi.fn(),
     };
   });
 
@@ -96,51 +94,5 @@ describe("AuthScreen", () => {
     await waitFor(() => expect(handlers.onResetPassword).toHaveBeenCalled());
     expect(screen.queryByText(/reset link is on its way/)).toBeNull();
     expect(screen.getByRole("alert").textContent).toBe("Network problem. Check your connection and try again.");
-  });
-
-  it("offers a way back to the overview", () => {
-    wrap(<AuthScreen {...handlers} />);
-    fireEvent.click(screen.getByRole("button", { name: "Back to overview" }));
-    expect(handlers.onBackToLanding).toHaveBeenCalled();
-  });
-});
-
-describe("LandingPage", () => {
-  it("has one main heading, a hero call to action, four features and a closing call to action", () => {
-    const onEnter = vi.fn();
-    wrap(<LandingPage onEnter={onEnter} />);
-    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Every book you read becomes a star.");
-    expect(screen.getAllByRole("heading", { level: 3 })).toHaveLength(4);
-
-    fireEvent.click(screen.getByRole("button", { name: /Enter the Reading Room/ }));
-    fireEvent.click(screen.getByRole("button", { name: /Get started/ }));
-    fireEvent.click(screen.getByRole("button", { name: "Sign in" }));
-    expect(onEnter).toHaveBeenCalledTimes(3);
-  });
-
-  it("describes the open book as one image and hides the decorative scenery", () => {
-    const { container } = wrap(<LandingPage onEnter={() => {}} />);
-    expect(screen.getByRole("img", { name: /^An open book: on the left, a star chart/ })).toBeTruthy();
-    expect(container.querySelector(".pk-marquee").getAttribute("aria-hidden")).toBe("true");
-    expect(container.querySelector(".pk-starfield").getAttribute("aria-hidden")).toBe("true");
-    container.querySelectorAll(".pk-demo").forEach((demo) => expect(demo.getAttribute("aria-hidden")).toBe("true"));
-  });
-
-  it("gives screen readers the scroll-lit statement as one sentence", () => {
-    wrap(<LandingPage onEnter={() => {}} />);
-    expect(screen.getByText(/Every book you finish becomes a star\. Over the years/)).toBeTruthy();
-  });
-
-  it("links to the features from the hero", () => {
-    wrap(<LandingPage onEnter={() => {}} />);
-    expect(screen.getByRole("link", { name: /See what's inside/ }).getAttribute("href")).toBe("#features");
-    expect(document.getElementById("features")).toBeTruthy();
-  });
-
-  it("has a skip link and a current-year footer", () => {
-    wrap(<LandingPage onEnter={() => {}} />);
-    expect(screen.getByText("Skip to content").getAttribute("href")).toBe("#main");
-    expect(screen.getByText(new RegExp(`© ${new Date().getFullYear()} Pustaka`))).toBeTruthy();
   });
 });

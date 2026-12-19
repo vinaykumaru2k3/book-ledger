@@ -7,7 +7,6 @@
  * "favorites", "shelf:<name>") show the library list.
  */
 import { lazy } from "react";
-import { KANNADA_EXPLORER_ENABLED } from "../shared/i18n/config";
 import { shelfFromRoute } from "../domain/library";
 
 // Heavy pages load on demand so the first screen stays small.
@@ -16,10 +15,6 @@ export const PAGES = {
   topbooks: { Component: lazy(() => import("../features/discover/TopCharts")), bare: true },
   analytics: { Component: lazy(() => import("../features/insights/Analytics")), bare: true },
   shelves: { Component: lazy(() => import("../features/shelves/ShelvesDashboard")), bare: true },
-  // The Kannada Explorer is public (no sign-in) and a placeholder, so it only shows in development builds.
-  ...(KANNADA_EXPLORER_ENABLED
-    ? { kannada: { Component: lazy(() => import("../features/kannada/KannadaExplorerPage")), public: true, bare: true } }
-    : {}),
 };
 
 /** What to show for a view: the page component (if any) and its heading keys. */

@@ -155,12 +155,6 @@ describe("navigation", () => {
     expect(window.location.pathname).toBe("/");
   });
 
-  it("opens a nested route and exposes its params", async () => {
-    renderAt("/kannada/author/bendre");
-    expect(await screen.findByText("You opened: /kannada/author/bendre", {}, LAZY)).toBeTruthy();
-    expect(screen.getByRole("heading", { level: 1, name: "Kannada Explorer" })).toBeTruthy();
-  });
-
   it("opens the More sheet on phones and navigates from it", async () => {
     renderAt("/");
     fireEvent.click(screen.getByRole("button", { name: /More/ }));

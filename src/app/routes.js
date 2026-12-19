@@ -5,11 +5,9 @@
  *   "all" | "want" | "reading" | "done" | "favorites"   library lists
  *   "shelf:<name>"                                       one shelf
  *   "recommendations" | "topbooks" | "analytics" | "shelves"   pages
- *   "kannada"                                            the Kannada Explorer (nested)
  *
- * Existing URLs keep working: legacy views are one segment ("/reading",
- * "/shelf%3AName"). Nested views carry their own path ("/kannada/author/bendre")
- * and expose the pieces as `params`.
+ * Every view is one segment ("/reading", "/shelf%3AName"). A view listed in
+ * NESTED may carry extra segments, exposed as `params`; none do at present.
  */
 import { STATUSES } from "../domain/status";
 import { PAGES } from "./views";
@@ -18,7 +16,7 @@ export const HOME_VIEW = "all";
 const LIBRARY_VIEWS = ["all", "favorites", ...Object.keys(STATUSES)];
 
 /** Views whose URL may have more than one segment, and the param names of the extra segments. */
-const NESTED = { kannada: ["section", "id"] };
+const NESTED = {};
 
 function decode(segment) {
   try {
@@ -36,7 +34,7 @@ export function isValidView(view) {
   );
 }
 
-/** `"/kannada/author/bendre"` -> `{ view: "kannada", params: { section: "author", id: "bendre" }, valid: true }` */
+/** `"/reading"` -> `{ view: "reading", params: {}, valid: true }` */
 export function parseLocation(pathname) {
   const segments = pathname.split("/").filter(Boolean).map(decode);
   if (segments.length === 0) return { view: HOME_VIEW, params: {}, valid: true };
@@ -58,9 +56,4 @@ export function buildPath(view, params = {}) {
   const names = NESTED[view] || [];
   const tail = names.map((name) => params[name]).filter(Boolean);
   return `/${[view, ...tail].map(encodeURIComponent).join("/")}`;
-}
-
-/** Views that may be opened without signing in. */
-export function isPublicView(view) {
-  return Boolean(PAGES[view]?.public);
 }

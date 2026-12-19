@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildPath, isPublicView, isValidView, parseLocation } from "./routes";
+import { buildPath, isValidView, parseLocation } from "./routes";
 
 describe("parseLocation", () => {
   it("maps legacy single-segment URLs to the same views as before", () => {
@@ -36,10 +36,5 @@ describe("views", () => {
     expect(isValidView("analytics")).toBe(true);
     expect(isValidView("dev")).toBe(false);
     expect(isValidView("shelf:")).toBe(false);
-  });
-
-  it("marks only registered public pages as public", () => {
-    expect(isPublicView("topbooks")).toBe(false);
-    expect(isPublicView("all")).toBe(false);
   });
 });

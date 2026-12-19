@@ -1,0 +1,252 @@
+/* Sign-in screen: the brand above one centred card. */
+.pk-auth {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pk-space-5);
+  min-height: 100vh;
+  padding: var(--pk-space-5);
+  background: var(--pk-bg);
+  color: var(--pk-ink);
+  font-family: var(--pk-font-ui);
+  line-height: var(--pk-leading-body);
+}
+.pk-auth__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--pk-space-2);
+  font-weight: 600;
+  font-size: var(--pk-text-lg);
+}
+.pk-auth .pk-authcard {
+  width: min(24rem, 100%);
+}
+
+/* The sign-in card. */
+.pk-authcard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pk-space-4);
+  width: 100%;
+  padding: clamp(24px, 4vw, 36px);
+  border: 1px solid var(--pk-line-strong);
+  border-radius: var(--pk-radius-lg);
+  background: var(--pk-surface);
+  color: var(--pk-ink);
+}
+.pk-authcard__title {
+  font: 600 var(--pk-text-xl) / 1.2 var(--pk-font-ui);
+  letter-spacing: -0.02em;
+}
+.pk-authcard__sub {
+  margin-top: calc(var(--pk-space-2) * -1);
+  color: var(--pk-ink-3);
+  font-size: var(--pk-text-sm);
+}
+.pk-authcard .pk-tabs {
+  display: flex;
+  padding: 3px;
+  border: 1px solid var(--pk-line);
+  border-radius: var(--pk-radius-pill);
+  background: var(--pk-surface);
+}
+.pk-authcard .pk-tab {
+  flex: 1;
+  color: var(--pk-ink-3);
+  background: transparent;
+  box-shadow: none;
+}
+.pk-authcard .pk-tab:hover {
+  color: var(--pk-ink);
+}
+.pk-authcard .pk-tab--active {
+  background: var(--pk-surface-sunken);
+  color: var(--pk-ink);
+  box-shadow: inset 0 0 0 1px var(--pk-line-strong);
+}
+.pk-authcard .pk-btn {
+  min-height: 48px;
+  justify-content: center;
+  border-radius: var(--pk-radius-pill);
+  box-shadow: none;
+}
+.pk-authcard__google {
+  border: 1px solid var(--pk-line-strong);
+  background: transparent;
+  color: var(--pk-ink);
+}
+.pk-authcard__google:hover:not(:disabled) {
+  border-color: rgba(var(--pk-ink-rgb), 0.4);
+  background: var(--pk-surface-sunken);
+}
+.pk-authcard__google > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.pk-authcard__g {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+.pk-authcard__divider {
+  display: flex;
+  align-items: center;
+  gap: var(--pk-space-3);
+  color: var(--pk-ink-3);
+  font: 500 var(--pk-text-xs) var(--pk-font-ui);
+}
+.pk-authcard__divider::before,
+.pk-authcard__divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--pk-line);
+}
+.pk-authcard__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pk-space-4);
+}
+.pk-authcard .pk-field__label {
+  color: var(--pk-ink-2);
+}
+.pk-authcard .pk-field__control {
+  min-height: 48px;
+  border: 1px solid var(--pk-line-strong);
+  background: var(--pk-surface);
+  color: var(--pk-ink);
+}
+.pk-authcard .pk-field__control::placeholder {
+  color: rgba(var(--pk-ink-rgb), 0.35);
+}
+.pk-authcard .pk-field__control:hover {
+  border-color: rgba(var(--pk-ink-rgb), 0.32);
+}
+.pk-authcard .pk-field__control:focus {
+  border-color: var(--pk-accent);
+  outline: none;
+}
+.pk-authcard .pk-field__control:-webkit-autofill {
+  -webkit-text-fill-color: var(--pk-ink);
+  -webkit-box-shadow: 0 0 0 40px var(--pk-surface) inset;
+}
+.pk-authcard__form .pk-btn--primary {
+  min-height: 52px;
+  border: 0;
+  background: var(--pk-ink);
+  color: var(--pk-surface);
+}
+.pk-authcard__form .pk-btn--primary:hover:not(:disabled) {
+  background: var(--pk-accent-hover);
+}
+.pk-authcard__password {
+  position: relative;
+}
+.pk-authcard__password .pk-field__control {
+  padding-right: 3rem;
+}
+.pk-authcard__eye {
+  position: absolute;
+  right: 4px;
+  bottom: 2px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--pk-ink-3);
+  cursor: pointer;
+}
+.pk-authcard__eye:hover {
+  color: var(--pk-ink);
+}
+.pk-authcard__error,
+.pk-authcard__sent {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--pk-space-2);
+  padding: var(--pk-space-3);
+  border-radius: var(--pk-radius-md);
+  font: 500 var(--pk-text-sm) / var(--pk-leading-body) var(--pk-font-ui);
+}
+.pk-authcard__error {
+  border: 1px solid rgba(var(--pk-danger-rgb), 0.45);
+  background: rgba(var(--pk-danger-rgb), 0.14);
+  color: var(--pk-garnet-bright);
+}
+.pk-authcard__sent {
+  gap: var(--pk-space-3);
+  padding: var(--pk-space-4);
+  border: 1px solid rgba(var(--pk-emerald-rgb), 0.4);
+  background: rgba(var(--pk-emerald-rgb), 0.14);
+  color: var(--pk-emerald-bright);
+}
+.pk-authcard__error svg,
+.pk-authcard__sent svg {
+  flex: none;
+  margin-top: 2px;
+}
+.pk-authcard__back {
+  align-self: flex-start;
+}
+
+/* Text links (forgot password, back to sign in). */
+.pk-linkbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pk-space-1);
+  min-height: 44px;
+  padding: 0 var(--pk-space-2);
+  border: 0;
+  background: transparent;
+  color: var(--pk-accent);
+  font: 600 var(--pk-text-sm) var(--pk-font-ui);
+  cursor: pointer;
+}
+.pk-linkbtn:hover {
+  color: var(--pk-accent-hover);
+  text-decoration: underline;
+}
+.pk-linkbtn:focus-visible {
+  outline: 3px solid var(--pk-focus);
+  outline-offset: 2px;
+  border-radius: var(--pk-radius-sm);
+}
+.pk-authcard .pk-linkbtn {
+  align-self: center;
+  color: var(--pk-ink-2);
+}
+.pk-authcard .pk-linkbtn:hover {
+  color: var(--pk-ink);
+}
+
+/* ---- Email verification reminder (inside the app) -------------------------------- */
+.pk-verify {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--pk-space-3);
+  margin-top: var(--pk-space-4);
+  padding: var(--pk-space-3) var(--pk-space-4);
+  background: var(--pk-warning-soft);
+  border: 1px solid color-mix(in srgb, var(--pk-warning) 35%, transparent);
+  border-radius: var(--pk-radius-md);
+  color: var(--pk-ink);
+  font: 400 var(--pk-text-sm) / var(--pk-leading-body) var(--pk-font-ui);
+}
+.pk-verify strong {
+  display: block;
+}
+.pk-verify__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pk-space-2);
+}
+.pk-verify__note {
+  font-weight: 600;
+}

@@ -5,7 +5,7 @@
  *
  *   const [view, navigate, location] = usePathRoute();
  *   navigate("reading")                        // a view key
- *   navigate("/kannada/author/bendre")         // or a full path
+ *   navigate("/reading")                       // or a full path
  */
 import { useCallback, useEffect, useState } from "react";
 import { HOME_VIEW, buildPath, isValidView, parseLocation } from "./routes";

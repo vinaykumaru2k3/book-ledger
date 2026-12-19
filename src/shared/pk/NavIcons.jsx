@@ -83,13 +83,3 @@ export const InsightsIcon = navIcon("InsightsIcon", (
   </>
 ));
 
-/** Kannada Explorer: the Kannada letter "ka" in a page corner. */
-export const ScriptIcon = navIcon("ScriptIcon", (
-  <>
-    <path d="M6 2.5h8.5l4.5 4.5v13a1.5 1.5 0 0 1-1.5 1.5h-11.5A1.5 1.5 0 0 1 4.5 20V4A1.5 1.5 0 0 1 6 2.5Z" />
-    <path d="M14.5 2.5V7H19" />
-    <text x="11.6" y="17.6" textAnchor="middle" fontSize="9.5" fill="currentColor" stroke="none" fontFamily="'Noto Sans Kannada', 'Tunga', sans-serif">
-      ಕ
-    </text>
-  </>
-));
