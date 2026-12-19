@@ -1,15 +1,19 @@
 /*
  * Design tokens: type, space, radius, depth, motion. Colours come from
  * themes.css (generated from src/features/theme/palettes.js).
- * Flat surfaces with 1px lines; the one shadow is for dialogs and menus only.
+ * A reading notebook: paper surfaces with hairlines, a book serif for titles
+ * and numbers, a sans for controls, and depth only where something is an object
+ * (covers) or floats (menus, dialogs).
  */
 :root {
   --pk-success: var(--pk-emerald);
 
-  /* One typeface. Kannada glyphs are not in Inter, so Noto Sans Kannada is the
-   * fallback; the browser fetches it only when Kannada text is on the page. */
+  /* Inter for controls and running text; Newsreader (a text serif made for
+   * screens) for page titles, book titles and figures. Kannada glyphs are in
+   * neither, so the Noto Kannada faces follow; the browser fetches them only
+   * when Kannada text is on the page. */
   --pk-font-ui: "Inter", "Noto Sans Kannada", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --pk-font-display: var(--pk-font-ui);
+  --pk-font-display: "Newsreader", "Noto Serif Kannada", Georgia, "Times New Roman", serif;
 
   --pk-text-xs: 0.75rem; /* 12 */
   --pk-text-sm: 0.8125rem; /* 13 */
@@ -17,7 +21,7 @@
   --pk-text-lg: 1rem; /* 16 */
   --pk-text-xl: 1.25rem; /* 20 */
   --pk-text-2xl: 1.5rem; /* 24 */
-  --pk-text-3xl: 1.5rem;
+  --pk-text-3xl: 2.125rem; /* 34, page titles */
 
   --pk-leading-tight: 1.25;
   --pk-leading-body: 1.5;
@@ -32,16 +36,20 @@
   --pk-space-7: 48px;
 
   --pk-radius-sm: 4px;
-  --pk-radius-md: 6px;
-  --pk-radius-lg: 8px;
+  --pk-radius-md: 7px;
+  --pk-radius-lg: 12px;
   --pk-radius-pill: 999px; /* avatars and count badges only */
 
-  --pk-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+  /* Cards sit on the page; covers are objects; menus and dialogs float. */
+  --pk-shadow-card: 0 1px 2px rgba(var(--pk-ink-rgb), 0.05), 0 2px 8px -2px rgba(var(--pk-ink-rgb), 0.06);
+  --pk-shadow-cover: 0 1px 2px rgba(0, 0, 0, 0.14), 0 6px 14px -6px rgba(0, 0, 0, 0.3);
+  --pk-shadow-cover-lift: 0 2px 4px rgba(0, 0, 0, 0.12), 0 14px 24px -10px rgba(0, 0, 0, 0.34);
+  --pk-shadow: 0 2px 6px rgba(0, 0, 0, 0.06), 0 16px 40px -12px rgba(0, 0, 0, 0.24);
 
-  --pk-ease: ease-out;
-  --pk-duration-1: 100ms;
-  --pk-duration-2: 150ms;
-  --pk-duration-3: 150ms;
+  --pk-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --pk-duration-1: 120ms;
+  --pk-duration-2: 180ms;
+  --pk-duration-3: 260ms;
 
   --pk-z-nav: 20;
   --pk-z-menu: 40;
@@ -56,7 +64,11 @@
 }
 
 ::selection {
-  background: rgba(var(--pk-accent-rgb), 0.2);
+  background: rgba(var(--pk-accent-rgb), 0.22);
+  color: var(--pk-ink);
+}
+:where(input, textarea) {
+  caret-color: var(--pk-accent);
 }
 
 @media (prefers-reduced-motion: reduce) {

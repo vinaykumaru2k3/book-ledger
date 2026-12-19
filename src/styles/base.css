@@ -40,10 +40,10 @@ body {
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--pk-bg);
+  background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--pk-surface-sunken);
+  background: var(--pk-line-strong);
   border-radius: 99px;
 }
 ::-webkit-scrollbar-thumb:hover {

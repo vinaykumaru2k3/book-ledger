@@ -9,7 +9,8 @@
 }
 .pk-authors__title {
   margin: 0;
-  font: 600 var(--pk-text-lg) / var(--pk-leading-tight) var(--pk-font-ui);
+  font: 500 var(--pk-text-xl) / 1.25 var(--pk-font-display);
+  letter-spacing: -0.005em;
   color: var(--pk-ink);
 }
 .pk-authors__empty {
@@ -45,7 +46,7 @@
 }
 .pk-authorrow__title {
   margin: 0;
-  font: 500 var(--pk-text-xs) / 1.3 var(--pk-font-ui);
+  font: 500 var(--pk-text-md) / 1.2 var(--pk-font-display);
   color: var(--pk-ink);
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -156,8 +157,8 @@
 }
 .pk-chart__rank {
   color: var(--pk-ink-3);
-  font: 500 var(--pk-text-lg) / 1 var(--pk-font-ui);
-  font-variant-numeric: tabular-nums;
+  font: 400 1.375rem / 1 var(--pk-font-display);
+  font-variant-numeric: lining-nums tabular-nums;
   text-align: right;
 }
 .pk-chart__thumb {
@@ -177,7 +178,7 @@
   border: 0;
   background: none;
   color: var(--pk-ink);
-  font: 600 var(--pk-text-md) / 1.3 var(--pk-font-ui);
+  font: 500 1.0625rem / 1.3 var(--pk-font-display);
   text-align: left;
   white-space: nowrap;
   text-overflow: ellipsis;
