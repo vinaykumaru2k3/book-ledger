@@ -1,5 +1,11 @@
 # Pustaka Redesign + Kannada Explorer Plan
 
+> **2026-12 simplification.** Much of this plan has been rolled back on purpose. The Knowledge Galaxy, literary
+> maps / Kannada Explorer, landing page, Shelves page, Insights, For-you recommendations, luxury themes and
+> decorative effects are gone; the app is now Home, Library and Discover with a flat light/dark UI, built for
+> desktop and not centred on any one language. See `docs/superpowers/plans/2026-12-19-simplify-pustaka.md`.
+> The sections below are kept as history.
+
 Status: **APPROVED.** Section 3 (deviations) accepted; the Knowledge Galaxy upgraded to a flagship feature (R9).
 Building starts with R0 (emulator-based dev setup first).
 

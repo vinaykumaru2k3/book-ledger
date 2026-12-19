@@ -19,8 +19,7 @@
 .pk-icon-btn:focus-visible,
 .pk-tab:focus-visible,
 .pk-seg__btn:focus-visible,
-.pk-field__control:focus-visible,
-.pk-card--interactive:focus-visible {
+.pk-field__control:focus-visible {
   outline: 2px solid var(--pk-focus);
   outline-offset: 2px;
 }
@@ -95,21 +94,7 @@
   color: var(--pk-ink);
 }
 
-/* ---- Card, badge, skeleton ---------------------------------------------- */
-.pk-card {
-  background: var(--pk-surface);
-  border: 1px solid var(--pk-line);
-  border-radius: var(--pk-radius-lg);
-}
-.pk-card--padded {
-  padding: var(--pk-space-5);
-}
-.pk-card--interactive {
-  cursor: pointer;
-}
-.pk-card--interactive:hover {
-  border-color: var(--pk-line-strong);
-}
+/* ---- Badge, skeleton ---------------------------------------------- */
 .pk-badge {
   display: inline-flex;
   align-items: center;

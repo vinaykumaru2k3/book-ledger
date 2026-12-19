@@ -1,21 +1,25 @@
 # 📚 Pustaka — Book Ledger
 
-A private, fast reading tracker. Search for a book, put it on a shelf, track your progress page by page, and
-see your reading life as stats and as a constellation. Your library syncs across devices through your own
+A private, fast reading tracker for the desktop. Search for a book, add it in one keystroke, track your
+progress page by page, and see what you read this year. Your library syncs across devices through your own
 account.
 
 Built with **React 19**, **Vite**, **Firebase Auth + Firestore**, and the **Google Books / Open Library** APIs.
 
 ## Features
 
-- **Smart add**: type a title and get suggestions; transliterated queries work too (search *"Karvalo"* and
-  find *ಕರ್ವಾಲೋ*). Filter by title, author or subject.
+- **Home**: the books you are reading with an inline page counter and a "Finished" button, what is up next,
+  and this year at a glance (goal, books, pages, rating, monthly rhythm, top authors and genres).
+- **Quick add**: press `N`, type a title or author, press `Enter`. The book is added with the status you
+  used last; `Shift+Enter` opens it in the form first. Books you already own are flagged, never duplicated.
+- **Library**: grid or list, search and sort, tabs per status, shelves in the sidebar, favourites, tags,
+  notes and ratings.
 - **Reading status that stays honest**: reaching the last page marks a book finished; progress and dates
   always match the status.
-- **Custom shelves**, favourites, tags, notes and ratings.
-- **Insights & discovery**: stats, charts, recommendations from your own taste, and top charts.
-- **Knowledge Galaxy**: an interactive force-directed map linking books by shared author, shelf and tags.
-- **Grid and list layouts**, a warm light theme, deep-linkable views (`/reading`, `/galaxy`, …).
+- **Discover**: more books by the authors you rate highest, and the most-read books per genre from Open
+  Library's reading logs.
+- **Light and dark themes** (or follow the system), a command palette (`/` or `Ctrl/Cmd+K`) and
+  deep-linkable views (`/library/reading`, `/discover`, …).
 - **Backup**: JSON export and a safe re-importable import (no duplicates, even if you import twice).
 - **Google or email sign-in**; each user can only ever read their own data.
 
@@ -43,6 +47,8 @@ project (recommended if you deploy it yourself):
 |---|---|
 | `npm run dev` | Start the dev server |
 | `npm test` | Run the unit tests once (`npm run test:watch` to watch) |
+| `npm run test:rules` | Test `firestore.rules` against the Firestore emulator (needs Java 11+) |
+| `npm run themes` | Regenerate `src/styles/themes.css` from `src/features/theme/palettes.js` |
 | `npm run build` | Production build into `dist/` |
 | `npm run preview` | Serve the production build locally |
 
@@ -52,7 +58,7 @@ The Firebase emulators run Auth and Firestore on your machine (needs Java 11+), 
 
 ```bash
 npm run emulators      # terminal 1: start Auth + Firestore emulators
-npm run seed           # terminal 2: create a test user and sample books (incl. Kannada)
+npm run seed           # terminal 2: create a test user and sample books
 npm run dev:emulated   # terminal 3: the app, wired to the emulators
 ```
 
@@ -77,7 +83,7 @@ To deploy by hand:
 src/
 ├── main.jsx          Entry point
 ├── app/              Shell: providers, sidebar, routing, page registry (views.js)
-├── features/         One folder per product area: library, shelves, discover, insights, galaxy, auth, landing
+├── features/         One folder per product area: home, library, shelves, discover, theme, auth
 ├── shared/           pk/ components (Button, Dialog, BookCover, Toast, ...), i18n/ text, lib/ helpers
 ├── services/         Firebase and book-catalogue (Google Books / Open Library) clients
 ├── domain/           Pure rules about books and libraries (no React, no I/O)
@@ -94,7 +100,7 @@ step-by-step example of adding a new page.
 
 1. Put rules in `domain/` (or a feature's `*Model.js`) with no React or Firebase, and cover them with a test next to the file.
 2. Keep Firestore access inside a feature's `use*Controller` hook; components use the context hooks.
-3. Build screens from `shared/pk/` (`Dialog`, `Button`, `Field`, …; browse them at `/dev/ui`), put user-facing text in `shared/i18n/en.js`, and register new pages in `app/views.js`.
+3. Build screens from `shared/pk/` (`Dialog`, `Button`, `Field`, …), put user-facing text in `shared/i18n/en.js`, and register new pages in `app/views.js`.
 4. Run `npm test && npm run build` before opening a PR.
 
 ## Tech
