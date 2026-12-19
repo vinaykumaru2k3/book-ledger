@@ -1,6 +1,7 @@
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Button from "../../../shared/pk/Button";
 import Dialog from "../../../shared/pk/Dialog";
+import Segmented from "../../../shared/pk/Segmented";
 import { findDuplicate, shelvesOf } from "../../../domain/library";
 import { mergeLookupIntoForm } from "../../../domain/book";
 import { buildFormFromVolume } from "../../../services/bookApi";
@@ -11,6 +12,17 @@ import BookFormFields from "./BookFormFields";
 import DuplicateWarning from "./DuplicateWarning";
 
 const FORM_ID = "book-form";
+const STATUS_KEY = "pustaka:add-status";
+const STATUSES = ["want", "reading", "done"];
+
+function readAddStatus() {
+  try {
+    const saved = localStorage.getItem(STATUS_KEY);
+    return STATUSES.includes(saved) ? saved : "want";
+  } catch {
+    return "want";
+  }
+}
 
 /**
  * Add / edit dialog. This component only wires things together:
@@ -21,6 +33,12 @@ function BookFormModal() {
   const { t } = useLanguage();
   const { books } = useBooks();
   const { editing, form, onFormChange, onSubmit, onClose, quickAdd } = useModal();
+  const [addStatus, setAddStatus] = useState(readAddStatus);
+
+  // A new book starts with the status you added your last book with.
+  useEffect(() => {
+    if (form && !editing && form.status !== addStatus) onFormChange((current) => ({ ...current, status: addStatus }));
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const shelfOptions = useMemo(() => shelvesOf([...books, { shelves: form?.shelves }]), [books, form?.shelves]);
   const duplicate = useMemo(
@@ -35,7 +53,20 @@ function BookFormModal() {
     const lookup = await buildFormFromVolume(volume);
     onFormChange((current) => mergeLookupIntoForm(current, lookup));
   };
-  const quickAddVolume = async (volume) => quickAdd(await buildFormFromVolume(volume));
+  const quickAddVolume = async (volume) => {
+    const added = await quickAdd({ ...(await buildFormFromVolume(volume)), status: addStatus });
+    if (added) onClose();
+  };
+  const fillTitle = (title) => patch({ title });
+  const chooseStatus = (status) => {
+    setAddStatus(status);
+    try {
+      localStorage.setItem(STATUS_KEY, status);
+    } catch {
+      /* private mode: the choice lasts until the dialog closes */
+    }
+    patch({ status });
+  };
 
   return (
     <Dialog
@@ -55,7 +86,17 @@ function BookFormModal() {
         </>
       }
     >
-      {!editing && <BookLookup books={books} onFill={fillFromVolume} onQuickAdd={quickAddVolume} />}
+      {!editing && (
+        <div className="pk-lookup__status-pick">
+          <Segmented
+            label={t("lookup.statusLabel")}
+            value={addStatus}
+            onChange={chooseStatus}
+            options={STATUSES.map((value) => ({ value, label: t(`status.${value}`) }))}
+          />
+        </div>
+      )}
+      {!editing && <BookLookup books={books} onFill={fillFromVolume} onQuickAdd={quickAddVolume} onTypedTitle={fillTitle} />}
       {duplicate && <DuplicateWarning book={duplicate} />}
 
       <form id={FORM_ID} className="pk-form" onSubmit={onSubmit}>

@@ -16,7 +16,7 @@ import { buildPath } from "./routes";
 import { describeRoute } from "./views";
 import CommandPalette from "./shell/CommandPalette";
 import NavRail from "./shell/NavRail";
-import { useCommandHotkey } from "./shell/useCommandHotkey";
+import { useAddHotkey, useCommandHotkey } from "./shell/useCommandHotkey";
 
 /**
  * The signed-in app: the sidebar, the page
@@ -39,6 +39,7 @@ function Workspace({ view, navigate }) {
 
   const openPalette = useCallback(() => setPaletteOpen(true), []);
   useCommandHotkey(openPalette, !paletteOpen && !anyDialogOpen);
+  useAddHotkey(openNewBook, !paletteOpen && !anyDialogOpen);
 
   const runCommand = (action) => {
     if (action.type === "navigate") navigate(action.view);

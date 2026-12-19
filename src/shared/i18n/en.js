@@ -180,13 +180,13 @@ export default {
 
   "lookup.label": "Find a book",
   "lookup.region": "Search the book catalogues",
-  "lookup.placeholder": "Search by title, author, or in Kannada…",
+  "lookup.placeholder": "Search by title or author",
   "lookup.typeLabel": "Search by",
   "lookup.type.all": "Anything",
   "lookup.type.title": "Title",
   "lookup.type.author": "Author",
   "lookup.type.genre": "Subject",
-  "lookup.hint": "Pick a result to fill the form below, or add it straight away.",
+  "lookup.hint": "Enter adds the highlighted book · Shift+Enter edits it first · ↑↓ to move",
   "lookup.searching": "Searching…",
   "lookup.count": "{count} results",
   "lookup.none": "No matching books found.",
@@ -195,6 +195,7 @@ export default {
   "lookup.fill": "Fill form",
   "lookup.quickAdd": "Quick add",
   "lookup.added": "Added",
+  "lookup.statusLabel": "Add as",
 
   "delete.title": "Remove book",
   "delete.body": "Are you sure you want to remove {title}? This action is permanent.",

@@ -335,3 +335,23 @@
   background: var(--pk-accent);
   color: var(--pk-on-accent);
 }
+
+.pk-result--active {
+  border-color: var(--pk-accent);
+  box-shadow: inset 3px 0 0 var(--pk-accent);
+}
+.pk-lookup__status-pick {
+  margin-bottom: var(--pk-space-3);
+}
+/* Equal columns so the sliding thumb lines up with text labels. */
+.pk-lookup__status-pick .pk-seg {
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+}
+.pk-lookup__status-pick .pk-seg__btn {
+  width: auto;
+  padding-inline: var(--pk-space-4);
+  font-size: var(--pk-text-sm);
+  font-weight: 600;
+}
