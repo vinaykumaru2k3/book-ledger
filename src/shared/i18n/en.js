@@ -88,6 +88,7 @@ export default {
   "maps.galleryTitle": "Maps of literature",
   "maps.galleryLede": "Who influenced whom, which books belong to which movement: a map for a language, a movement, or your own reading. Make your own, or open one a reader has shared.",
   "maps.galleryTabs": "Map collections",
+  "maps.galleryError": "Could not load the community maps.",
   "maps.tab.featured": "Featured",
   "maps.tab.community": "Community",
   "maps.tab.mine": "My maps",

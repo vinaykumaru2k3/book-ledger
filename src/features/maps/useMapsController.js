@@ -21,6 +21,7 @@ import {
   writeBatch,
 } from "firebase/firestore";
 import { db } from "../../services/firebase";
+import { translate } from "../../shared/i18n/translate";
 import { countsOf, normalizeGraph, normalizeMeta, validateGraph } from "../../domain/literaryMap";
 
 const GALLERY_SIZE = 48;
@@ -97,7 +98,7 @@ export function useMapsGallery(user) {
           error: "",
         });
       })
-      .catch(() => live && setShared({ featured: [], community: [], loading: false, error: "Could not load the community maps." }));
+      .catch(() => live && setShared({ featured: [], community: [], loading: false, error: translate("maps.galleryError") }));
     return () => {
       live = false;
     };
