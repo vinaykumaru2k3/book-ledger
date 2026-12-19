@@ -88,7 +88,7 @@ function Workspace({ view, navigate }) {
                 </div>
               )
             ) : (
-              <LibraryPage view={view} stats={stats} onClearView={() => navigate("all")} />
+              <LibraryPage view={view} onClearView={() => navigate("all")} onNavigate={navigate} />
             )}
           </Suspense>
         </main>

@@ -13,10 +13,9 @@ import { useLibraryView } from "./useLibraryView";
 
 /**
  * The main library screen: toolbar, the paged books for the current view in
- * the chosen layout, and (on filtered views) the progress side panel. The
- * "all" view has the dashboard above it instead.
+ * the chosen layout, and the shelves beside them.
  */
-function LibraryPage({ view, stats, onClearView }) {
+function LibraryPage({ view, onClearView, onNavigate }) {
   const { t } = useLanguage();
   const { books, booksLoading } = useBooks();
   const { openNewBook } = useUi();
@@ -31,7 +30,7 @@ function LibraryPage({ view, stats, onClearView }) {
   const hasBooks = books.length > 0;
 
   return (
-    <div className={view === "all" ? "pk-lib pk-lib--wide" : "pk-lib"}>
+    <div className="pk-lib">
       <section className="pk-lib__main" aria-label={t("nav.library")}>
         <LibraryToolbar lib={lib} />
 
@@ -71,7 +70,7 @@ function LibraryPage({ view, stats, onClearView }) {
         )}
       </section>
 
-      {view !== "all" && <LibrarySidePanel books={books} stats={stats} />}
+      <LibrarySidePanel books={books} view={view} onNavigate={onNavigate} />
     </div>
   );
 }

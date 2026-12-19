@@ -1,41 +1,49 @@
 import React, { useMemo } from "react";
-import { STATUSES } from "../../domain/status";
-import { currentlyReading, recentlyFinished } from "../../domain/library";
-import Card from "../../shared/pk/Card";
-import ProgressRibbon from "../../shared/pk/ProgressRibbon";
+import { shelfPath, shelfRoute } from "../../domain/library";
 import { useLanguage } from "../../shared/i18n/LanguageContext";
-import ReadingStack from "./ReadingStack";
 
-/** Right-hand column of the library: completion bars plus reading lists. */
-function LibrarySidePanel({ books, stats }) {
+const isPlainClick = (event) => event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+
+/** Right-hand column of the library: your shelves, each with its book count. */
+function LibrarySidePanel({ books, view, onNavigate }) {
   const { t } = useLanguage();
-  const reading = useMemo(() => currentlyReading(books), [books]);
-  const finished = useMemo(() => recentlyFinished(books), [books]);
+  const shelves = useMemo(() => {
+    const counts = new Map();
+    books.forEach((book) => (book.shelves || []).forEach((name) => counts.set(name, (counts.get(name) || 0) + 1)));
+    return [...counts].sort(([a], [b]) => a.localeCompare(b));
+  }, [books]);
 
   return (
-    <aside className="pk-side" aria-label={t("side.progress")}>
-      <Card className="pk-side__card">
-        <div className="pk-side__head">
-          <h2 className="pk-side__title">{t("side.progress")}</h2>
-          <span className="pk-side__badge">{t("side.done", { pct: stats.completionRate })}</span>
-        </div>
-        <ProgressRibbon value={stats.completionRate} label={t("side.progress")} />
-
-        <ul className="pk-statusbars">
-          {Object.keys(STATUSES).map((key) => (
-            <li key={key} className="pk-statusbar">
-              <span className="pk-statusbar__label">{t(`status.${key}`)}</span>
-              <span className="pk-statusbar__track" aria-hidden="true">
-                <i className={`pk-statusbar__fill pk-statusbar__fill--${key}`} style={{ width: `${stats.total ? (stats[key] / stats.total) * 100 : 0}%` }} />
-              </span>
-              <strong>{stats[key]}</strong>
-            </li>
-          ))}
+    <aside className="pk-side" aria-labelledby="pk-side-shelves">
+      <h2 id="pk-side-shelves" className="pk-side__title">
+        {t("side.shelves")}
+      </h2>
+      {shelves.length ? (
+        <ul className="pk-side__shelves">
+          {shelves.map(([name, count]) => {
+            const route = shelfRoute(name);
+            return (
+              <li key={name}>
+                <a
+                  href={shelfPath(name)}
+                  className="pk-side__shelf"
+                  aria-current={view === route ? "page" : undefined}
+                  onClick={(event) => {
+                    if (!isPlainClick(event)) return;
+                    event.preventDefault();
+                    onNavigate(route);
+                  }}
+                >
+                  <span className="pk-side__shelfName">{name}</span>{" "}
+                  <span className="pk-side__count">{count}</span>
+                </a>
+              </li>
+            );
+          })}
         </ul>
-      </Card>
-
-      <ReadingStack title={t("side.readingNow")} books={reading} empty={t("side.noActive")} />
-      <ReadingStack title={t("side.recentlyFinished")} books={finished} empty={t("side.noFinished")} />
+      ) : (
+        <p className="pk-side__empty">{t("side.noShelves")}</p>
+      )}
     </aside>
   );
 }

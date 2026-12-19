@@ -176,3 +176,24 @@ describe("loading and empty states", () => {
     expect(screen.getByLabelText("Filter library").value).toBe("");
   });
 });
+
+describe("shelves sidebar", () => {
+  it("sidebar lists shelves with counts", () => {
+    state.books = [
+      normalizeBook({ id: "s1", title: "Emma", shelves: ["Classics"] }),
+      normalizeBook({ id: "s2", title: "Persuasion", shelves: ["Classics", "Kannada"] }),
+      normalizeBook({ id: "s3", title: "Loose" }),
+    ];
+    const onNavigate = vi.fn();
+    render(
+      <LanguageProvider>
+        <LibraryPage view="all" stats={computeLibraryStats(state.books)} onClearView={vi.fn()} onNavigate={onNavigate} />
+      </LanguageProvider>
+    );
+    const classics = screen.getByRole("link", { name: "Classics 2" });
+    expect(screen.getByRole("link", { name: "Kannada 1" })).toBeTruthy();
+    expect(classics.getAttribute("href")).toBe("/library/shelf%3AClassics");
+    fireEvent.click(classics);
+    expect(onNavigate).toHaveBeenCalledWith("shelf:Classics");
+  });
+});
