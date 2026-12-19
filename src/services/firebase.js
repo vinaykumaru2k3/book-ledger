@@ -39,7 +39,7 @@ googleProvider.setCustomParameters({
 const useEmulators = import.meta.env.DEV && import.meta.env.VITE_USE_EMULATORS === "true";
 if (useEmulators) {
   connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true });
-  connectFirestoreEmulator(db, "127.0.0.1", 8080);
+  connectFirestoreEmulator(db, "127.0.0.1", Number(import.meta.env.VITE_FIRESTORE_EMULATOR_PORT) || 8080);
   console.info("[Pustaka] Using local Firebase emulators (no real data is touched).");
 }
 
