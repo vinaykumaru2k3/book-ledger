@@ -37,8 +37,8 @@ const { default: Workspace } = await import("./Workspace");
 const LAZY = { timeout: 5000 };
 
 function Harness() {
-  const [view, navigate, location] = usePathRoute();
-  return <Workspace view={view} navigate={navigate} location={location} />;
+  const [view, navigate] = usePathRoute();
+  return <Workspace view={view} navigate={navigate} />;
 }
 
 function renderAt(path) {
@@ -58,7 +58,7 @@ afterEach(() => {
 
 describe("library", () => {
   it("shows the library with every book, the stats strip and the status tabs", () => {
-    renderAt("/");
+    renderAt("/library");
     expect(screen.getByRole("heading", { level: 1, name: "My Library" })).toBeTruthy();
     ["Dune", "Emma", "ಕರ್ವಾಲೋ"].forEach((title) => expect(screen.getAllByText(title).length).toBeGreaterThan(0));
     expect(screen.getByLabelText("Shelf stats summary")).toBeTruthy();
@@ -66,36 +66,28 @@ describe("library", () => {
   });
 
   it("filters by status from the URL and from the tabs", () => {
-    renderAt("/reading");
+    renderAt("/library/reading");
     const grid = document.querySelector(".pk-tiles");
     expect(within(grid).getByText("Emma")).toBeTruthy();
     expect(within(grid).queryByText("Dune")).toBeNull();
 
     fireEvent.click(screen.getByRole("tab", { name: /Finished/ }));
-    expect(window.location.pathname).toBe("/done");
+    expect(window.location.pathname).toBe("/library/done");
     expect(within(document.querySelector(".pk-tiles")).getByText("Dune")).toBeTruthy();
   });
 
   it("filters by shelf, titles the page after it, and hides the status tabs", () => {
-    renderAt("/" + encodeURIComponent("shelf:Classics"));
+    renderAt("/library/" + encodeURIComponent("shelf:Classics"));
     expect(screen.getByRole("heading", { level: 1, name: "Shelf: Classics" })).toBeTruthy();
     expect(within(document.querySelector(".pk-tiles")).queryByText("Emma")).toBeNull();
     expect(screen.queryByRole("tablist")).toBeNull();
     // A shelf page offers a way back and a rename/delete menu.
-    expect(screen.getByRole("link", { name: "All shelves" }).getAttribute("href")).toBe("/shelves");
+    expect(screen.getByRole("link", { name: "Back to library" }).getAttribute("href")).toBe("/library");
     expect(screen.getByRole("button", { name: "Shelf options" })).toBeTruthy();
   });
 
-  it("opens a shelf from the shelves page without a reload", async () => {
-    renderAt("/shelves");
-    const card = await screen.findByRole("link", { name: /Open shelf Classics/ }, LAZY);
-    fireEvent.click(card);
-    expect(window.location.pathname).toBe("/shelf%3AClassics");
-    expect(screen.getByRole("heading", { level: 1, name: "Shelf: Classics" })).toBeTruthy();
-  });
-
   it("searches the library and offers a reset when nothing matches", () => {
-    renderAt("/");
+    renderAt("/library");
     fireEvent.change(screen.getByLabelText("Filter library"), { target: { value: "zzz-nothing" } });
     expect(screen.getByText("No books match this view")).toBeTruthy();
     fireEvent.click(screen.getByText("Reset filters"));
@@ -103,13 +95,13 @@ describe("library", () => {
   });
 
   it("switches between grid and list layouts", () => {
-    renderAt("/");
+    renderAt("/library");
     fireEvent.click(screen.getByLabelText("List View"));
     expect(document.querySelector(".pk-rows")).toBeTruthy();
   });
 
   it("opens the add-book dialog and book details through the ui actions", () => {
-    renderAt("/");
+    renderAt("/library");
     fireEvent.click(screen.getAllByText("Add Book")[0]);
     expect(ui.openNewBook).toHaveBeenCalled();
     fireEvent.click(within(document.querySelector(".pk-tiles")).getAllByText("Dune")[0]);
@@ -119,50 +111,52 @@ describe("library", () => {
 
 describe("navigation", () => {
   it("has a labelled landmark, a skip link, and marks the current page", () => {
-    renderAt("/topbooks");
-    expect(screen.getAllByRole("navigation", { name: "Main navigation" }).length).toBe(2); // rail + tab bar
+    renderAt("/discover");
+    expect(screen.getAllByRole("navigation", { name: "Main navigation" }).length).toBe(1);
     expect(screen.getByText("Skip to content").getAttribute("href")).toBe("#main");
     const rail = document.querySelector(".pk-rail");
-    expect(within(rail).getByRole("link", { name: /Top Books/ }).getAttribute("aria-current")).toBe("page");
+    expect(within(rail).getByRole("link", { name: /Discover/ }).getAttribute("aria-current")).toBe("page");
     expect(within(rail).getByRole("link", { name: /Library/ }).getAttribute("aria-current")).toBeNull();
   });
 
   it("keeps Library highlighted for status lists and shelves", () => {
-    renderAt("/reading");
+    renderAt("/library/reading");
     expect(within(document.querySelector(".pk-rail")).getByRole("link", { name: /Library/ }).getAttribute("aria-current")).toBe("page");
   });
 
   it("navigates to a lazy page from the rail without a reload", async () => {
     renderAt("/");
-    const insights = within(document.querySelector(".pk-rail")).getByRole("link", { name: /Insights/ });
-    expect(insights.getAttribute("href")).toBe("/analytics");
-    fireEvent.click(insights);
-    expect(await screen.findByRole("group", { name: "Report period" }, LAZY)).toBeTruthy();
-    expect(window.location.pathname).toBe("/analytics");
-    expect(screen.queryByLabelText("Shelf stats summary")).toBeNull();
+    const discover = within(document.querySelector(".pk-rail")).getByRole("link", { name: /Discover/ });
+    expect(discover.getAttribute("href")).toBe("/discover");
+    fireEvent.click(discover);
+    expect(window.location.pathname).toBe("/discover");
+    expect(await screen.findByRole("heading", { level: 1, name: "Discover" }, LAZY)).toBeTruthy();
   });
 
   it("lets modified clicks (new tab) pass through to the browser", () => {
     renderAt("/");
-    const link = within(document.querySelector(".pk-rail")).getByRole("link", { name: /Insights/ });
+    const link = within(document.querySelector(".pk-rail")).getByRole("link", { name: /Discover/ });
     fireEvent.click(link, { ctrlKey: true });
     expect(window.location.pathname).toBe("/");
   });
 
-  it("falls back to the library for an unknown URL and fixes the address bar", () => {
+  it("falls back to home for an unknown URL and fixes the address bar", () => {
     renderAt("/definitely-not-a-page");
-    expect(screen.getByRole("heading", { level: 1, name: "My Library" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1, name: "Home" })).toBeTruthy();
     expect(window.location.pathname).toBe("/");
   });
 
-  it("opens the More sheet on phones and navigates from it", async () => {
-    renderAt("/");
-    fireEvent.click(screen.getByRole("button", { name: /More/ }));
-    const sheet = screen.getByRole("dialog", { name: "More" });
-    expect(within(sheet).getByText("Export")).toBeTruthy();
-    fireEvent.click(within(sheet).getByRole("link", { name: /Top Books/ }));
-    expect(screen.queryByRole("dialog")).toBeNull();
-    expect(window.location.pathname).toBe("/topbooks");
+  it("rewrites old URLs to the page that replaced them", () => {
+    renderAt("/analytics");
+    expect(screen.getByRole("heading", { level: 1, name: "Home" })).toBeTruthy();
+    expect(window.location.pathname).toBe("/");
+    cleanup();
+    renderAt("/topbooks");
+    expect(screen.getByRole("heading", { level: 1, name: "Discover" })).toBeTruthy();
+    expect(window.location.pathname).toBe("/discover");
+    cleanup();
+    renderAt("/reading");
+    expect(window.location.pathname).toBe("/library/reading");
   });
 });
 
@@ -211,7 +205,7 @@ describe("command palette", () => {
   });
 
   it("does not steal the / key while typing in a field", () => {
-    renderAt("/");
+    renderAt("/library");
     const filter = screen.getByLabelText("Filter library");
     filter.focus();
     fireEvent.keyDown(filter, { key: "/" });
@@ -233,11 +227,11 @@ describe("command palette", () => {
     renderAt("/");
     open();
     const input = paletteInput();
-    fireEvent.change(input, { target: { value: "top b" } });
+    fireEvent.change(input, { target: { value: "disc" } });
     fireEvent.keyDown(input, { key: "ArrowDown" });
     fireEvent.keyDown(input, { key: "ArrowUp" });
     fireEvent.keyDown(input, { key: "Enter" });
-    expect(window.location.pathname).toBe("/topbooks");
+    expect(window.location.pathname).toBe("/discover");
   });
 
   it("says so when nothing matches", () => {

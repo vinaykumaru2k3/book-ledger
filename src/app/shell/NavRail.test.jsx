@@ -41,7 +41,7 @@ afterEach(() => {
 const renderRail = () =>
   render(
     <LanguageProvider>
-      <NavRail view="topbooks" onNavigate={() => {}} />
+      <NavRail view="discover" onNavigate={() => {}} />
     </LanguageProvider>
   );
 const markerTop = (container) => container.querySelector(".pk-rail__marker").style.transform;

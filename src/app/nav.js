@@ -1,28 +1,17 @@
 /**
- * Where the navigation can take you. One list feeds the desktop rail, the phone
- * tab bar, the "More" sheet and the command palette, so a new page is added in
- * exactly one place (plus its entry in `views.js`). `shortKey` is a shorter
- * label for the narrow rail and tab bar; the palette uses the full `labelKey`.
+ * Where the navigation can take you. One list feeds the sidebar and the
+ * command palette, so a new page is added in exactly one place (plus its
+ * entry in `views.js`).
  */
+import { House } from "lucide-react";
 import { shelfFromRoute } from "../domain/library";
-import { ForYouIcon, InsightsIcon, LibraryIcon, ShelvesIcon, TopBooksIcon } from "../shared/pk/NavIcons";
-import { isValidView } from "./routes";
+import { LibraryIcon, TopBooksIcon } from "../shared/pk/NavIcons";
 
-const ALL_DESTINATIONS = [
+export const DESTINATIONS = [
+  { id: "home", labelKey: "nav.home", icon: House },
   { id: "all", labelKey: "nav.library", icon: LibraryIcon },
-  { id: "shelves", labelKey: "nav.shelves", icon: ShelvesIcon },
-  { id: "recommendations", labelKey: "nav.recommendations", shortKey: "nav.recommendationsShort", icon: ForYouIcon },
-  { id: "topbooks", labelKey: "nav.topBooks", icon: TopBooksIcon },
-  { id: "analytics", labelKey: "nav.insights", icon: InsightsIcon },
+  { id: "discover", labelKey: "nav.discover", icon: TopBooksIcon },
 ];
-
-/** Destinations that exist in this build. */
-export const DESTINATIONS = ALL_DESTINATIONS.filter((d) => isValidView(d.id));
-
-/** Shown directly on the phone tab bar; everything else goes under "More". */
-const TAB_BAR_IDS = ["all", "shelves"];
-export const TAB_BAR_DESTINATIONS = DESTINATIONS.filter((d) => TAB_BAR_IDS.includes(d.id));
-export const MORE_DESTINATIONS = DESTINATIONS.filter((d) => !TAB_BAR_IDS.includes(d.id));
 
 const LIBRARY_VIEWS = new Set(["all", "want", "reading", "done", "favorites"]);
 

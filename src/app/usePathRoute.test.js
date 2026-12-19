@@ -3,7 +3,7 @@ import { isValidRoute } from "./usePathRoute";
 
 describe("isValidRoute", () => {
   it("accepts every view the app renders", () => {
-    ["all", "want", "reading", "done", "favorites", "recommendations", "topbooks", "analytics", "shelves", "shelf:Sci-Fi"].forEach(
+    ["home", "discover", "all", "want", "reading", "done", "favorites", "shelf:Sci-Fi"].forEach(
       (route) => expect(isValidRoute(route)).toBe(true)
     );
   });

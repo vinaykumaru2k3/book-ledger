@@ -10,10 +10,10 @@ import Workspace from "./Workspace";
 /** Decides what to show: loading, sign-in, or the workspace. */
 function AppGate() {
   const auth = useAuth();
-  const [view, navigate, location] = usePathRoute();
+  const [view, navigate] = usePathRoute();
 
   if (!auth.authReady) return <LoadingScreen label={translate("loading.connecting")} />;
-  if (auth.user) return <Workspace view={view} navigate={navigate} location={location} />;
+  if (auth.user) return <Workspace view={view} navigate={navigate} />;
   return (
     <AuthScreen
       error={auth.authError}

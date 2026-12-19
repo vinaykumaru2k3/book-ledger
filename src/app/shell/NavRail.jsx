@@ -4,18 +4,13 @@ import { useLanguage } from "../../shared/i18n/LanguageContext";
 import { getCoverStyle } from "../../shared/lib/cover";
 import { langOf } from "../../shared/lib/script";
 import { progressFor } from "../../domain/status";
-import { currentlyReading, finishedByMonth, shelvesOf } from "../../domain/library";
+import { currentlyReading, finishedByMonth } from "../../domain/library";
 import { useBooks, useUi } from "../AppContext";
 import { DESTINATIONS, isActiveDestination } from "../nav";
 import AccountMenu from "./AccountMenu";
 import NavLink from "./NavLink";
 
 const STORAGE_KEY = "pustaka:rail-collapsed";
-const GROUPS = [
-  { id: "books", labelKey: "nav.groupBooks", ids: ["all", "shelves"] },
-  { id: "discover", labelKey: "nav.discover", ids: ["recommendations", "topbooks"] },
-  { id: "reflect", labelKey: "nav.groupReflect", ids: ["analytics"] },
-];
 const MONTH_INITIALS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
 
 /** A four-point sparkle, the same mark as the landing page's star dial. */
@@ -53,7 +48,7 @@ function NavRail({ view, onNavigate }) {
   const reading = useMemo(() => currentlyReading(books, 3), [books]);
   const months = useMemo(() => finishedByMonth(books, year), [books, year]);
   const finishedCount = months.reduce((sum, list) => sum + list.length, 0);
-  const counts = useMemo(() => ({ all: books.length, shelves: shelvesOf(books).length }), [books]);
+  const counts = useMemo(() => ({ all: books.length }), [books]);
 
   const toggle = () => {
     setCollapsed((current) => {
@@ -93,7 +88,7 @@ function NavRail({ view, onNavigate }) {
   return (
     <nav className={`pk-rail${collapsed ? " pk-rail--collapsed" : ""}`} aria-label={t("nav.main")}>
       <div className="pk-rail__head">
-        <NavLink view="all" onNavigate={onNavigate} className="pk-rail__brand" aria-label="Pustaka">
+        <NavLink view="home" onNavigate={onNavigate} className="pk-rail__brand" aria-label="Pustaka">
           <img src="/stack-of-books.png" alt="" width="30" height="30" />
           <span className="pk-rail__text">Pustaka</span>
         </NavLink>
@@ -116,36 +111,27 @@ function NavRail({ view, onNavigate }) {
               <Sparkle className="pk-rail__markerStar" />
             </span>
           )}
-          {GROUPS.map((group) => {
-            const items = DESTINATIONS.filter((d) => group.ids.includes(d.id));
-            if (!items.length) return null;
-            return (
-              <div key={group.id} className="pk-rail__group">
-                <p className="pk-rail__label pk-rail__text">{t(group.labelKey)}</p>
-                <ul className="pk-rail__list">
-                  {items.map(({ id, labelKey, shortKey, icon: Icon }) => {
-                    const active = isActiveDestination(id, view);
-                    const label = t(collapsed ? shortKey || labelKey : labelKey);
-                    return (
-                      <li key={id}>
-                        <NavLink
-                          view={id}
-                          active={active}
-                          onNavigate={onNavigate}
-                          className={active ? "pk-rail__link pk-rail__link--active" : "pk-rail__link"}
-                          title={collapsed ? t(labelKey) : undefined}
-                        >
-                          <Icon size={21} aria-hidden="true" />
-                          <span className="pk-rail__text pk-rail__linkText">{label}</span>
-                          {counts[id] > 0 && <span className="pk-rail__count pk-rail__text">{counts[id]}</span>}
-                        </NavLink>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            );
-          })}
+          <ul className="pk-rail__list">
+            {DESTINATIONS.map(({ id, labelKey, shortKey, icon: Icon }) => {
+              const active = isActiveDestination(id, view);
+              const label = t(collapsed ? shortKey || labelKey : labelKey);
+              return (
+                <li key={id}>
+                  <NavLink
+                    view={id}
+                    active={active}
+                    onNavigate={onNavigate}
+                    className={active ? "pk-rail__link pk-rail__link--active" : "pk-rail__link"}
+                    title={collapsed ? t(labelKey) : undefined}
+                  >
+                    <Icon size={21} aria-hidden="true" />
+                    <span className="pk-rail__text pk-rail__linkText">{label}</span>
+                    {counts[id] > 0 && <span className="pk-rail__count pk-rail__text">{counts[id]}</span>}
+                  </NavLink>
+                </li>
+              );
+            })}
+          </ul>
         </div>
 
         {!collapsed && (
@@ -189,7 +175,7 @@ function NavRail({ view, onNavigate }) {
         )}
 
         {!collapsed && (
-          <NavLink view="analytics" onNavigate={onNavigate} className="pk-rail__year" aria-label={t("nav.yearStarsLabel", { year, count: finishedCount })}>
+          <NavLink view="home" onNavigate={onNavigate} className="pk-rail__year" aria-label={t("nav.yearStarsLabel", { year, count: finishedCount })}>
             <span className="pk-rail__label" aria-hidden="true">
               {t("nav.yearStars", { year })}
             </span>

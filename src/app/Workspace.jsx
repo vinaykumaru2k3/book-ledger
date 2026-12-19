@@ -17,15 +17,14 @@ import { buildPath } from "./routes";
 import { describeRoute } from "./views";
 import CommandPalette from "./shell/CommandPalette";
 import NavRail from "./shell/NavRail";
-import TabBar from "./shell/TabBar";
 import { useCommandHotkey } from "./shell/useCommandHotkey";
 
 /**
- * The signed-in app: navigation (rail on desktop, tab bar on phones), the page
+ * The signed-in app: the sidebar, the page
  * for the current route, the command palette and the global dialogs.
- * `view`, `navigate` and `location` come from `usePathRoute` in the app gate.
+ * `view` and `navigate` come from `usePathRoute` in the app gate.
  */
-function Workspace({ view, navigate, location }) {
+function Workspace({ view, navigate }) {
   const { t } = useLanguage();
   const { books } = useBooks();
   const modal = useModal();
@@ -35,7 +34,7 @@ function Workspace({ view, navigate, location }) {
   const [paletteOpen, setPaletteOpen] = useState(false);
 
   const stats = useMemo(() => computeLibraryStats(books), [books]);
-  const { page, kickerKey, titleKey, titleVars, isLibrary } = describeRoute(view);
+  const { page, kickerKey, titleKey, titleVars, isLibrary, isHome } = describeRoute(view);
   const shelfName = shelfFromRoute(view);
   const anyDialogOpen = modal.open || Boolean(detailsBook) || Boolean(deleteConfirmBook);
 
@@ -62,16 +61,15 @@ function Workspace({ view, navigate, location }) {
           kicker={t(kickerKey)}
           title={t(titleKey, titleVars)}
           stats={stats}
-          showStats={isLibrary && view !== "all" && shelfName === null}
+          showStats={isLibrary && shelfName === null}
           onOpenCommand={openPalette}
           onAdd={openNewBook}
           onNavigate={navigate}
-          back={shelfName !== null ? { view: "shelves", label: t("shelves.back") } : undefined}
+          back={shelfName !== null ? { view: "all", label: t("shelves.back") } : undefined}
         />
 
-        {view === "all" && <LibraryDashboard books={books} stats={stats} />}
         {shelfName !== null && (
-          <ShelfHero name={shelfName} onRenamed={(next) => navigate(shelfRoute(next))} onDeleted={() => navigate("shelves")} />
+          <ShelfHero name={shelfName} onRenamed={(next) => navigate(shelfRoute(next))} onDeleted={() => navigate("all")} />
         )}
 
         {isLibrary && shelfName === null && <LibraryTabs view={view} stats={stats} onChange={navigate} />}
@@ -79,9 +77,11 @@ function Workspace({ view, navigate, location }) {
         {/* Keyed by view so the entrance animation replays on every navigation. */}
         <main id="main" className="pk-page" key={view} tabIndex={-1}>
           <Suspense fallback={<LoadingPanel label={t("loading.view")} />}>
-            {page ? (
+            {isHome ? (
+              <LibraryDashboard books={books} stats={stats} />
+            ) : page ? (
               page.bare ? (
-                <page.Component params={location.params} path={buildPath(view, location.params)} navigate={navigate} />
+                <page.Component path={buildPath(view)} navigate={navigate} />
               ) : (
                 <div className="pk-panel">
                   <page.Component navigate={navigate} />
@@ -93,8 +93,6 @@ function Workspace({ view, navigate, location }) {
           </Suspense>
         </main>
       </div>
-
-      <TabBar view={view} onNavigate={navigate} onAdd={openNewBook} />
 
       {paletteOpen && <CommandPalette books={books} onRun={runCommand} onClose={() => setPaletteOpen(false)} />}
       {modal.open && <BookFormModal />}
