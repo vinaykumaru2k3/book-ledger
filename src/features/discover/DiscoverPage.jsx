@@ -7,7 +7,8 @@ import { useBooks } from "../../app/AppContext";
 import { useLanguage } from "../../shared/i18n/LanguageContext";
 import { translate } from "../../shared/i18n/translate";
 import { useDiscoverActions } from "./useDiscoverActions";
-import { alreadyOwned } from "./recommendationsModel";
+import AuthorRow from "./AuthorRow";
+import { alreadyOwned } from "./catalogueMatch";
 import { CANDIDATES, CHART_FIELDS, CHART_MODES, GENRES, chartFor, curateChart, recentSince } from "./topChartFilters";
 
 const compact = new Intl.NumberFormat(undefined, { notation: "compact", maximumFractionDigits: 1 });
@@ -184,8 +185,8 @@ function ChartScore({ read, shelved, total }) {
   );
 }
 
-/** Top Books: the most-read books in a genre, from Open Library's reading logs. */
-function TopCharts() {
+/** Discover: more by authors you love, then the most-read books in a genre from Open Library's reading logs. */
+function DiscoverPage() {
   const { t } = useLanguage();
   const { books } = useBooks();
   const { quickAdd, viewDetails } = useDiscoverActions();
@@ -219,6 +220,7 @@ function TopCharts() {
 
   return (
     <div className="pk-charts">
+      <AuthorRow />
       <section className="pk-charthero" aria-labelledby="charthero-title">
         <div className="pk-charthero__text">
           <p className="pk-charthero__kicker">
@@ -293,4 +295,4 @@ function TopCharts() {
   );
 }
 
-export default TopCharts;
+export default DiscoverPage;

@@ -9,7 +9,7 @@
  * genre is one of its dominant ones.
  */
 import { itemFromOpenLibraryDoc, looksLikeReferenceBook } from "../../services/bookApi";
-import { authorKey, isNotTheBook, titleKey } from "./recommendationsModel";
+import { authorKey, isNotTheBook, titleKey } from "./catalogueMatch";
 
 export const CANDIDATES = 120; // fetch plenty: many are filtered out
 export const CHART_SIZE = 50;

@@ -11,7 +11,7 @@ import { shelfFromRoute } from "../domain/library";
 
 // Heavy pages load on demand so the first screen stays small.
 export const PAGES = {
-  discover: { Component: lazy(() => import("../features/discover/TopCharts")), bare: true },
+  discover: { Component: lazy(() => import("../features/discover/DiscoverPage")), bare: true },
 };
 
 /** What to show for a view: the page component (if any) and its heading keys. */
