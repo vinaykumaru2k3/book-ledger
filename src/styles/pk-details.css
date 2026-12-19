@@ -1,4 +1,4 @@
-/* Book details dialog: tinted hero, inline controls, notes, the "finished" burst and the cover transition. Reads only --pk-* tokens. */
+/* Book details dialog: hero, inline controls, notes and the cover transition. Reads only --pk-* tokens. */
 
 /* ---- Shared-element transition (cover grows between list and dialog) ---- */
 ::view-transition-group(book-cover) {
@@ -35,13 +35,12 @@
   overflow-y: auto;
 }
 .pk-details {
-  --tint: var(--pk-accent);
   position: relative;
   display: flex;
   flex-direction: column;
   color: var(--pk-ink);
   /* The cover colour only washes the top of the page; text sits on mostly-plain paper. */
-  background: linear-gradient(180deg, color-mix(in srgb, var(--tint) 24%, var(--pk-surface-raised)) 0, var(--pk-surface-raised) 340px);
+  background: var(--pk-surface-raised);
 }
 /* Stays in the corner while the dialog scrolls. */
 .pk-details__close {
@@ -63,7 +62,7 @@
 }
 .pk-details__cover .pk-cover {
   view-transition-name: book-cover;
-  box-shadow: 0 18px 36px color-mix(in srgb, var(--tint) 45%, rgba(var(--pk-shadow-rgb), 0.4)), 4px 6px 14px rgba(var(--pk-shadow-rgb), 0.3);
+  box-shadow: var(--pk-shadow-1);
 }
 .pk-details__head {
   display: flex;
@@ -136,7 +135,7 @@
 .pk-details__chips li {
   padding: 3px 12px;
   border-radius: var(--pk-radius-pill);
-  background: color-mix(in srgb, var(--tint) 16%, var(--pk-surface-sunken));
+  background: var(--pk-surface-sunken);
   color: var(--pk-ink);
   font: 500 var(--pk-text-sm) var(--pk-font-ui);
 }
@@ -252,52 +251,6 @@
   min-height: 1.2em;
   font: 600 var(--pk-text-xs) var(--pk-font-ui);
   color: var(--pk-success);
-}
-
-/* ---- Finished burst ------------------------------------------------------------- */
-.pk-burst {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--pk-space-2);
-  padding: 4px 14px 4px 10px;
-  border-radius: var(--pk-radius-pill);
-  background: var(--pk-success);
-  color: var(--pk-surface-raised);
-  animation: pk-burst-in var(--pk-duration-3) var(--pk-ease);
-}
-.pk-burst__ring {
-  position: absolute;
-  inset: 0;
-  border: 2px solid var(--pk-success);
-  border-radius: inherit;
-  opacity: 0;
-  animation: pk-ring 900ms var(--pk-ease) 1;
-}
-.pk-burst__ring--late {
-  animation-delay: 220ms;
-}
-@keyframes pk-burst-in {
-  from {
-    opacity: 0;
-    transform: scale(0.7);
-  }
-}
-@keyframes pk-ring {
-  from {
-    opacity: 0.8;
-    transform: scale(1);
-  }
-  to {
-    opacity: 0;
-    transform: scale(1.9, 2.6);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .pk-burst,
-  .pk-burst__ring {
-    animation: none;
-  }
 }
 
 /* ---- Phones: stacked hero, sheet from the bottom ---------------------------------- */

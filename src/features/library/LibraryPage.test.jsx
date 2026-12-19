@@ -77,19 +77,14 @@ describe("paging", () => {
     renderPage();
     fireEvent.click(screen.getByRole("radio", { name: "List View" }));
     expect(document.querySelectorAll(".pk-row")).toHaveLength(10);
-    fireEvent.click(screen.getByRole("radio", { name: "Shelf View" }));
-    expect(document.querySelectorAll(".pk-spine")).toHaveLength(30);
-    expect(screen.queryByRole("navigation", { name: "Pagination" })).toBeNull();
   });
 });
 
 describe("layouts", () => {
-  it("lists spines as accessible buttons that open the book", () => {
+  it("offers grid and list layouts only", () => {
     renderPage();
-    fireEvent.click(screen.getByRole("radio", { name: "Shelf View" }));
-    expect(screen.getByRole("radio", { name: "Shelf View" }).getAttribute("aria-checked")).toBe("true");
-    fireEvent.click(screen.getByRole("button", { name: "Open Book 05" }));
-    expect(ui.openDetails).toHaveBeenCalledWith(expect.objectContaining({ id: "b5" }));
+    const layouts = within(screen.getByRole("radiogroup", { name: "Layout" })).getAllByRole("radio");
+    expect(layouts.map((r) => r.getAttribute("aria-label"))).toEqual(["Grid View", "List View"]);
   });
 
   it("shows progress only for books being read", () => {

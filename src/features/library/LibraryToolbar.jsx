@@ -1,12 +1,12 @@
 import React from "react";
-import { Grid3X3, LayoutList, Library } from "lucide-react";
+import { Grid3X3, LayoutList } from "lucide-react";
 import SearchBox from "../../shared/pk/SearchBox";
 import SelectBox from "../../shared/pk/SelectBox";
 import Segmented from "../../shared/pk/Segmented";
 import { SORT_OPTIONS } from "../../domain/library";
 import { useLanguage } from "../../shared/i18n/LanguageContext";
 
-/** Search, sort order and grid / list / shelf layout switch for the library. */
+/** Search, sort order and grid / list layout switch for the library. */
 function LibraryToolbar({ lib }) {
   const { t } = useLanguage();
 
@@ -34,7 +34,6 @@ function LibraryToolbar({ lib }) {
         options={[
           { value: "grid", label: t("layout.grid"), icon: Grid3X3 },
           { value: "list", label: t("layout.list"), icon: LayoutList },
-          { value: "shelf", label: t("layout.shelf"), icon: Library },
         ]}
       />
     </div>

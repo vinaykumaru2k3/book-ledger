@@ -1,74 +1,5 @@
-/* Waiting and telling: the book loader, the loading screen and panel, the toast,
+/* Waiting and telling: the loading screen and panel, the toast,
  * the crash screen, and the framed panel that non-bare pages sit in. */
-
-/* ---- Book loader: three pages turning ------------------------------------------ */
-.pk-bookloader {
-  position: relative;
-  width: 40px;
-  height: 28px;
-  margin: 12px auto;
-  perspective: 120px;
-}
-.pk-bookloader::before,
-.pk-bookloader::after {
-  /* The open spread the pages turn over. */
-  content: "";
-  position: absolute;
-  top: 0;
-  width: 18px;
-  height: 100%;
-  border: 1px solid var(--pk-line);
-  background-color: rgba(var(--pk-ink-rgb), 0.06);
-}
-.pk-bookloader::before {
-  left: calc(50% - 18px);
-  border-right: none;
-  border-radius: 3px 0 0 3px;
-}
-.pk-bookloader::after {
-  left: 50%;
-  border-left: none;
-  border-radius: 0 3px 3px 0;
-}
-.pk-bookloader__page {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  z-index: 3;
-  width: 18px;
-  height: 100%;
-  border: 1px solid var(--pk-line);
-  border-radius: 0 3px 3px 0;
-  background-color: var(--pk-surface-sunken);
-  transform-origin: left center;
-  animation: pk-page-turn 2s ease-in-out infinite;
-}
-.pk-bookloader__page:nth-child(2) {
-  z-index: 2;
-  animation-delay: 0.3s;
-}
-.pk-bookloader__page:nth-child(3) {
-  z-index: 1;
-  animation-delay: 0.6s;
-}
-@keyframes pk-page-turn {
-  0% {
-    transform: rotateY(0deg);
-    opacity: 1;
-  }
-  40% {
-    transform: rotateY(-180deg);
-    opacity: 1;
-  }
-  80% {
-    transform: rotateY(-180deg);
-    opacity: 0;
-  }
-  100% {
-    transform: rotateY(0deg);
-    opacity: 0;
-  }
-}
 
 /* ---- Loading screen (whole page) and panel (inside a page) ---------------------- */
 .pk-loadscreen {
@@ -82,8 +13,8 @@
   text-align: center;
 }
 .pk-loadscreen__label {
-  color: var(--pk-ink-2);
-  font: 500 var(--pk-text-lg) var(--pk-font-display);
+  color: var(--pk-ink-3);
+  font: 400 var(--pk-text-sm) var(--pk-font-ui);
 }
 .pk-loadpanel {
   display: flex;
@@ -92,7 +23,7 @@
   justify-content: center;
   gap: var(--pk-space-3);
   padding: 60px 0;
-  color: var(--pk-ink-2);
+  color: var(--pk-ink-3);
   font: 400 var(--pk-text-sm) var(--pk-font-ui);
 }
 
@@ -167,7 +98,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pk-bookloader__page,
   .pk-toast {
     animation: none;
   }

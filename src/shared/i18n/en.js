@@ -42,8 +42,9 @@ export default {
   "view.discover.title": "Discover",
 
   "theme.label": "Theme",
+  "theme.light": "Light",
+  "theme.dark": "Dark",
   "theme.system": "System",
-  "theme.systemHint": "Follows your device, light or dark",
 
   "command.open": "Search or jump to…",
   "command.placeholder": "Search books or jump to a page…",
@@ -73,7 +74,6 @@ export default {
   "layout.label": "Layout",
   "layout.grid": "Grid View",
   "layout.list": "List View",
-  "layout.shelf": "Shelf View",
 
   "book.unknownAuthor": "Unknown Author",
   "book.ratingOf": "Rated {rating} out of 5",
@@ -186,7 +186,6 @@ export default {
   "details.editAll": "Edit all details",
   "details.addToLibrary": "Add to my library",
   "details.notInLibrary": "This book is not in your library yet.",
-  "details.finished": "Finished!",
 
   "form.addTitle": "Add to library",
   "form.editTitle": "Edit book",

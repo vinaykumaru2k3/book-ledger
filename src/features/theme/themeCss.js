@@ -23,7 +23,7 @@ export function themeVariables(p) {
     "--pk-ink-2": p.ink2,
     "--pk-ink-3": p.ink3,
     "--pk-ink-rgb": triplet(p.ink),
-    "--pk-line": `rgba(${triplet(p.ink)}, ${dark ? 0.14 : 0.11})`,
+    "--pk-line": p.line,
     "--pk-line-strong": `rgba(${triplet(p.ink)}, ${dark ? 0.28 : 0.22})`,
 
     "--pk-night": night[0],

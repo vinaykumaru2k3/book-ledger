@@ -7,14 +7,14 @@ const LAYOUT_KEY = "pustaka:library-layout";
 function readLayout() {
   try {
     const saved = localStorage.getItem(LAYOUT_KEY);
-    return saved in PAGE_SIZES ? saved : "grid";
+    return Object.hasOwn(PAGE_SIZES, saved ?? "") ? saved : "grid";
   } catch {
     return "grid";
   }
 }
 
 /** How many books fit comfortably on a page in each layout. */
-export const PAGE_SIZES = { grid: 12, list: 10, shelf: 36 };
+export const PAGE_SIZES = { grid: 12, list: 10 };
 
 /**
  * View state for the library list: search text, sort order, layout and page.

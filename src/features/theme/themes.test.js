@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { PALETTES } from "./palettes";
 import { buildThemesCss, contrastChecks } from "./themeCss";
-import { THEMES, isThemeChoice, resolveTheme } from "./themes";
+import { THEMES, isThemeChoice, normaliseChoice, resolveTheme } from "./themes";
 
 describe("palettes", () => {
   it.each(PALETTES.map((p) => [p.id, p]))("%s passes every contrast check", (_id, palette) => {
@@ -25,14 +25,23 @@ describe("palettes", () => {
 
 describe("resolveTheme", () => {
   it("returns a known theme as is", () => {
-    expect(resolveTheme("oxblood", false)).toBe("oxblood");
+    expect(resolveTheme("dark", false)).toBe("dark");
   });
-  it("follows the device for system", () => {
-    expect(resolveTheme("system", false)).toBe("pustaka");
-    expect(resolveTheme("system", true)).toBe("noir");
+  it("old theme ids resolve by mode", () => {
+    expect(resolveTheme("noir", false)).toBe("dark");
+    expect(resolveTheme("champagne", true)).toBe("light");
+    expect(resolveTheme("system", true)).toBe("dark");
+    expect(resolveTheme("system", false)).toBe("light");
+    expect(THEMES.map((t) => t.id)).toEqual(["light", "dark"]);
   });
-  it("falls back to the default for unknown values", () => {
-    expect(resolveTheme("nope", true)).toBe("pustaka");
+  it("falls back to light for unknown values", () => {
+    expect(resolveTheme("nope", true)).toBe("light");
+  });
+  it("turns a saved old theme into its new choice", () => {
+    expect(normaliseChoice("oxblood")).toBe("dark");
+    expect(normaliseChoice("pustaka")).toBe("light");
+    expect(normaliseChoice("system")).toBe("system");
+    expect(normaliseChoice("nope")).toBeNull();
   });
   it("validates choices", () => {
     expect(isThemeChoice("system")).toBe(true);

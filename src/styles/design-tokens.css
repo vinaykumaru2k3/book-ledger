@@ -18,7 +18,7 @@
    * Kannada glyphs are not in the Latin fonts, so each stack falls back to a
    * Noto Kannada face. The browser fetches those subsets only when Kannada
    * text is actually on the page. */
-  --pk-font-display: "Fraunces", "Noto Serif Kannada", Georgia, "Times New Roman", serif;
+  --pk-font-display: "Inter", "Noto Sans Kannada", system-ui, sans-serif;
   --pk-font-ui: "Inter", "Noto Sans Kannada", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   --pk-text-xs: 0.75rem;

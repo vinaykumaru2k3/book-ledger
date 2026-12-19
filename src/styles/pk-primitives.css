@@ -515,7 +515,7 @@ textarea.pk-field__control {
   text-shadow: 0 1px 0 rgba(0, 0, 0, 0.55), 0 -1px 0 rgba(255, 255, 255, 0.08);
 }
 .pk-spine__title:lang(kn) {
-  font-family: "Noto Serif Kannada", var(--pk-font-display);
+  font-family: "Noto Sans Kannada", var(--pk-font-display);
 }
 /* Status: a ribbon bookmark peeks out of the top while you read; a gold seal once finished. */
 .pk-spine::after {

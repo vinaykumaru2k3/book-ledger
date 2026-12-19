@@ -32,35 +32,23 @@ describe("ThemePicker", () => {
     delete document.documentElement.dataset.theme;
   });
 
-  it("adopts the theme saved on the account", async () => {
+  it("offers light, dark and system", () => {
     setup();
-    await vi.waitFor(() => expect(document.documentElement.dataset.theme).toBe("oxblood"));
-    expect(window.localStorage.getItem("pustaka:theme")).toBe("oxblood");
+    const options = screen.getAllByRole("radio").map((r) => r.getAttribute("aria-label"));
+    expect(options).toEqual(["Light", "Dark", "System"]);
   });
 
-  it("previews on hover, reverts on leave and saves on click", async () => {
+  it("maps an old theme saved on the account to its mode", async () => {
     setup();
-    await vi.waitFor(() => expect(document.documentElement.dataset.theme).toBe("oxblood"));
-    fireEvent.click(screen.getByRole("button", { name: "Theme" }));
-
-    fireEvent.mouseEnter(screen.getByRole("radio", { name: /Midnight Sapphire/ }));
-    expect(document.documentElement.dataset.theme).toBe("midnight-sapphire");
-    fireEvent.mouseLeave(screen.getByRole("radiogroup"));
-    expect(document.documentElement.dataset.theme).toBe("oxblood");
-    fireEvent.click(screen.getByRole("radio", { name: /Royal Amethyst/ }));
-
-    expect(document.documentElement.dataset.theme).toBe("royal-amethyst");
-    expect(saveThemePref).toHaveBeenCalledWith("u1", "royal-amethyst");
-    expect(screen.queryByRole("radiogroup")).toBeNull();
+    await vi.waitFor(() => expect(document.documentElement.dataset.theme).toBe("dark"));
+    expect(window.localStorage.getItem("pustaka:theme")).toBe("dark");
   });
 
-  it("closes with Escape and drops the preview", async () => {
+  it("saves the choice on click", async () => {
     setup();
-    await vi.waitFor(() => expect(document.documentElement.dataset.theme).toBe("oxblood"));
-    fireEvent.click(screen.getByRole("button", { name: "Theme" }));
-    fireEvent.mouseEnter(screen.getByRole("radio", { name: /Midnight Sapphire/ }));
-    fireEvent.keyDown(screen.getByRole("radiogroup"), { key: "Escape" });
-    expect(screen.queryByRole("radiogroup")).toBeNull();
-    expect(document.documentElement.dataset.theme).toBe("oxblood");
+    await vi.waitFor(() => expect(document.documentElement.dataset.theme).toBe("dark"));
+    fireEvent.click(screen.getByRole("radio", { name: "Light" }));
+    expect(document.documentElement.dataset.theme).toBe("light");
+    expect(saveThemePref).toHaveBeenCalledWith("u1", "light");
   });
 });

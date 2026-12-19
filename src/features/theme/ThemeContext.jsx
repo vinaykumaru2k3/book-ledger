@@ -1,9 +1,9 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { loadThemePref, saveThemePref } from "../../services/preferences";
 import { useAuth } from "../../app/AppContext";
-import { DEFAULT_THEME, THEMES, isThemeChoice, readStoredTheme, resolveTheme, writeStoredTheme } from "./themes";
+import { DEFAULT_THEME, THEMES, isThemeChoice, normaliseChoice, readStoredTheme, resolveTheme, writeStoredTheme } from "./themes";
 
-const fallback = { choice: DEFAULT_THEME, active: DEFAULT_THEME, setChoice() {}, setPreview() {} };
+const fallback = { choice: DEFAULT_THEME, active: DEFAULT_THEME, setChoice() {} };
 const ThemeContext = createContext(fallback);
 
 /** The current theme choice. Safe without a provider (tests, isolated components). */
@@ -16,7 +16,6 @@ export function ThemeProvider({ children }) {
   const { user } = useAuth();
   const uid = user?.uid;
   const [choice, setChoiceState] = useState(() => readStoredTheme() || DEFAULT_THEME);
-  const [preview, setPreview] = useState(null);
   const [systemDark, setSystemDark] = useState(prefersDark);
 
   useEffect(() => {
@@ -32,8 +31,9 @@ export function ThemeProvider({ children }) {
     if (!uid) return undefined;
     let cancelled = false;
     loadThemePref(uid)
-      .then((saved) => {
-        if (cancelled || !isThemeChoice(saved)) return;
+      .then((stored) => {
+        const saved = normaliseChoice(stored);
+        if (cancelled || !saved) return;
         setChoiceState(saved);
         writeStoredTheme(saved);
       })
@@ -43,7 +43,7 @@ export function ThemeProvider({ children }) {
     };
   }, [uid]);
 
-  const active = resolveTheme(preview || choice, systemDark);
+  const active = resolveTheme(choice, systemDark);
 
   useEffect(() => {
     document.documentElement.dataset.theme = active;
@@ -54,13 +54,12 @@ export function ThemeProvider({ children }) {
     (next) => {
       if (!isThemeChoice(next)) return;
       setChoiceState(next);
-      setPreview(null);
       writeStoredTheme(next);
       if (uid) saveThemePref(uid, next).catch(() => {});
     },
     [uid],
   );
 
-  const value = useMemo(() => ({ choice, active, setChoice, setPreview }), [choice, active, setChoice]);
+  const value = useMemo(() => ({ choice, active, setChoice }), [choice, active, setChoice]);
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }

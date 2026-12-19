@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useRef, useState } from "react";
+import React, { useId } from "react";
 import { Loader2, Plus, Star, X } from "lucide-react";
 import BookCover from "../../shared/pk/BookCover";
 import Button from "../../shared/pk/Button";
@@ -9,9 +9,7 @@ import { useLanguage } from "../../shared/i18n/LanguageContext";
 import { useApp, useBooks, useModal, useUi } from "../../app/AppContext";
 import StatusChip from "./StatusChip";
 import BookControls from "./details/BookControls";
-import FinishedBurst from "./details/FinishedBurst";
 import NotesEditor from "./details/NotesEditor";
-import { useCoverTint } from "./details/useCoverTint";
 import { useBookDescription } from "./useBookDescription";
 
 const compact = new Intl.NumberFormat(undefined, { notation: "compact", maximumFractionDigits: 1 });
@@ -30,23 +28,6 @@ function ChipList({ label, items }) {
   );
 }
 
-/** Watches a book's status and reports the moment it becomes "done". */
-function useJustFinished(status) {
-  const previous = useRef(status);
-  const [just, setJust] = useState(false);
-
-  useEffect(() => {
-    let timer;
-    if (previous.current !== "done" && status === "done") {
-      setJust(true);
-      timer = setTimeout(() => setJust(false), 2600);
-    }
-    previous.current = status;
-    return () => clearTimeout(timer);
-  }, [status]);
-
-  return just;
-}
 
 function BookDetails({ book, onClose }) {
   const { t } = useLanguage();
@@ -60,14 +41,12 @@ function BookDetails({ book, onClose }) {
   const libraryCopy = books.find((item) => item.id === book.id) || findDuplicate(books, book);
   const live = libraryCopy || book;
   const inLibrary = Boolean(libraryCopy);
-  const tint = useCoverTint(live);
   const { description, loading } = useBookDescription(live);
-  const finished = useJustFinished(live.status);
   const titleId = useId();
 
   return (
     <Dialog bare size="lg" className="pk-dialog--details" title={live.title} labelledBy={titleId} closeLabel={t("details.close")} onClose={onClose}>
-      <article className="pk-details" style={{ "--tint": tint }}>
+      <article className="pk-details">
         <button type="button" className="pk-icon-btn pk-details__close" onClick={onClose} aria-label={t("details.close")}>
           <X size={20} aria-hidden="true" />
         </button>
@@ -80,7 +59,6 @@ function BookDetails({ book, onClose }) {
             {inLibrary && (
               <div className="pk-details__badges">
                 <StatusChip status={live.status} />
-                {finished && <FinishedBurst />}
               </div>
             )}
             <h2 id={titleId} className="pk-details__title">
