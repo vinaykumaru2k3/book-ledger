@@ -83,7 +83,7 @@ function Workspace({ view, navigate, location }) {
               page.bare ? (
                 <page.Component params={location.params} path={buildPath(view, location.params)} navigate={navigate} />
               ) : (
-                <div className={page.fullBleed ? "pk-panel pk-panel--bleed" : "pk-panel"}>
+                <div className="pk-panel">
                   <page.Component navigate={navigate} />
                 </div>
               )

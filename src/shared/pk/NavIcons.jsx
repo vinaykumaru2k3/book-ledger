@@ -83,18 +83,6 @@ export const InsightsIcon = navIcon("InsightsIcon", (
   </>
 ));
 
-/** Galaxy: a small constellation of joined stars. */
-export const GalaxyIcon = navIcon("GalaxyIcon", (
-  <>
-    <path d="M4.5 18 9 10.5l6 2.5 4.5-8M15 13l2 6.5" strokeWidth="1.1" opacity="0.75" />
-    <circle cx="4.5" cy="18" r="1.4" fill="currentColor" />
-    <circle cx="9" cy="10.5" r="1.4" fill="currentColor" />
-    <circle cx="15" cy="13" r="1.4" fill="currentColor" />
-    <circle cx="17" cy="19.5" r="1.2" fill="currentColor" />
-    <path d={sparkle(19.5, 5, 3)} fill="currentColor" strokeWidth="0.8" />
-  </>
-));
-
 /** Literary maps: a folded map with a route joining three places, one of them the sparkle. */
 export const MapIcon = navIcon("MapIcon", (
   <>

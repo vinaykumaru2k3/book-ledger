@@ -119,11 +119,11 @@ describe("library", () => {
 
 describe("navigation", () => {
   it("has a labelled landmark, a skip link, and marks the current page", () => {
-    renderAt("/galaxy");
+    renderAt("/topbooks");
     expect(screen.getAllByRole("navigation", { name: "Main navigation" }).length).toBe(2); // rail + tab bar
     expect(screen.getByText("Skip to content").getAttribute("href")).toBe("#main");
     const rail = document.querySelector(".pk-rail");
-    expect(within(rail).getByRole("link", { name: /Galaxy/ }).getAttribute("aria-current")).toBe("page");
+    expect(within(rail).getByRole("link", { name: /Top Books/ }).getAttribute("aria-current")).toBe("page");
     expect(within(rail).getByRole("link", { name: /Library/ }).getAttribute("aria-current")).toBeNull();
   });
 
@@ -153,12 +153,6 @@ describe("navigation", () => {
     renderAt("/definitely-not-a-page");
     expect(screen.getByRole("heading", { level: 1, name: "My Library" })).toBeTruthy();
     expect(window.location.pathname).toBe("/");
-  });
-
-  it("renders the knowledge galaxy", async () => {
-    renderAt("/galaxy");
-    expect(await screen.findByPlaceholderText("Search books…", {}, LAZY)).toBeTruthy();
-    expect(document.querySelectorAll(".galaxy-canvas circle").length).toBeGreaterThanOrEqual(3);
   });
 
   it("opens a nested route and exposes its params", async () => {
@@ -245,11 +239,11 @@ describe("command palette", () => {
     renderAt("/");
     open();
     const input = paletteInput();
-    fireEvent.change(input, { target: { value: "gal" } });
+    fireEvent.change(input, { target: { value: "top b" } });
     fireEvent.keyDown(input, { key: "ArrowDown" });
     fireEvent.keyDown(input, { key: "ArrowUp" });
     fireEvent.keyDown(input, { key: "Enter" });
-    expect(window.location.pathname).toBe("/galaxy");
+    expect(window.location.pathname).toBe("/topbooks");
   });
 
   it("says so when nothing matches", () => {

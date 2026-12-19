@@ -5,7 +5,7 @@ describe("parseLocation", () => {
   it("maps legacy single-segment URLs to the same views as before", () => {
     expect(parseLocation("/")).toMatchObject({ view: "all", valid: true });
     expect(parseLocation("/reading")).toMatchObject({ view: "reading", valid: true });
-    expect(parseLocation("/galaxy")).toMatchObject({ view: "galaxy", valid: true });
+    expect(parseLocation("/topbooks")).toMatchObject({ view: "topbooks", valid: true });
     expect(parseLocation("/shelf%3AClassics")).toMatchObject({ view: "shelf:Classics", valid: true });
   });
 
@@ -24,7 +24,7 @@ describe("parseLocation", () => {
 
 describe("buildPath", () => {
   it("is the inverse of parseLocation for library views and shelves", () => {
-    ["all", "want", "reading", "done", "favorites", "galaxy", "shelf:Sci-Fi", "shelf:ಕನ್ನಡ"].forEach((view) => {
+    ["all", "want", "reading", "done", "favorites", "topbooks", "shelf:Sci-Fi", "shelf:ಕನ್ನಡ"].forEach((view) => {
       expect(parseLocation(buildPath(view)).view).toBe(view);
     });
     expect(buildPath("all")).toBe("/");
@@ -39,7 +39,7 @@ describe("views", () => {
   });
 
   it("marks only registered public pages as public", () => {
-    expect(isPublicView("galaxy")).toBe(false);
+    expect(isPublicView("topbooks")).toBe(false);
     expect(isPublicView("all")).toBe(false);
   });
 });

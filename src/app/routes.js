@@ -4,7 +4,7 @@
  * A *view* is a short key the rest of the app switches on:
  *   "all" | "want" | "reading" | "done" | "favorites"   library lists
  *   "shelf:<name>"                                       one shelf
- *   "recommendations" | "topbooks" | "analytics" | "shelves" | "galaxy"   pages
+ *   "recommendations" | "topbooks" | "analytics" | "shelves"   pages
  *   "kannada"                                            the Kannada Explorer (nested)
  *
  * Existing URLs keep working: legacy views are one segment ("/reading",

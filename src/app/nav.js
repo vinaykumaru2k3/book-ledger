@@ -5,7 +5,7 @@
  * label for the narrow rail and tab bar; the palette uses the full `labelKey`.
  */
 import { shelfFromRoute } from "../domain/library";
-import { ForYouIcon, GalaxyIcon, InsightsIcon, LibraryIcon, MapIcon, ScriptIcon, ShelvesIcon, TopBooksIcon } from "../shared/pk/NavIcons";
+import { ForYouIcon, InsightsIcon, LibraryIcon, MapIcon, ScriptIcon, ShelvesIcon, TopBooksIcon } from "../shared/pk/NavIcons";
 import { isValidView } from "./routes";
 
 const ALL_DESTINATIONS = [
@@ -14,7 +14,6 @@ const ALL_DESTINATIONS = [
   { id: "recommendations", labelKey: "nav.recommendations", shortKey: "nav.recommendationsShort", icon: ForYouIcon },
   { id: "topbooks", labelKey: "nav.topBooks", icon: TopBooksIcon },
   { id: "analytics", labelKey: "nav.insights", icon: InsightsIcon },
-  { id: "galaxy", labelKey: "nav.galaxy", shortKey: "nav.galaxyShort", icon: GalaxyIcon },
   { id: "maps", labelKey: "nav.maps", shortKey: "nav.mapsShort", icon: MapIcon },
   { id: "kannada", labelKey: "nav.kannada", shortKey: "nav.kannadaShort", icon: ScriptIcon },
 ];
@@ -23,7 +22,7 @@ const ALL_DESTINATIONS = [
 export const DESTINATIONS = ALL_DESTINATIONS.filter((d) => isValidView(d.id));
 
 /** Shown directly on the phone tab bar; everything else goes under "More". */
-const TAB_BAR_IDS = ["all", "shelves", "galaxy"];
+const TAB_BAR_IDS = ["all", "shelves"];
 export const TAB_BAR_DESTINATIONS = DESTINATIONS.filter((d) => TAB_BAR_IDS.includes(d.id));
 export const MORE_DESTINATIONS = DESTINATIONS.filter((d) => !TAB_BAR_IDS.includes(d.id));
 

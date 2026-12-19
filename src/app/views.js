@@ -16,10 +16,6 @@ export const PAGES = {
   topbooks: { Component: lazy(() => import("../features/discover/TopCharts")), bare: true },
   analytics: { Component: lazy(() => import("../features/insights/Analytics")), bare: true },
   shelves: { Component: lazy(() => import("../features/shelves/ShelvesDashboard")), bare: true },
-  galaxy: {
-    Component: lazy(() => import("../features/galaxy/ConstellationGraph")),
-    fullBleed: true, // draws edge to edge, without the panel padding
-  },
   // Literary maps: public (anyone can open a public map), built in milestones behind a flag.
   ...(LITERARY_MAPS_ENABLED ? { maps: { Component: lazy(() => import("../features/maps/MapsPage")), public: true, bare: true } } : {}),
   // The Kannada Explorer is public (no sign-in) and a placeholder, so it only shows in development builds.

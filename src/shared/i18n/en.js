@@ -11,11 +11,9 @@ export default {
   "nav.recommendations": "Recommendations",
   "nav.topBooks": "Top Books",
   "nav.insights": "Insights",
-  "nav.galaxy": "Knowledge Galaxy",
   "nav.kannada": "Kannada Explorer",
   "nav.more": "More",
   "nav.recommendationsShort": "For you",
-  "nav.galaxyShort": "Galaxy",
   "nav.kannadaShort": "Kannada",
   "nav.skipToContent": "Skip to content",
   "nav.groupBooks": "Your books",
@@ -55,8 +53,6 @@ export default {
   "view.analytics.title": "Your Reading, Measured",
   "view.shelves.kicker": "Library Dashboard",
   "view.shelves.title": "Custom Shelves",
-  "view.galaxy.kicker": "Constellation Graph",
-  "view.galaxy.title": "Knowledge Galaxy",
   "view.kannada.kicker": "Literary Map",
   "view.kannada.title": "Kannada Explorer",
 
@@ -356,8 +352,6 @@ export default {
   "maps.inspector.clearPath": "Clear",
   "maps.inspector.showInList": "Show in list",
 
-
-
   "library.search.label": "Filter library",
   "library.search.placeholder": "Filter by title, author, tags, notes...",
   "library.sort.label": "Sort books",
@@ -459,7 +453,6 @@ export default {
   "side.noActive": "No active books.",
   "side.noFinished": "No books completed yet.",
 
-
   "shelves.intro": "Collections you have made. Open one to see its books.",
   "shelves.emptyTitle": "No shelves yet",
   "shelves.emptyBody": "Use the shelf button on any book to start a collection, like Summer Reads or Classics.",
@@ -500,7 +493,6 @@ export default {
   "shelf.deleteBody": "Delete the shelf {name}? Its books stay in your library; they are just removed from this shelf.",
   "shelf.confirmDelete": "Delete",
 
-
   "details.close": "Close details",
   "details.status": "Status",
   "details.controls": "Reading status and rating",
@@ -525,7 +517,6 @@ export default {
   "details.addToLibrary": "Add to my library",
   "details.notInLibrary": "This book is not in your library yet.",
   "details.finished": "Finished!",
-
 
   "form.addTitle": "Add to library",
   "form.editTitle": "Edit book",
@@ -581,7 +572,6 @@ export default {
   "delete.title": "Remove book",
   "delete.body": "Are you sure you want to remove {title}? This action is permanent.",
   "delete.confirm": "Delete",
-
 
   "auth.signIn": "Sign in",
   "auth.register": "Register",
@@ -666,21 +656,7 @@ export default {
 
   "count.books": "{count} books",
 
-  // Knowledge Galaxy
-  "galaxy.searchPlaceholder": "Search books…",
-  "galaxy.searchLabel": "Search the galaxy",
-  "galaxy.clusterLabel": "Cluster by",
-  "galaxy.cluster.none": "No clusters",
-  "galaxy.cluster.status": "By status",
-  "galaxy.cluster.author": "By author",
-  "galaxy.reset": "Reset",
-  "galaxy.filterAll": "All",
-  "galaxy.hint": "Click a star for details · Double-click to focus · Drag to pan",
-  "galaxy.noCover": "No cover",
-  "galaxy.connected": "Connected ({count})",
-  "galaxy.reason.author": "Author: {name}",
-  "galaxy.reason.shelves": "Shelves: {names}",
-  "galaxy.reason.tags": "Tags: {names}",
+  // Books
   "book.untitled": "Untitled",
 
   // Insights

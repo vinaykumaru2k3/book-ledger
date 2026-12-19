@@ -14,7 +14,7 @@ const STORAGE_KEY = "pustaka:rail-collapsed";
 const GROUPS = [
   { id: "books", labelKey: "nav.groupBooks", ids: ["all", "shelves"] },
   { id: "discover", labelKey: "nav.discover", ids: ["recommendations", "topbooks", "maps", "kannada"] },
-  { id: "reflect", labelKey: "nav.groupReflect", ids: ["analytics", "galaxy"] },
+  { id: "reflect", labelKey: "nav.groupReflect", ids: ["analytics"] },
 ];
 const MONTH_INITIALS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
 
