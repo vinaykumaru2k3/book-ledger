@@ -43,19 +43,12 @@
   border-radius: var(--pk-radius-md);
   background-color: var(--pk-surface-raised);
   color: var(--pk-ink);
-  box-shadow: var(--pk-shadow-3);
+  box-shadow: var(--pk-shadow);
   font: 600 var(--pk-text-sm) var(--pk-font-ui);
-  animation: pk-toast-in var(--pk-duration-2) var(--pk-ease) both;
 }
 .pk-toast--error {
   border-left-color: var(--pk-danger);
   color: var(--pk-danger);
-}
-@keyframes pk-toast-in {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
 }
 @media (max-width: 899px) {
   /* Clear of the phone tab bar. */
@@ -91,14 +84,4 @@
   border: 1px solid var(--pk-line);
   border-radius: var(--pk-radius-lg);
   background-color: var(--pk-surface);
-}
-.pk-panel--bleed {
-  padding: 0;
-  overflow: hidden;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pk-toast {
-    animation: none;
-  }
 }

@@ -33,7 +33,7 @@ function Workspace({ view, navigate }) {
   const [paletteOpen, setPaletteOpen] = useState(false);
 
   const stats = useMemo(() => computeLibraryStats(books), [books]);
-  const { page, kickerKey, titleKey, titleVars, isLibrary } = describeRoute(view);
+  const { page, titleKey, titleVars, isLibrary } = describeRoute(view);
   const shelfName = shelfFromRoute(view);
   const anyDialogOpen = modal.open || Boolean(detailsBook) || Boolean(deleteConfirmBook);
 
@@ -58,10 +58,8 @@ function Workspace({ view, navigate }) {
       <div className="pk-shell__body">
         <VerifyBanner />
         <PageHeader
-          kicker={t(kickerKey)}
           title={t(titleKey, titleVars)}
           onOpenCommand={openPalette}
-          onAdd={openNewBook}
           onNavigate={navigate}
           back={shelfName !== null ? { view: "all", label: t("shelves.back") } : undefined}
         />

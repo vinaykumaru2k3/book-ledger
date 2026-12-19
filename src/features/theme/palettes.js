@@ -6,9 +6,8 @@
  *  bg / surface / raised / sunken : page, cards, menus, wells
  *  ink / ink2 / ink3              : primary, secondary and muted text
  *  accent / onAccent              : buttons, links, selection and the text on them
- *  gold / gilt                    : star ratings (on the page and on panels)
+ *  gold                           : star ratings
  *  blue green purple orange teal red warn : statuses and charts
- *  night / night2 / night3 / cream: panels and the text on them (kept plain: the surface colours)
  *
  * Every text colour passes WCAG AA (4.5:1), which `themes.test.js` enforces.
  */
@@ -25,10 +24,9 @@ export const PALETTES = [
     ink: "#1c1917", ink2: "#44403c", ink3: "#6b6560",
     line: "#e7e5e4",
     accent: "#2563eb", onAccent: "#ffffff",
-    gold: "#92400e", gilt: "#2563eb",
+    gold: "#92400e",
     ...ON_LIGHT,
     focus: "#2563eb",
-    night: "#ffffff", night2: "#fafaf9", night3: "#f5f5f4", cream: "#1c1917",
   },
   {
     id: "dark",
@@ -38,10 +36,9 @@ export const PALETTES = [
     ink: "#ececec", ink2: "#d4d4d4", ink3: "#a3a3a3",
     line: "#2e2e2e",
     accent: "#60a5fa", onAccent: "#121212",
-    gold: "#fcd34d", gilt: "#60a5fa",
+    gold: "#fcd34d",
     ...ON_DARK,
     focus: "#60a5fa",
-    night: "#1c1c1c", night2: "#121212", night3: "#242424", cream: "#ececec",
   },
 ];
 

@@ -2,7 +2,7 @@
 
 /* ---- Shared-element transition (cover grows between list and dialog) ---- */
 ::view-transition-group(book-cover) {
-  animation-duration: var(--pk-duration-4);
+  animation-duration: var(--pk-duration-3);
   animation-timing-function: var(--pk-ease);
 }
 ::view-transition-old(book-cover),
@@ -10,7 +10,6 @@
   height: 100%;
   object-fit: cover;
 }
-/* The rest of the page crossfades quickly so the cover is the star. */
 ::view-transition-group(root) {
   animation-duration: 200ms;
 }
@@ -49,9 +48,8 @@
   z-index: 2;
   align-self: flex-end;
   margin: var(--pk-space-3) var(--pk-space-3) -52px 0;
-  background: color-mix(in srgb, var(--pk-surface-raised) 80%, transparent);
-  box-shadow: 0 2px 8px rgba(var(--pk-shadow-rgb), 0.18);
-  backdrop-filter: blur(6px);
+  border: 1px solid var(--pk-line);
+  background: var(--pk-surface-raised);
 }
 .pk-details__hero {
   display: grid;
@@ -62,7 +60,6 @@
 }
 .pk-details__cover .pk-cover {
   view-transition-name: book-cover;
-  box-shadow: var(--pk-shadow-1);
 }
 .pk-details__head {
   display: flex;
@@ -234,13 +231,13 @@
 }
 .pk-star {
   color: var(--pk-line-strong);
-  transition: color var(--pk-duration-1) var(--pk-ease), transform var(--pk-duration-1) var(--pk-ease);
+  transition: color var(--pk-duration-1) var(--pk-ease);
 }
 .pk-star--on {
   color: var(--pk-gold);
 }
 .pk-star-btn:hover .pk-star {
-  transform: scale(1.15);
+  color: var(--pk-gold);
 }
 .pk-notes {
   display: flex;

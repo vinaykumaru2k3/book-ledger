@@ -20,7 +20,6 @@ function BookTile({ book }) {
       <button type="button" className="pk-tile__open" onClick={(event) => openDetails(book, event.currentTarget.querySelector(".pk-cover"))}>
         <span className="pk-tile__cover">
           <BookCover book={book} size="fluid" />
-          {book.status === "reading" && <span className="pk-tile__ribbon" aria-hidden="true" />}
           {book.favorite && (
             <span className="pk-tile__fav" title={t("book.favoriteBadge")}>
               <Heart size={13} fill="currentColor" aria-label={t("book.favoriteBadge")} />

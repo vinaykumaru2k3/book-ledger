@@ -26,7 +26,6 @@ function BookCover({ book, size = "md", className = "" }) {
           <span className="pk-cover__initials">{getInitials(title)}</span>
         </div>
       )}
-      <span className="pk-cover__spine" aria-hidden="true" />
     </div>
   );
 }

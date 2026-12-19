@@ -309,7 +309,6 @@
   border: 2px solid transparent;
   border-radius: var(--pk-radius-sm);
   background: var(--pk-surface-sunken);
-  box-shadow: var(--pk-shadow-1);
 }
 .pk-coverpicker__option:hover img {
   border-color: var(--pk-line-strong);

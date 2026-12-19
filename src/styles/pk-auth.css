@@ -175,7 +175,7 @@
 .pk-authcard__error {
   border: 1px solid rgba(var(--pk-danger-rgb), 0.45);
   background: rgba(var(--pk-danger-rgb), 0.14);
-  color: var(--pk-garnet-bright);
+  color: var(--pk-danger);
 }
 .pk-authcard__sent {
   gap: var(--pk-space-3);
