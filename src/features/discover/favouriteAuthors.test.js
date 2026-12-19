@@ -43,6 +43,15 @@ describe("favouriteAuthors", () => {
     ];
     expect(favouriteAuthors(books)).toEqual(["New Love", "Old Love"]);
   });
+
+  it("breaks ties with numeric finishedAt timestamps, as the app stores them", () => {
+    const books = [
+      { author: "Old Love", rating: 5, finishedAt: Date.UTC(2024, 0, 1) },
+      { author: "New Love", rating: 5, finishedAt: Date.UTC(2026, 5, 1) },
+      { author: "Unfinished Love", favorite: true },
+    ];
+    expect(favouriteAuthors(books)).toEqual(["New Love", "Old Love", "Unfinished Love"]);
+  });
 });
 
 describe("notOwned", () => {

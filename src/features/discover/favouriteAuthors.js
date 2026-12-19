@@ -3,6 +3,8 @@ import { translate } from "../../shared/i18n/translate";
 import { alreadyOwned } from "./catalogueMatch";
 
 const loved = (book) => book.favorite || (book.rating ?? 0) >= 4;
+/** finishedAt is a millisecond timestamp in stored books (older data may hold a date string). */
+const finishedTime = (book) => (book.finishedAt ? new Date(book.finishedAt).getTime() || 0 : 0);
 
 /**
  * Authors of books rated 4★+ or marked favourite, most-loved first (then by the
@@ -15,13 +17,13 @@ export function favouriteAuthors(books, limit = 3) {
     const name = (book.author || "").trim();
     const key = name.toLowerCase();
     if (!loved(book) || !key || key === unknown) continue;
-    const entry = byKey.get(key) || { name, count: 0, last: "" };
+    const entry = byKey.get(key) || { name, count: 0, last: 0 };
     entry.count += 1;
-    if ((book.finishedAt || "") > entry.last) entry.last = book.finishedAt;
+    entry.last = Math.max(entry.last, finishedTime(book));
     byKey.set(key, entry);
   }
   return [...byKey.values()]
-    .sort((a, b) => b.count - a.count || b.last.localeCompare(a.last))
+    .sort((a, b) => b.count - a.count || b.last - a.last)
     .slice(0, limit)
     .map((entry) => entry.name);
 }
