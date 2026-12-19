@@ -425,33 +425,3 @@ export async function wikipediaIntro({ knwiki, enwiki, kannada }) {
   }
   return "";
 }
-
-const introCache = new Map();
-
-/**
- * The Wikipedia introduction of a Wikidata item, from the first of `langs`
- * that has a page: `{ text, lang, title, url }`, or null. Read live and kept
- * only for this visit (never stored), so it is always credited to Wikipedia.
- */
-export async function itemIntro(qid, langs = ["en"]) {
-  const order = [...new Set(langs.filter((l) => /^[a-z-]{2,12}$/.test(l)))];
-  const key = `${qid}|${order.join(",")}`;
-  if (introCache.has(key)) return introCache.get(key);
-  const entity = (await getEntities([qid], "sitelinks", { languages: "en", sites: order.map((l) => `${l}wiki`).join("|") }))[qid];
-  let result = null;
-  for (const lang of order) {
-    const title = entity?.sitelinks?.[`${lang}wiki`]?.title;
-    if (!title) continue;
-    try {
-      const text = await wikipediaExtract(lang, title);
-      if (text) {
-        result = { text, lang, title, url: `https://${lang}.wikipedia.org/wiki/${encodeURIComponent(title.replace(/ /g, "_"))}` };
-        break;
-      }
-    } catch {
-      /* try the next language */
-    }
-  }
-  introCache.set(key, result);
-  return result;
-}
