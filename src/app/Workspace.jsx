@@ -7,7 +7,6 @@ import BookDetailsModal from "../features/library/BookDetailsModal";
 import DeleteConfirmModal from "../features/library/DeleteConfirmModal";
 import LibraryPage from "../features/library/LibraryPage";
 import LibraryTabs from "../features/library/LibraryTabs";
-import LibraryDashboard from "../features/library/dashboard/LibraryDashboard";
 import ShelfHero from "../features/shelves/ShelfHero";
 import { computeLibraryStats, shelfFromRoute, shelfRoute } from "../domain/library";
 import { useApp, useBooks, useModal, useToast, useUi } from "./AppContext";
@@ -17,15 +16,14 @@ import { buildPath } from "./routes";
 import { describeRoute } from "./views";
 import CommandPalette from "./shell/CommandPalette";
 import NavRail from "./shell/NavRail";
-import TabBar from "./shell/TabBar";
-import { useCommandHotkey } from "./shell/useCommandHotkey";
+import { useAddHotkey, useCommandHotkey } from "./shell/useCommandHotkey";
 
 /**
- * The signed-in app: navigation (rail on desktop, tab bar on phones), the page
+ * The signed-in app: the sidebar, the page
  * for the current route, the command palette and the global dialogs.
- * `view`, `navigate` and `location` come from `usePathRoute` in the app gate.
+ * `view` and `navigate` come from `usePathRoute` in the app gate.
  */
-function Workspace({ view, navigate, location }) {
+function Workspace({ view, navigate }) {
   const { t } = useLanguage();
   const { books } = useBooks();
   const modal = useModal();
@@ -35,12 +33,13 @@ function Workspace({ view, navigate, location }) {
   const [paletteOpen, setPaletteOpen] = useState(false);
 
   const stats = useMemo(() => computeLibraryStats(books), [books]);
-  const { page, kickerKey, titleKey, titleVars, isLibrary } = describeRoute(view);
+  const { page, titleKey, titleVars, isLibrary } = describeRoute(view);
   const shelfName = shelfFromRoute(view);
   const anyDialogOpen = modal.open || Boolean(detailsBook) || Boolean(deleteConfirmBook);
 
   const openPalette = useCallback(() => setPaletteOpen(true), []);
   useCommandHotkey(openPalette, !paletteOpen && !anyDialogOpen);
+  useAddHotkey(openNewBook, !paletteOpen && !anyDialogOpen);
 
   const runCommand = (action) => {
     if (action.type === "navigate") navigate(action.view);
@@ -59,19 +58,14 @@ function Workspace({ view, navigate, location }) {
       <div className="pk-shell__body">
         <VerifyBanner />
         <PageHeader
-          kicker={t(kickerKey)}
           title={t(titleKey, titleVars)}
-          stats={stats}
-          showStats={isLibrary && view !== "all" && shelfName === null}
           onOpenCommand={openPalette}
-          onAdd={openNewBook}
           onNavigate={navigate}
-          back={shelfName !== null ? { view: "shelves", label: t("shelves.back") } : undefined}
+          back={shelfName !== null ? { view: "all", label: t("shelves.back") } : undefined}
         />
 
-        {view === "all" && <LibraryDashboard books={books} stats={stats} />}
         {shelfName !== null && (
-          <ShelfHero name={shelfName} onRenamed={(next) => navigate(shelfRoute(next))} onDeleted={() => navigate("shelves")} />
+          <ShelfHero name={shelfName} onRenamed={(next) => navigate(shelfRoute(next))} onDeleted={() => navigate("all")} />
         )}
 
         {isLibrary && shelfName === null && <LibraryTabs view={view} stats={stats} onChange={navigate} />}
@@ -81,20 +75,18 @@ function Workspace({ view, navigate, location }) {
           <Suspense fallback={<LoadingPanel label={t("loading.view")} />}>
             {page ? (
               page.bare ? (
-                <page.Component params={location.params} path={buildPath(view, location.params)} navigate={navigate} />
+                <page.Component path={buildPath(view)} navigate={navigate} />
               ) : (
-                <div className={page.fullBleed ? "pk-panel pk-panel--bleed" : "pk-panel"}>
+                <div className="pk-panel">
                   <page.Component navigate={navigate} />
                 </div>
               )
             ) : (
-              <LibraryPage view={view} stats={stats} onClearView={() => navigate("all")} />
+              <LibraryPage view={view} onClearView={() => navigate("all")} onNavigate={navigate} />
             )}
           </Suspense>
         </main>
       </div>
-
-      <TabBar view={view} onNavigate={navigate} onAdd={openNewBook} />
 
       {paletteOpen && <CommandPalette books={books} onRun={runCommand} onClose={() => setPaletteOpen(false)} />}
       {modal.open && <BookFormModal />}

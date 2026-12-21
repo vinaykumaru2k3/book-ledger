@@ -3,7 +3,7 @@ import React from "react";
 /**
  * Pick-one control drawn as joined buttons (e.g. grid / list / shelf view).
  * `options` is `[{ value, label, icon }]`; labels are exposed to assistive tech
- * even when only the icon is drawn. A thumb slides under the chosen option.
+ * even when only the icon is drawn; options without an icon show their label. A thumb slides under the chosen option.
  */
 function Segmented({ label, value, onChange, options }) {
   return (
@@ -27,7 +27,7 @@ function Segmented({ label, value, onChange, options }) {
             className={selected ? "pk-seg__btn pk-seg__btn--active" : "pk-seg__btn"}
             onClick={() => onChange(optionValue)}
           >
-            {Icon && <Icon size={18} aria-hidden="true" />}
+            {Icon ? <Icon size={18} aria-hidden="true" /> : optionLabel}
           </button>
         );
       })}

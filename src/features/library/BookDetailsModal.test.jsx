@@ -5,14 +5,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { normalizeBook } from "../../domain/book";
 import { LanguageProvider } from "../../shared/i18n/LanguageContext";
 
-// Sampling a cover's colour needs a real image; tests use the fallback colour.
-vi.mock("fast-average-color", () => ({
-  FastAverageColor: class {
-    getColorAsync() {
-      return new Promise(() => {});
-    }
-  },
-}));
 vi.mock("../../services/bookApi", () => ({
   DESCRIPTION_PLACEHOLDER: "placeholder",
   fetchOpenLibraryDescription: vi.fn().mockResolvedValue("A fetched synopsis."),
@@ -77,9 +69,9 @@ describe("a book in your library", () => {
     expect(within(dialog).getByText("Classic")).toBeTruthy();
   });
 
-  it("carries the cover's colour as a CSS variable and names the cover for the transition", () => {
+  it("draws a plain dialog with no cover tint, and names the cover for the transition", () => {
     renderModal();
-    expect(document.querySelector(".pk-details").style.getPropertyValue("--tint")).toMatch(/^#[0-9a-f]{3,8}$/i);
+    expect(document.querySelector(".pk-details").style.getPropertyValue("--tint")).toBe("");
     expect(document.querySelector(".pk-details__cover .pk-cover").getAttribute("data-cover-id")).toBe("h1");
   });
 
@@ -154,28 +146,16 @@ describe("a book in your library", () => {
     expect(screen.getByText("Saved")).toBeTruthy();
   });
 
-  it("celebrates when the book becomes finished, then stops", () => {
-    vi.useFakeTimers();
+  it("finishing a book just updates its status, with no celebration", () => {
     const view = renderModal();
-    expect(screen.queryByText("Finished!")).toBeNull();
-
     state.books = [{ ...hobbit, status: "done", currentPage: 300 }];
     view.rerender(
       <LanguageProvider>
         <BookDetailsModal />
       </LanguageProvider>
     );
-    expect(screen.getByText("Finished!")).toBeTruthy();
-    act(() => vi.advanceTimersByTime(3000));
     expect(screen.queryByText("Finished!")).toBeNull();
-    vi.useRealTimers();
-  });
-
-  it("does not celebrate a book that was already finished when opened", () => {
-    state.books = [{ ...hobbit, status: "done", currentPage: 300 }];
-    state.detailsBook = state.books[0];
-    renderModal();
-    expect(screen.queryByText("Finished!")).toBeNull();
+    expect(document.querySelector(".pk-burst")).toBeNull();
   });
 });
 

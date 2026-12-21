@@ -2,17 +2,18 @@
  * Generated cover artwork helpers: a stable colour scheme and initials for a book
  * from its title and author, used when a book has no cover image.
  */
-// Bookbinding leathers and cloths, each with its foil and lettering:
-// [binding, foil, lettering]. Same jewel set as the app's palette.
+// Book cloths, each with the colour of its rule and of its lettering:
+// [cloth, rule, lettering]. Muted, like a shelf of plain editions; the
+// lettering passes 4.5:1 on its cloth.
 export const COVER_PALETTE = [
-  ["#5e1029", "#d9b46a", "#f6ead4"], // Garnet morocco, gilt
-  ["#16255a", "#c9a052", "#eef0f7"], // Sapphire cloth, gilt
-  ["#0f3d31", "#d6b46e", "#f2ecd9"], // Emerald, gilt
-  ["#381a49", "#e2c27d", "#f3e9f0"], // Amethyst, gilt
-  ["#0c3a43", "#8cc7bb", "#e9f4f1"], // Peacock, verdigris
-  ["#3a2214", "#e0b46a", "#f6ead4"], // Tobacco calf, gilt
-  ["#1b1d36", "#c98f6c", "#f2e6dc"], // Midnight ink, copper
-  ["#6a2238", "#f0c9a8", "#fbeee6"], // Rose madder, blush foil
+  ["#5c7262", "#d9cfae", "#f6f2e6"], // Sage
+  ["#3d5266", "#cdbd93", "#f0f1ec"], // Slate
+  ["#97503a", "#efd6b4", "#fcf3e7"], // Terracotta
+  ["#d9cfba", "#8a5a3a", "#2b241b"], // Oatmeal
+  ["#5a4656", "#dcc4a8", "#f6eee8"], // Heather
+  ["#2f4a3d", "#d4bf8a", "#f0f1e7"], // Forest
+  ["#c79a4a", "#4a3416", "#241a0b"], // Ochre
+  ["#2f2d2b", "#c7a76b", "#f0eae0"], // Charcoal
 ];
 
 export function getCoverStyle(seed = "") {

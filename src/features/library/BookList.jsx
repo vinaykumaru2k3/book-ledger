@@ -2,13 +2,10 @@ import React from "react";
 import { useLanguage } from "../../shared/i18n/LanguageContext";
 import BookRow from "./BookRow";
 import BookTile from "./BookTile";
-import ShelfView from "./ShelfView";
 
-/** Renders the same books in the chosen layout: "grid", "list" or "shelf". */
+/** Renders the same books in the chosen layout: "grid" or "list". */
 function BookList({ books, layout }) {
   const { t } = useLanguage();
-  if (layout === "shelf") return <ShelfView books={books} />;
-
   if (layout === "list") {
     return (
       <div className="pk-rows">

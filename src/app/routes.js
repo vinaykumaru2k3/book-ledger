@@ -2,23 +2,36 @@
  * URL <-> view mapping. Pure functions, so routing can be tested without a browser.
  *
  * A *view* is a short key the rest of the app switches on:
- *   "all" | "want" | "reading" | "done" | "favorites"   library lists
- *   "shelf:<name>"                                       one shelf
- *   "recommendations" | "topbooks" | "analytics" | "shelves" | "galaxy"   pages
- *   "kannada"                                            the Kannada Explorer (nested)
+ *   "home"                                               /            the reading home page
+ *   "all" | "want" | "reading" | "done" | "favorites"   /library[/…] library lists
+ *   "shelf:<name>"                                       /library/shelf%3A<name>
+ *   "discover"                                           /discover
  *
- * Existing URLs keep working: legacy views are one segment ("/reading",
- * "/shelf%3AName"). Nested views carry their own path ("/kannada/author/bendre")
- * and expose the pieces as `params`.
+ * Old URLs keep working: one-segment library URLs ("/reading") and pages that
+ * were removed ("/analytics", "/topbooks") resolve to a current view, and
+ * `usePathRoute` then rewrites the address bar to that view's own path.
  */
 import { STATUSES } from "../domain/status";
 import { PAGES } from "./views";
 
-export const HOME_VIEW = "all";
+export const HOME_VIEW = "home";
 const LIBRARY_VIEWS = ["all", "favorites", ...Object.keys(STATUSES)];
 
-/** Views whose URL may have more than one segment, and the param names of the extra segments. */
-const NESTED = { kannada: ["section", "id"], maps: ["id", "section", "sub"] };
+/** Pages that no longer exist, and the view each one's URL now opens. */
+const LEGACY = {
+  galaxy: "home",
+  maps: "home",
+  analytics: "home",
+  recommendations: "home",
+  shelves: "home",
+  kannada: "home",
+  topbooks: "discover",
+};
+
+/** The view an old page's URL now opens, or null if `view` is not an old page. */
+export function legacyRedirect(view) {
+  return Object.hasOwn(LEGACY, view) ? LEGACY[view] : null;
+}
 
 function decode(segment) {
   try {
@@ -28,39 +41,36 @@ function decode(segment) {
   }
 }
 
+const isLibraryView = (view) => LIBRARY_VIEWS.includes(view) || (view.startsWith("shelf:") && view.length > "shelf:".length);
+
 export function isValidView(view) {
-  return (
-    LIBRARY_VIEWS.includes(view) ||
-    Object.hasOwn(PAGES, view) ||
-    (view.startsWith("shelf:") && view.length > "shelf:".length)
-  );
+  return view === HOME_VIEW || isLibraryView(view) || Object.hasOwn(PAGES, view);
 }
 
-/** `"/kannada/author/bendre"` -> `{ view: "kannada", params: { section: "author", id: "bendre" }, valid: true }` */
+const found = (view) => ({ view, params: {}, valid: true });
+const notFound = { view: HOME_VIEW, params: {}, valid: false };
+
+/** `"/library/reading"` -> `{ view: "reading", params: {}, valid: true }` */
 export function parseLocation(pathname) {
   const segments = pathname.split("/").filter(Boolean).map(decode);
-  if (segments.length === 0) return { view: HOME_VIEW, params: {}, valid: true };
-  if (segments.some((s) => s === "")) return { view: HOME_VIEW, params: {}, valid: false };
+  if (segments.length === 0) return found(HOME_VIEW);
+  if (segments.some((s) => s === "")) return notFound;
 
   const [first, ...rest] = segments;
-  const names = NESTED[first];
-  if (names && isValidView(first)) {
-    if (rest.length > names.length) return { view: HOME_VIEW, params: {}, valid: false };
-    return { view: first, params: Object.fromEntries(rest.map((value, i) => [names[i], value])), valid: true };
+  if (first === "library") {
+    if (rest.length === 0) return found("all");
+    return rest.length === 1 && isLibraryView(rest[0]) ? found(rest[0]) : notFound;
   }
-  if (rest.length === 0 && isValidView(first)) return { view: first, params: {}, valid: true };
-  return { view: HOME_VIEW, params: {}, valid: false };
+  const redirect = legacyRedirect(first);
+  if (redirect) return found(redirect);
+  if (rest.length === 0 && first !== HOME_VIEW && isValidView(first)) return found(first);
+  return notFound;
 }
 
-/** Inverse of parseLocation: the URL path for a view (and nested params). */
-export function buildPath(view, params = {}) {
+/** Inverse of parseLocation: the URL path for a view. */
+export function buildPath(view) {
   if (view === HOME_VIEW) return "/";
-  const names = NESTED[view] || [];
-  const tail = names.map((name) => params[name]).filter(Boolean);
-  return `/${[view, ...tail].map(encodeURIComponent).join("/")}`;
-}
-
-/** Views that may be opened without signing in. */
-export function isPublicView(view) {
-  return Boolean(PAGES[view]?.public);
+  if (view === "all") return "/library";
+  if (isLibraryView(view)) return `/library/${encodeURIComponent(view)}`;
+  return `/${encodeURIComponent(view)}`;
 }

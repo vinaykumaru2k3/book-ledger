@@ -10,7 +10,7 @@ import { useBookSearch } from "./useBookSearch";
 
 const TYPES = ["all", "title", "author", "genre"];
 
-function ResultRow({ volume, alreadyAdded, onFill, onQuickAdd }) {
+function ResultRow({ volume, alreadyAdded, active, onFill, onQuickAdd }) {
   const { t } = useLanguage();
   const info = volume.volumeInfo || {};
   const authors = info.authors?.join(", ") || "";
@@ -19,7 +19,7 @@ function ResultRow({ volume, alreadyAdded, onFill, onQuickAdd }) {
   const preview = { title: info.title || "Untitled", author: authors, coverUrl: thumbnail };
 
   return (
-    <li className="pk-result">
+    <li className={active ? "pk-result pk-result--active" : "pk-result"} aria-current={active ? "true" : undefined}>
       <BookCover book={preview} size="sm" />
       <div className="pk-result__text">
         <strong>{info.title}</strong>
@@ -53,16 +53,28 @@ function ResultRow({ volume, alreadyAdded, onFill, onQuickAdd }) {
  * Search the book catalogues (Google Books, then Open Library) and either fill
  * the form from a result or add it straight away. Results sit inline above the
  * form; after "Fill form" they fold away so the form is in view.
+ *
+ * Keyboard: ↑/↓ move the highlight, Enter adds the highlighted book (or fills
+ * the form if you already own it), Shift+Enter fills the form to edit first,
+ * and Enter with no results puts what you typed in the title.
  */
-function BookLookup({ books, onFill, onQuickAdd }) {
+function BookLookup({ books, onFill, onQuickAdd, onTypedTitle }) {
   const { t } = useLanguage();
   const [query, setQuery] = useState("");
   const [type, setType] = useState("all");
   const [folded, setFolded] = useState(false);
+  const [active, setActive] = useState(0);
   const { results, searching, problem } = useBookSearch(query, type);
 
   // A new search or a new query brings the results back.
   useEffect(() => setFolded(false), [query, type]);
+  useEffect(() => setActive(0), [results]);
+
+  const owned = (volume) => {
+    const info = volume.volumeInfo || {};
+    return Boolean(findDuplicate(books, { sourceKey: volume.id, title: info.title, author: info.authors?.join(", ") }));
+  };
+  const shown = folded ? [] : results;
 
   const status = searching
     ? t("lookup.searching")
@@ -77,6 +89,25 @@ function BookLookup({ books, onFill, onQuickAdd }) {
     setFolded(true);
   };
 
+  const onKeyDown = (event) => {
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      if (!shown.length) return;
+      event.preventDefault();
+      const step = event.key === "ArrowDown" ? 1 : -1;
+      setActive((index) => (index + step + shown.length) % shown.length);
+      return;
+    }
+    if (event.key !== "Enter") return;
+    event.preventDefault();
+    const volume = shown[Math.min(active, shown.length - 1)];
+    if (volume) {
+      if (event.shiftKey || owned(volume)) fill(volume);
+      else onQuickAdd(volume);
+    } else if (query.trim() && !searching) {
+      onTypedTitle?.(query.trim());
+    }
+  };
+
   return (
     <section className="pk-lookup" aria-label={t("lookup.region")}>
       <div className="pk-lookup__bar">
@@ -87,6 +118,7 @@ function BookLookup({ books, onFill, onQuickAdd }) {
           label={t("lookup.label")}
           placeholder={t("lookup.placeholder")}
           clearLabel={t("action.close")}
+          onKeyDown={onKeyDown}
           data-autofocus
         />
         <SelectBox
@@ -102,15 +134,11 @@ function BookLookup({ books, onFill, onQuickAdd }) {
         {status || (!query.trim() ? t("lookup.hint") : "")}
       </p>
 
-      {results.length > 0 && !folded && (
+      {shown.length > 0 && (
         <ul className="pk-lookup__results">
-          {results.map((volume) => {
-            const info = volume.volumeInfo || {};
-            const alreadyAdded = Boolean(
-              findDuplicate(books, { sourceKey: volume.id, title: info.title, author: info.authors?.join(", ") })
-            );
-            return <ResultRow key={volume.id} volume={volume} alreadyAdded={alreadyAdded} onFill={fill} onQuickAdd={onQuickAdd} />;
-          })}
+          {shown.map((volume, index) => (
+            <ResultRow key={volume.id} volume={volume} alreadyAdded={owned(volume)} active={index === active} onFill={fill} onQuickAdd={onQuickAdd} />
+          ))}
         </ul>
       )}
     </section>

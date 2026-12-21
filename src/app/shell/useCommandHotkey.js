@@ -23,3 +23,19 @@ export function useCommandHotkey(onOpen, enabled = true) {
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [onOpen, enabled]);
 }
+
+/** Calls `onAdd` for a bare `n` pressed outside a text field (opens "Add book"). */
+export function useAddHotkey(onAdd, enabled = true) {
+  useEffect(() => {
+    if (!enabled) return undefined;
+    const onKeyDown = (event) => {
+      const target = event.target;
+      const typing = TYPING.has(target?.tagName) || target?.isContentEditable;
+      if (event.key.toLowerCase() !== "n" || typing || event.metaKey || event.ctrlKey || event.altKey) return;
+      event.preventDefault();
+      onAdd();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [onAdd, enabled]);
+}

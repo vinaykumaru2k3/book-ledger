@@ -1,13 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
   computeLibraryStats,
-  currentlyReading,
   filterAndSortBooks,
   findDuplicate,
   genreLabels,
-  isInLibrary,
   paginate,
-  recentlyFinished,
   shelvesOf,
 } from "./library";
 import { normalizeBook } from "./book";
@@ -71,8 +68,8 @@ describe("computeLibraryStats", () => {
 
 describe("duplicates", () => {
   it("matches by title and author ignoring case and spacing", () => {
-    expect(isInLibrary(library, " dune ", "HERBERT")).toBe(true);
-    expect(isInLibrary(library, "Dune", "Someone else")).toBe(false);
+    expect(findDuplicate(library, { title: " dune ", author: "HERBERT" })).not.toBeNull();
+    expect(findDuplicate(library, { title: "Dune", author: "Someone else" })).toBeNull();
   });
 
   it("prefers the source key and ignores blank title/author", () => {
@@ -89,13 +86,5 @@ describe("genres and shelves", () => {
 
   it("lists shelves once, sorted", () => {
     expect(shelvesOf([{ shelves: ["b", "a"] }, { shelves: ["a"] }, {}])).toEqual(["a", "b"]);
-  });
-});
-
-describe("reading lists", () => {
-  it("lists in-progress and finished books", () => {
-    expect(currentlyReading(library).map((b) => b.id)).toEqual(["2"]);
-    expect(recentlyFinished(library).map((b) => b.id)).toEqual(["1"]);
-    expect(currentlyReading(library, 0)).toEqual([]);
   });
 });

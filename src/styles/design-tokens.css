@@ -1,87 +1,80 @@
 /*
- * Design tokens for the "Reading Room" redesign (type, space, radius, motion; colours come from themes.css).
- *
- * Every new component reads these `--pk-*` variables and nothing else, so the
- * look of the app can be tuned here. The old `--bg-*` / `--text-*` tokens in
- * tokens.css stay until the last legacy page is migrated (plan.md, phase R10).
+ * Design tokens: type, space, radius, depth, motion. Colours come from
+ * themes.css (generated from src/features/theme/palettes.js).
+ * A reading notebook: paper surfaces with hairlines, a book serif for titles
+ * and numbers, a sans for controls, and depth only where something is an object
+ * (covers) or floats (menus, dialogs).
  */
 :root {
-  /* ---- Colour ------------------------------------------------------------
-   * Colours are not set here: every theme (see src/features/theme/palettes.js)
-   * is generated into themes.css, which defines the `--pk-*` colour variables
-   * (paper, ink, night, accent, gilt, jewels, shadows). `*-rgb` triplets are for
-   * translucent uses: rgba(var(--pk-gilt-rgb), 0.4). Only aliases live here. */
-  --pk-garnet: var(--pk-accent);
   --pk-success: var(--pk-emerald);
 
-  /* ---- Typography ------------------------------------------------------
-   * Kannada glyphs are not in the Latin fonts, so each stack falls back to a
-   * Noto Kannada face. The browser fetches those subsets only when Kannada
-   * text is actually on the page. */
-  --pk-font-display: "Fraunces", "Noto Serif Kannada", Georgia, "Times New Roman", serif;
+  /* Inter for controls and running text; Newsreader (a text serif made for
+   * screens) for page titles, book titles and figures. Kannada glyphs are in
+   * neither, so the Noto Kannada faces follow; the browser fetches them only
+   * when Kannada text is on the page. */
   --pk-font-ui: "Inter", "Noto Sans Kannada", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --pk-font-display: "Newsreader", "Noto Serif Kannada", Georgia, "Times New Roman", serif;
 
-  --pk-text-xs: 0.75rem;
-  --pk-text-sm: 0.875rem;
-  --pk-text-md: 1rem;
-  --pk-text-lg: 1.125rem;
-  --pk-text-xl: 1.375rem;
-  --pk-text-2xl: 1.75rem;
-  --pk-text-3xl: 2.25rem;
-  --pk-text-4xl: 3rem;
+  --pk-text-xs: 0.75rem; /* 12 */
+  --pk-text-sm: 0.8125rem; /* 13 */
+  --pk-text-md: 0.875rem; /* 14 */
+  --pk-text-lg: 1rem; /* 16 */
+  --pk-text-xl: 1.25rem; /* 20 */
+  --pk-text-2xl: 1.5rem; /* 24 */
+  --pk-text-3xl: 2.125rem; /* 34, page titles */
 
-  --pk-leading-tight: 1.2;
-  --pk-leading-body: 1.55;
+  --pk-leading-tight: 1.25;
+  --pk-leading-body: 1.5;
 
-  /* ---- Space (4px grid), radius, depth ------------------------------- */
-  --pk-space-1: 0.25rem;
-  --pk-space-2: 0.5rem;
-  --pk-space-3: 0.75rem;
-  --pk-space-4: 1rem;
-  --pk-space-5: 1.5rem;
-  --pk-space-6: 2rem;
-  --pk-space-7: 3rem;
-  --pk-space-8: 4rem;
+  /* Space 4 / 8 / 12 / 16 / 24 / 32 / 48 */
+  --pk-space-1: 4px;
+  --pk-space-2: 8px;
+  --pk-space-3: 12px;
+  --pk-space-4: 16px;
+  --pk-space-5: 24px;
+  --pk-space-6: 32px;
+  --pk-space-7: 48px;
 
-  --pk-radius-sm: 6px;
-  --pk-radius-md: 10px;
-  --pk-radius-lg: 16px;
-  --pk-radius-pill: 999px;
+  --pk-radius-sm: 4px;
+  --pk-radius-md: 7px;
+  --pk-radius-lg: 12px;
+  --pk-radius-pill: 999px; /* avatars and count badges only */
 
-  /* ---- Motion: one curve, four speeds ---------------------------------- */
-  --pk-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --pk-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --pk-duration-1: 120ms; /* hover, press */
-  --pk-duration-2: 200ms; /* small reveals */
-  --pk-duration-3: 320ms; /* panels, dialogs */
-  --pk-duration-4: 520ms; /* page-level moves */
+  /* Cards sit on the page; covers are objects; menus and dialogs float. */
+  --pk-shadow-card: 0 1px 2px rgba(var(--pk-ink-rgb), 0.05), 0 2px 8px -2px rgba(var(--pk-ink-rgb), 0.06);
+  --pk-shadow-cover: 0 1px 2px rgba(0, 0, 0, 0.14), 0 6px 14px -6px rgba(0, 0, 0, 0.3);
+  --pk-shadow-cover-lift: 0 2px 4px rgba(0, 0, 0, 0.12), 0 14px 24px -10px rgba(0, 0, 0, 0.34);
+  --pk-shadow: 0 2px 6px rgba(0, 0, 0, 0.06), 0 16px 40px -12px rgba(0, 0, 0, 0.24);
 
-  /* ---- Layers ------------------------------------------------------------ */
+  --pk-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --pk-duration-1: 120ms;
+  --pk-duration-2: 180ms;
+  --pk-duration-3: 260ms;
+
   --pk-z-nav: 20;
   --pk-z-menu: 40;
   --pk-z-dialog: 60;
   --pk-z-toast: 80;
 }
 
-/* Kannada letters are taller and carry marks above and below the line, so the
- * body gets more line height wherever the language is Kannada. */
+/* Kannada letters carry marks above and below the line: give them room. */
 :lang(kn) {
   --pk-leading-body: 1.75;
   --pk-leading-tight: 1.35;
 }
 
-/* Selected text in garnet, like an underlined passage. */
 ::selection {
-  background: rgba(var(--pk-accent-rgb), 0.2);
+  background: rgba(var(--pk-accent-rgb), 0.22);
   color: var(--pk-ink);
 }
+:where(input, textarea) {
+  caret-color: var(--pk-accent);
+}
 
-/* Honour the user's motion preference everywhere the tokens are used. */
 @media (prefers-reduced-motion: reduce) {
   :root {
     --pk-duration-1: 0.01ms;
     --pk-duration-2: 0.01ms;
     --pk-duration-3: 0.01ms;
-    --pk-duration-4: 0.01ms;
   }
 }

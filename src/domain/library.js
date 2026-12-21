@@ -18,8 +18,8 @@ export const SORT_OPTIONS = [
 
 const SHELF_PREFIX = "shelf:";
 export const shelfRoute = (name) => `${SHELF_PREFIX}${name}`;
-/** URL path of a shelf, e.g. "/shelf%3ASummer%20Reads". */
-export const shelfPath = (name) => `/${encodeURIComponent(shelfRoute(name))}`;
+/** URL path of a shelf, e.g. "/library/shelf%3ASummer%20Reads". */
+export const shelfPath = (name) => `/library/${encodeURIComponent(shelfRoute(name))}`;
 export const shelfFromRoute = (route) => (route.startsWith(SHELF_PREFIX) ? route.slice(SHELF_PREFIX.length) : null);
 
 /**
@@ -106,31 +106,9 @@ export function computeLibraryStats(books, year = new Date().getFullYear()) {
   };
 }
 
-/** Books being read, furthest along first. */
-export function currentlyReading(books, limit = 4) {
-  return books
-    .filter((book) => book.status === "reading")
-    .sort((a, b) => progressFor(b) - progressFor(a))
-    .slice(0, limit);
-}
-
-/** Finished books, most recently finished first. */
-export function recentlyFinished(books, limit = 4) {
-  return books
-    .filter((book) => book.status === "done")
-    .sort((a, b) => (b.finishedAt || 0) - (a.finishedAt || 0))
-    .slice(0, limit);
-}
-
 /* ------------------------------ duplicates ------------------------------ */
 
 const titleAuthorKey = (title, author) => `${(title || "").trim().toLowerCase()}|${(author || "").trim().toLowerCase()}`;
-
-/** Is a book with this title and author already in the library? */
-export function isInLibrary(books, title, author) {
-  const key = titleAuthorKey(title, author);
-  return books.some((book) => titleAuthorKey(book.title, book.author) === key);
-}
 
 /** Finds an existing book by source id first, then by title + author. */
 export function findDuplicate(books, { sourceKey, title, author }) {
@@ -160,15 +138,4 @@ export function shelvesOf(books) {
   const names = new Set();
   books.forEach((book) => (book.shelves || []).forEach((s) => names.add(s)));
   return Array.from(names).sort();
-}
-
-/** Books finished in `year`, grouped by month (12 arrays, January first). */
-export function finishedByMonth(books, year = new Date().getFullYear()) {
-  const months = Array.from({ length: 12 }, () => []);
-  books.forEach((book) => {
-    if (book.status !== "done" || !book.finishedAt) return;
-    const date = new Date(book.finishedAt);
-    if (date.getFullYear() === year) months[date.getMonth()].push(book);
-  });
-  return months;
 }

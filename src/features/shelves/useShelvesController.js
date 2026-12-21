@@ -7,9 +7,9 @@
 import { useMemo } from "react";
 import { translate as t } from "../../shared/i18n/translate";
 
-// The palette's jewel tones (design-tokens.css), one per shelf.
+// Status colours from the theme, one per shelf.
 const SHELF_COLORS = [
-  "var(--pk-garnet-bright)",
+  "var(--pk-danger)",
   "var(--pk-peacock)",
   "var(--pk-sapphire)",
   "var(--pk-gold)",

@@ -3,22 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0a0f22" />
+    <meta name="theme-color" content="#f6f4ee" />
     <meta
       name="description"
-      content="Pustaka — A premium, private personal reading tracker synced with Firebase Cloud database."
+      content="Pustaka — a private reading tracker."
     />
     <link rel="icon" type="image/png" href="/stack-of-books.png" />
     <title>Pustaka</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- App fonts. The Kannada faces are unicode-range subsets: the browser downloads them only when Kannada text is on the page. -->
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600&family=Noto+Serif+Kannada:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Inter for the UI, Newsreader for titles and figures. The Noto Kannada faces are unicode-range subsets: downloaded only when Kannada text is on the page. -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Noto+Sans+Kannada:wght@400;500;600&family=Noto+Serif+Kannada:wght@500;600&display=swap" rel="stylesheet">
     <!-- Applies the saved theme before first paint so there is no flash of the default one. -->
     <script>
       try {
         var t = localStorage.getItem("pustaka:theme");
-        if (t === "system") t = matchMedia("(prefers-color-scheme: dark)").matches ? "noir" : "pustaka";
+        var old = ["noir", "emerald-night", "midnight-sapphire", "royal-amethyst", "oxblood"];
+        if (t === "system") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        else if (t && t !== "light" && t !== "dark") t = old.indexOf(t) >= 0 ? "dark" : "light";
         if (t) document.documentElement.dataset.theme = t;
       } catch (e) {}
     </script>

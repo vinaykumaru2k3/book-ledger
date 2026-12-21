@@ -9,7 +9,7 @@
 
 const PROJECT = "book-ledger-2a2e4";
 const AUTH = "http://127.0.0.1:9099";
-const FIRESTORE = "http://127.0.0.1:8080";
+const FIRESTORE = `http://127.0.0.1:${process.env.FIRESTORE_EMULATOR_PORT || 8080}`;
 
 export const DEV_USER = { email: "dev@pustaka.test", password: "pk-_cwbw9sI4Qbz", displayName: "Dev Reader" };
 

@@ -83,36 +83,3 @@ export const InsightsIcon = navIcon("InsightsIcon", (
   </>
 ));
 
-/** Galaxy: a small constellation of joined stars. */
-export const GalaxyIcon = navIcon("GalaxyIcon", (
-  <>
-    <path d="M4.5 18 9 10.5l6 2.5 4.5-8M15 13l2 6.5" strokeWidth="1.1" opacity="0.75" />
-    <circle cx="4.5" cy="18" r="1.4" fill="currentColor" />
-    <circle cx="9" cy="10.5" r="1.4" fill="currentColor" />
-    <circle cx="15" cy="13" r="1.4" fill="currentColor" />
-    <circle cx="17" cy="19.5" r="1.2" fill="currentColor" />
-    <path d={sparkle(19.5, 5, 3)} fill="currentColor" strokeWidth="0.8" />
-  </>
-));
-
-/** Literary maps: a folded map with a route joining three places, one of them the sparkle. */
-export const MapIcon = navIcon("MapIcon", (
-  <>
-    <path d="M3 5.5 8.5 3.5l7 2.5 5.5-2v14.5l-5.5 2-7-2.5L3 20Z" />
-    <path d="M8.5 3.5v14.5M15.5 6v14.5" opacity="0.45" />
-    <path d="M6 15.5c2-1.8 3.5-2 5.5-.8s3.4.6 4.6-1.6" strokeWidth="1.2" strokeDasharray="1.6 1.6" />
-    <circle cx="6" cy="15.5" r="1.1" fill="currentColor" />
-    <path d={sparkle(17.5, 10.5, 2.6)} fill="currentColor" strokeWidth="0.8" />
-  </>
-));
-
-/** Kannada Explorer: the Kannada letter "ka" in a page corner. */
-export const ScriptIcon = navIcon("ScriptIcon", (
-  <>
-    <path d="M6 2.5h8.5l4.5 4.5v13a1.5 1.5 0 0 1-1.5 1.5h-11.5A1.5 1.5 0 0 1 4.5 20V4A1.5 1.5 0 0 1 6 2.5Z" />
-    <path d="M14.5 2.5V7H19" />
-    <text x="11.6" y="17.6" textAnchor="middle" fontSize="9.5" fill="currentColor" stroke="none" fontFamily="'Noto Sans Kannada', 'Tunga', sans-serif">
-      ಕ
-    </text>
-  </>
-));

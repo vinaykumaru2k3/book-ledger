@@ -195,6 +195,64 @@ describe("catalogue lookup", () => {
     expect(await screen.findByText("Search failed. Please try again.")).toBeTruthy();
   });
 
+  const lookupBox = () => screen.getByLabelText("Find a book");
+
+  it("Enter adds the highlighted result with the chosen status, then closes", async () => {
+    searchVolumes.mockResolvedValue([volume("v1", "Karvalo"), volume("v2", "Parva")]);
+    buildFormFromVolume.mockImplementation(async (v) => ({ ...blankForm, title: v.volumeInfo.title }));
+    modal.quickAdd.mockResolvedValue(true);
+    renderModal();
+    fireEvent.click(screen.getByRole("radio", { name: "Reading" }));
+    await search("karv");
+    await screen.findByText("Parva");
+    fireEvent.keyDown(lookupBox(), { key: "ArrowDown" });
+    expect(screen.getByText("Parva").closest("li").getAttribute("aria-current")).toBe("true");
+    fireEvent.keyDown(lookupBox(), { key: "Enter" });
+    await waitFor(() => expect(modal.quickAdd).toHaveBeenCalledWith(expect.objectContaining({ title: "Parva", status: "reading" })));
+    await waitFor(() => expect(modal.onClose).toHaveBeenCalled());
+  });
+
+  it("Shift+Enter opens the result for editing and saves nothing", async () => {
+    searchVolumes.mockResolvedValue([volume("v1", "Karvalo")]);
+    buildFormFromVolume.mockResolvedValue({ ...blankForm, title: "Karvalo", author: "Tejaswi" });
+    renderModal();
+    await search("karv");
+    await screen.findByText("Karvalo");
+    fireEvent.keyDown(lookupBox(), { key: "Enter", shiftKey: true });
+    await waitFor(() => expect(modal.onFormChange).toHaveBeenCalled());
+    expect(modal.onFormChange.mock.calls.at(-1)[0](blankForm)).toMatchObject({ title: "Karvalo", author: "Tejaswi" });
+    expect(modal.quickAdd).not.toHaveBeenCalled();
+  });
+
+  it("remembers the last status", () => {
+    const { unmount } = renderModal();
+    expect(screen.getByRole("radio", { name: "Want to read" }).getAttribute("aria-checked")).toBe("true");
+    fireEvent.click(screen.getByRole("radio", { name: "Finished" }));
+    unmount();
+    renderModal();
+    expect(screen.getByRole("radio", { name: "Finished" }).getAttribute("aria-checked")).toBe("true");
+  });
+
+  it("Enter on a book you already own fills the form (and its warning) instead of saving", async () => {
+    searchVolumes.mockResolvedValue([volume("gb-dune", "Dune")]);
+    buildFormFromVolume.mockResolvedValue({ ...blankForm, title: "Dune", author: "Frank Herbert" });
+    renderModal();
+    await search("dune");
+    await screen.findByRole("button", { name: "Added" });
+    fireEvent.keyDown(lookupBox(), { key: "Enter" });
+    await waitFor(() => expect(modal.onFormChange).toHaveBeenCalled());
+    expect(modal.quickAdd).not.toHaveBeenCalled();
+  });
+
+  it("Enter with no match puts the typed title in the form", async () => {
+    renderModal();
+    await search("zzzz");
+    await screen.findByText("No matching books found.");
+    fireEvent.keyDown(lookupBox(), { key: "Enter" });
+    expect(modal.onFormChange.mock.calls.at(-1)[0](blankForm)).toMatchObject({ title: "zzzz" });
+    expect(modal.quickAdd).not.toHaveBeenCalled();
+  });
+
   it("switches the kind of search", async () => {
     renderModal();
     fireEvent.change(screen.getByLabelText("Search by"), { target: { value: "author" } });

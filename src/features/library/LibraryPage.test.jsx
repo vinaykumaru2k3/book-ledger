@@ -77,19 +77,14 @@ describe("paging", () => {
     renderPage();
     fireEvent.click(screen.getByRole("radio", { name: "List View" }));
     expect(document.querySelectorAll(".pk-row")).toHaveLength(10);
-    fireEvent.click(screen.getByRole("radio", { name: "Shelf View" }));
-    expect(document.querySelectorAll(".pk-spine")).toHaveLength(30);
-    expect(screen.queryByRole("navigation", { name: "Pagination" })).toBeNull();
   });
 });
 
 describe("layouts", () => {
-  it("lists spines as accessible buttons that open the book", () => {
+  it("offers grid and list layouts only", () => {
     renderPage();
-    fireEvent.click(screen.getByRole("radio", { name: "Shelf View" }));
-    expect(screen.getByRole("radio", { name: "Shelf View" }).getAttribute("aria-checked")).toBe("true");
-    fireEvent.click(screen.getByRole("button", { name: "Open Book 05" }));
-    expect(ui.openDetails).toHaveBeenCalledWith(expect.objectContaining({ id: "b5" }));
+    const layouts = within(screen.getByRole("radiogroup", { name: "Layout" })).getAllByRole("radio");
+    expect(layouts.map((r) => r.getAttribute("aria-label"))).toEqual(["Grid View", "List View"]);
   });
 
   it("shows progress only for books being read", () => {
@@ -174,5 +169,26 @@ describe("loading and empty states", () => {
     fireEvent.change(screen.getByLabelText("Filter library"), { target: { value: "Even" } });
     fireEvent.click(screen.getByRole("button", { name: "Close" }));
     expect(screen.getByLabelText("Filter library").value).toBe("");
+  });
+});
+
+describe("shelves sidebar", () => {
+  it("sidebar lists shelves with counts", () => {
+    state.books = [
+      normalizeBook({ id: "s1", title: "Emma", shelves: ["Classics"] }),
+      normalizeBook({ id: "s2", title: "Persuasion", shelves: ["Classics", "Kannada"] }),
+      normalizeBook({ id: "s3", title: "Loose" }),
+    ];
+    const onNavigate = vi.fn();
+    render(
+      <LanguageProvider>
+        <LibraryPage view="all" stats={computeLibraryStats(state.books)} onClearView={vi.fn()} onNavigate={onNavigate} />
+      </LanguageProvider>
+    );
+    const classics = screen.getByRole("link", { name: "Classics 2" });
+    expect(screen.getByRole("link", { name: "Kannada 1" })).toBeTruthy();
+    expect(classics.getAttribute("href")).toBe("/library/shelf%3AClassics");
+    fireEvent.click(classics);
+    expect(onNavigate).toHaveBeenCalledWith("shelf:Classics");
   });
 });
